@@ -1,0 +1,417 @@
+{
+  "id": "valeria-adaptacion-08",
+  "version": 1,
+  "titulo": "Primer semestre lejos de casa",
+  "ficha": {
+    "numero": "EXP-008",
+    "especialidad": "general",
+    "area": "adultos",
+    "dificultad": 1,
+    "duracionMin": 60,
+    "etiquetas": [
+      "adaptación",
+      "universidad",
+      "nostalgia"
+    ]
+  },
+  "avatar": "art/cases/valeria/avatar.webp",
+  "escena": "art/cases/valeria/escena-consulta.png",
+  "ciudad": "Manizales",
+  "paciente": {
+    "nombre": "Valeria",
+    "edad": 19,
+    "sexo": "F",
+    "ocupacion": "Estudiante de primer semestre de Enfermería"
+  },
+  "personalidad": {
+    "estilo": "reservado",
+    "animo": 40,
+    "ansiedad": 45,
+    "confianza": 40,
+    "rasgos": [
+      "tímida",
+      "responsable",
+      "nostálgica"
+    ],
+    "gestos": [
+      "Juega con su trenza.",
+      "Revisa si su mamá le escribió.",
+      "Se le aguan los ojos."
+    ]
+  },
+  "motivo": "Me vine de Riosucio para estudiar y no me hallo. Lloro casi todas las noches.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Valeria, dice que no se halla en Manizales. ¿Qué la trae hoy a bienestar universitario?",
+      "respuesta": "Me vine del pueblo hace dos meses. No me hallo, lloro casi todas las noches y me fue mal en el primer parcial.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Valeria, ¿Cómo es un día suyo aquí en Manizales, entre las clases y la residencia?",
+      "respuesta": "Voy a clase y me encierro en la pieza. Almuerzo sola porque no conozco a nadie.",
+      "tags": [
+        "rutina",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Valeria, esas noches en que llora, ¿cómo está durmiendo y comiendo?",
+      "respuesta": "Me cuesta dormirme pensando en mi casa, pero como normal.",
+      "tags": [
+        "sintoma"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "Antes de venirse de Riosucio, ¿había vivido lejos de su familia?",
+      "respuesta": "Nunca. Siempre viví con mi mamá y mis dos hermanitos.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Cómo le iba en el colegio allá en Riosucio?",
+      "respuesta": "Bien. Era de las mejores, por eso me dieron la beca.",
+      "tags": [
+        "recursos"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Aquí en Manizales, ¿con quién vive y con quién habla cuando se siente sola?",
+      "respuesta": "En una residencia con otras tres muchachas, pero casi no hablamos. A mi mamá la llamo todos los días.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Cómo está financiando sus estudios? ¿Le preocupa algo de eso con los parciales?",
+      "respuesta": "Tengo una beca. Si pierdo materias me la quitan, y eso me tiene asustada.",
+      "tags": [
+        "estresor"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "¿Qué hacía en Riosucio que la ayudaba a sentirse bien?",
+      "respuesta": "Cantar en el coro de la iglesia y caminar.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "valeria-adaptacion-08-trampa-1",
+      "grupo": "motivo",
+      "texto": "Valeria, todos los que llegan de afuera pasan por eso. Ya se le pasa en un mes.",
+      "respuesta": "Ah... bueno. Entonces es normal.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Normalizar con un plazo invalida lo que siente ahora y la desanima a volver si en un mes sigue igual."
+      }
+    },
+    {
+      "id": "valeria-adaptacion-08-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Y no ha pensado en devolverse a Riosucio si está tan mal?",
+      "respuesta": "...No sé. Mi mamá se sacrificó mucho para que yo viniera.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "consejo",
+        "porque": "Sugerir el regreso como solución añade culpa y presión; desconoce el significado del proyecto para ella y su familia."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Valeria, en esas noches de llanto, ¿ha pensado en morir o en hacerse daño?",
+        "respuesta": "No. Me siento triste, pero nunca he pensado en eso.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Esa tristeza de las noches, ¿qué tan seguido la hace sentir sin esperanza?",
+        "respuesta": "Casi nunca. Más bien me siento sola.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "Estando tan lejos de su casa, ¿alguna vez ha pensado en una forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "¿Ha sentido ganas de hacerse daño en algún momento desde que llegó a Manizales?",
+        "respuesta": "No, para nada.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "En la residencia, ¿tiene medicamentos u otras cosas con las que podría hacerse daño?",
+        "respuesta": "Solo acetaminofén para el dolor de cabeza.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Lejos de su familia, ¿qué la anima a seguir con la carrera de Enfermería?",
+        "respuesta": "Ser la primera de mi familia en ser profesional.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m06"
+    ],
+    "retro": {
+      "bien": "Descartaste riesgo sin alarmar a una estudiante que consulta por adaptación.",
+      "falto": "Dejar acordadas señales de alerta.",
+      "porque": "La soledad y el temor a perder la beca pueden empeorar en época de parciales."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "adaptacion",
+      "tristeza"
+    ],
+    "clavesPredisponentes": [
+      "primera vez lejos"
+    ],
+    "clavesPrecipitantes": [
+      "cambio de ciudad",
+      "parcial"
+    ],
+    "clavesMantenedores": [
+      "aislamiento",
+      "miedo a perder la beca"
+    ],
+    "clavesProtectoras": [
+      "mama",
+      "coro",
+      "beca"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Normalizar el proceso de adaptación y validar la nostalgia",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Reduce la sensación de estar fallando."
+      },
+      {
+        "id": "m02",
+        "nombre": "Vincularla a grupos de bienestar universitario (coro, deporte, pares)",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Construir red en la ciudad nueva."
+      },
+      {
+        "id": "m03",
+        "nombre": "Remitirla a monitorías académicas y a la oficina de becas",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Atiende el estresor académico concreto."
+      },
+      {
+        "id": "m04",
+        "nombre": "Acordar una rutina de sueño y de contacto con la familia",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Estructura y cuidado del descanso."
+      },
+      {
+        "id": "m05",
+        "nombre": "Diagnosticarle depresión mayor en esta sesión",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "La presentación corresponde a dificultades de adaptación."
+      },
+      {
+        "id": "m06",
+        "nombre": "Acordar seguimiento en dos semanas y señales de alerta",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Si el ánimo empeora, debe volver antes."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recomendarle que vuelva al pueblo si no se adapta",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Desconoce su meta y la deja sin apoyo."
+      },
+      {
+        "id": "m08",
+        "nombre": "Aplicar una batería de pruebas de personalidad",
+        "coste": 15,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "No responde al motivo de consulta."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Primera experiencia lejos de la familia",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Presión por mantener la beca",
+      "obtenidaSi": [
+        "q07"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Aislamiento en la residencia",
+      "obtenidaSi": [
+        "q02",
+        "q06"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Valeria",
+        "cuerpo": "Tristeza, llanto y aislamiento dos meses después de mudarse sola a otra ciudad para estudiar.",
+        "imagen": "art/cases/valeria/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Era su primera vez lejos de casa, no tiene red en la ciudad y teme perder la beca.",
+        "imagen": "art/cases/valeria/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Validar, conectar con bienestar y apoyo académico, cuidar el sueño y acordar seguimiento.",
+        "imagen": "art/cases/valeria/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "No todo malestar es un trastorno. La adaptación a un cambio grande también se acompaña.",
+        "imagen": "art/cases/valeria/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "En el seguimiento, Valeria dice que ya almuerza con dos compañeras pero perdió un parcial. ¿Qué haces?",
+    "opciones": [
+      "Das el proceso por cerrado",
+      "Reconoces el avance y revisas con ella el plan académico y la monitoría",
+      "Le dices que se esfuerce más",
+      "La remites a psiquiatría"
+    ],
+    "respuestaCorrecta": "Reconoces el avance y revisas con ella el plan académico y la monitoría",
+    "explicacion": "El progreso social es real; el estresor académico sigue y se aborda con apoyos concretos."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "Perdón, no sé qué más decir. Allá en la casa sí hablaba mucho.",
+      "gesto": "Juega con la punta de la trenza."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Mañana tengo parcial de anatomía y no he podido estudiar.",
+      "gesto": "Se seca una lágrima rápido."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Mi abuela me enseñó a tejer. Es lo único que me calma, pero no traje las agujas.",
+      "gesto": "Sonríe un poco."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, no he pensado en hacerme daño. Lo que siento es que no encajo.",
+      "gesto": "Mira al piso."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted cree que yo no sirvo para estudiar aquí?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Lo que me cuenta habla de un cambio enorme, no de que no sirva. Vamos a mirar qué le puede ayudar a adaptarse.",
+        "tipo": "adecuada",
+        "reaccion": "Gracias... a veces solo necesito que alguien me lo diga.",
+        "porque": "Reencuadra la dificultad como adaptación y no como incapacidad."
+      },
+      {
+        "id": "op-2",
+        "texto": "¡Claro que sirve! Usted es muy valiente.",
+        "tipo": "trampa",
+        "reaccion": "No me siento valiente, me siento perdida.",
+        "porque": "El elogio vacío no conecta con su experiencia y la hace sentir no escuchada."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso lo dirán sus notas.",
+        "tipo": "evasiva",
+        "reaccion": "Y van mal...",
+        "porque": "Reduce su valor al rendimiento y aumenta la presión."
+      }
+    ]
+  }
+}

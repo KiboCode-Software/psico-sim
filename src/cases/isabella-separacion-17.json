@@ -1,0 +1,415 @@
+{
+  "id": "isabella-separacion-17",
+  "version": 1,
+  "titulo": "Llora cada mañana en la puerta del colegio",
+  "ficha": {
+    "numero": "EXP-017",
+    "especialidad": "educativa",
+    "area": "infancia",
+    "dificultad": 1,
+    "duracionMin": 60,
+    "etiquetas": [
+      "ansiedad de separación",
+      "transición",
+      "familia"
+    ]
+  },
+  "avatar": "art/cases/isabella/avatar.webp",
+  "escena": "art/cases/isabella/escena-consulta.png",
+  "ciudad": "Neiva",
+  "paciente": {
+    "nombre": "Isabella",
+    "edad": 6,
+    "sexo": "F",
+    "ocupacion": "Estudiante de transición"
+  },
+  "personalidad": {
+    "estilo": "reservado",
+    "animo": 55,
+    "ansiedad": 60,
+    "confianza": 30,
+    "rasgos": [
+      "apegada",
+      "alegre cuando entra en confianza",
+      "sensible"
+    ],
+    "gestos": [
+      "Se aferra a la mano de su mamá.",
+      "Mira los juguetes.",
+      "Hace pucheros."
+    ],
+    "acompanante": "su madre"
+  },
+  "motivo": "(Madre) Llora y se agarra de mí todas las mañanas. La profesora me tiene que despegar.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "(A la madre) Usted dice que Isabella llora y se agarra de usted cada mañana. ¿Cómo es ese momento en la puerta del colegio?",
+      "respuesta": "(Madre) Desde que entró al colegio llora, me abraza y dice que le duele la barriga. La profesora me la tiene que despegar.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "(A la madre) Después de que la profesora se la despega, ¿qué pasa con Isabella?",
+      "respuesta": "(Madre) La profesora dice que a los diez minutos ya está jugando.",
+      "tags": [
+        "curso",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "(A la madre) ¿Isabella llora así cuando la deja en otros lugares, fuera del colegio?",
+      "respuesta": "(Madre) Cuando la dejo con la vecina también llora un rato.",
+      "tags": [
+        "contextos"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "(A la madre) Antes de entrar al colegio, ¿Isabella se había quedado sin usted alguna vez?",
+      "respuesta": "(Madre) No. Siempre la cuidé yo en la casa.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "(A la madre) ¿Ha cambiado algo en la familia en estos meses?",
+      "respuesta": "(Madre) Nació su hermanito hace cuatro meses.",
+      "tags": [
+        "precipitante"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "(A la madre) Cuando Isabella llora en la puerta, ¿qué hace usted?",
+      "respuesta": "(Madre) Me quedo un rato con ella y a veces me la devuelvo para la casa si llora mucho.",
+      "tags": [
+        "mantenedor",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "(A la madre) ¿Qué le dice la profesora de cómo está Isabella dentro del salón?",
+      "respuesta": "(Madre) Que participa y tiene amiguitas.",
+      "tags": [
+        "recursos"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Isabella, ¿qué es lo que más te gusta del colegio?",
+      "respuesta": "(Isabella) El recreo y la profe Marta.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "isabella-separacion-17-trampa-1",
+      "grupo": "historia",
+      "texto": "(A la madre) ¿Será que la consiente mucho y por eso no se quiere quedar?",
+      "respuesta": "Pues... yo hago lo que puedo. Trabajo todo el día.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "culpa",
+        "porque": "Insinuar que la madre es la causa la pone a la defensiva y genera culpa; la ansiedad de separación tiene varios factores."
+      }
+    },
+    {
+      "id": "isabella-separacion-17-trampa-2",
+      "grupo": "bienestar",
+      "texto": "Isabella, ¿verdad que las niñas grandes no lloran?",
+      "respuesta": "(Isabella esconde la cara en el peluche.)",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "verguenza",
+        "porque": "Avergonzar a la niña por su emoción aumenta la ansiedad y le enseña a esconderla; hay que validar y dar herramientas."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Isabella, cuando te pones triste en la puerta del colegio, ¿qué piensas?",
+        "respuesta": "(Isabella) Que mi mamá se va a quedar con el bebé y no va a volver.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "(A la madre) Fuera de las mañanas, ¿qué tan seguido ve a Isabella muy triste?",
+        "respuesta": "(Madre) Casi nunca. En la casa juega normal.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "(A la madre) Cuando llora, ¿Isabella se ha golpeado o lastimado a propósito?",
+        "respuesta": "(Madre) No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "(A la madre) ¿Isabella ha dicho que quiere hacerse daño?",
+        "respuesta": "(Madre) No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "(A la madre) ¿Hay medicamentos u objetos peligrosos al alcance de Isabella en la casa?",
+        "respuesta": "(Madre) No, todo está arriba.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Isabella, cuando estás triste, ¿con quién te sientes feliz?",
+        "respuesta": "(Isabella) Con mi mamá, mi papá y la profe Marta.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m06"
+    ],
+    "retro": {
+      "bien": "Preguntaste a la niña qué piensa, con palabras de su edad.",
+      "falto": "Acordar seguimiento con la docente.",
+      "porque": "El colegio es el escenario donde se ve el avance."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "ansiedad de separacion"
+    ],
+    "clavesPredisponentes": [
+      "siempre en casa con la madre"
+    ],
+    "clavesPrecipitantes": [
+      "ingreso al colegio",
+      "hermanito"
+    ],
+    "clavesMantenedores": [
+      "despedidas largas",
+      "regresarla a casa"
+    ],
+    "clavesProtectoras": [
+      "profesora",
+      "amigas"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Explicar a la madre que es una reacción esperable y transitoria",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Baja la angustia de la familia."
+      },
+      {
+        "id": "m02",
+        "nombre": "Acordar despedidas breves, cálidas y predecibles",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Las despedidas largas mantienen el llanto."
+      },
+      {
+        "id": "m03",
+        "nombre": "No devolverla a la casa cuando llore",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Regresarla refuerza la evitación."
+      },
+      {
+        "id": "m04",
+        "nombre": "Coordinar con la profesora una rutina de llegada",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La profesora es una figura segura para ella."
+      },
+      {
+        "id": "m05",
+        "nombre": "Darle a la madre tiempo exclusivo con Isabella en casa",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Atiende los celos por el hermanito."
+      },
+      {
+        "id": "m06",
+        "nombre": "Acordar seguimiento con la madre y la docente",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Si no mejora en semanas, se revisa."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recomendar que espere un año para entrarla al colegio",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Refuerza la evitación y retrasa su desarrollo."
+      },
+      {
+        "id": "m08",
+        "nombre": "Decirle a la niña que si llora la profesora se va a enojar",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Aumenta el miedo."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Primera separación de la madre",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Nacimiento del hermanito",
+      "obtenidaSi": [
+        "q05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Despedidas largas y regresos a casa",
+      "obtenidaSi": [
+        "q06"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Isabella",
+        "cuerpo": "Llanto y dolor de barriga al separarse de su madre al entrar al colegio, que pasa a los pocos minutos.",
+        "imagen": "art/cases/isabella/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Es su primera separación, coincide con la llegada de un hermanito y las despedidas largas lo mantienen.",
+        "imagen": "art/cases/isabella/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Tranquilizar a la familia, hacer despedidas breves, no devolverla a casa y coordinar con la profesora.",
+        "imagen": "art/cases/isabella/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En la infancia, mucho del cambio se logra ajustando lo que hacen los adultos.",
+        "imagen": "art/cases/isabella/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "La madre pregunta si debe salir a escondidas para que la niña no llore. ¿Qué respondes?",
+    "opciones": [
+      "Que sí, así evita el llanto",
+      "Que no: es mejor despedirse siempre, de forma breve, y cumplir la hora de recogida",
+      "Que se quede en el salón toda la mañana",
+      "Que lo decida la profesora"
+    ],
+    "respuestaCorrecta": "Que no: es mejor despedirse siempre, de forma breve, y cumplir la hora de recogida",
+    "explicacion": "Desaparecer sin avisar aumenta la desconfianza; la despedida breve y predecible da seguridad."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "(Isabella) ¿Mi mamá está afuera? ¿No se fue?",
+      "gesto": "Mira hacia la puerta."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "(Isabella) Quiero ir con mi mamá...",
+      "gesto": "Abraza fuerte el peluche y hace pucheros."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "(Isabella) Este se llama Pelusa. Duerme conmigo porque mi papá ya no vive en la casa.",
+      "gesto": "Le muestra el peluche."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "(Madre) No, ella nunca se ha hecho daño. Solo llora mucho.",
+      "gesto": "La madre asiente desde la puerta."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "(Isabella) ¿Tú me vas a dejar sola aquí?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Aquí estamos las dos, y tu mamá está esperando afuera. Cuando terminemos vas a salir con ella.",
+        "tipo": "adecuada",
+        "reaccion": "(Isabella) ...Bueno. ¿Pelusa se puede quedar?",
+        "porque": "Da una información concreta y predecible, que es lo que calma la ansiedad de separación."
+      },
+      {
+        "id": "op-2",
+        "texto": "No llores, mira qué juguetes tan bonitos hay.",
+        "tipo": "trampa",
+        "reaccion": "(Isabella llora más fuerte.)",
+        "porque": "Distraer y pedir que no llore invalida el miedo; la niña siente que nadie la entiende."
+      },
+      {
+        "id": "op-3",
+        "texto": "Tu mamá ya se fue, pero vuelve más tarde.",
+        "tipo": "evasiva",
+        "reaccion": "(Isabella rompe en llanto y mira la puerta.)",
+        "porque": "Una mentira o una información que asusta confirma su peor temor y daña la confianza."
+      }
+    ]
+  }
+}

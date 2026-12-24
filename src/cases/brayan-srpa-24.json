@@ -1,0 +1,418 @@
+{
+  "id": "brayan-srpa-24",
+  "version": 1,
+  "titulo": "Evaluación psicosocial en el sistema de adolescentes",
+  "ficha": {
+    "numero": "EXP-024",
+    "especialidad": "juridica",
+    "area": "infancia",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "adolescente",
+      "responsabilidad penal",
+      "consumo"
+    ]
+  },
+  "avatar": "art/cases/brayan/avatar.webp",
+  "escena": "art/cases/brayan/escena-consulta.png",
+  "ciudad": "Barranquilla",
+  "paciente": {
+    "nombre": "Brayan",
+    "edad": 16,
+    "sexo": "M",
+    "ocupacion": "Desescolarizado"
+  },
+  "personalidad": {
+    "estilo": "defensivo",
+    "animo": 45,
+    "ansiedad": 45,
+    "confianza": 20,
+    "rasgos": [
+      "desafiante",
+      "leal",
+      "con metas"
+    ],
+    "gestos": [
+      "Se acomoda la gorra.",
+      "Contesta cortante.",
+      "Sonríe cuando habla de motos."
+    ]
+  },
+  "motivo": "Me cogieron con un celular robado. La defensora dice que usted hace un informe para el juez.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Brayan, la defensora te habló de un informe para el juez. ¿Qué entiendes tú de esta evaluación?",
+      "respuesta": "La defensora me explicó que usted le hace un informe al juez de adolescentes.",
+      "tags": [
+        "encuadre",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Brayan, cuéntame, con tus palabras, qué pasó con el celular.",
+      "respuesta": "Un amigo me dio el celular para venderlo. Yo sabía que era robado. Me cogieron en el centro.",
+      "tags": [
+        "hecho",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "¿Antes de esto habías tenido problemas con la policía o con un juez?",
+      "respuesta": "No, es la primera vez.",
+      "tags": [
+        "antecedente"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Cuándo dejaste el colegio y por qué?",
+      "respuesta": "En octavo, hace un año. Me aburría y necesitaba plata para la casa.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Quiénes viven contigo en la casa?",
+      "respuesta": "Vivo con mi mamá y tres hermanos. Mi papá se fue cuando yo tenía cinco.",
+      "tags": [
+        "familia"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Con los amigos con los que andas, ¿consumes alcohol o drogas?",
+      "respuesta": "Marihuana casi todos los días con los del parche.",
+      "tags": [
+        "consumo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Sin colegio, ¿cómo es un día tuyo?",
+      "respuesta": "Ayudo a mi tío en la moto de domicilios por la mañana y por la tarde estoy en la esquina.",
+      "tags": [
+        "rutina"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Si este proceso sale bien, ¿qué te gustaría hacer en un año?",
+      "respuesta": "Terminar el bachillerato y estudiar mecánica en el SENA.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "brayan-srpa-24-trampa-1",
+      "grupo": "motivo",
+      "texto": "Brayan, si me cuentas toda la verdad, seguro el juez te ayuda. ¿Qué fue lo que de verdad hiciste?",
+      "respuesta": "Ajá, la verdad. Usted trabaja para ellos, ¿cierto?",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "promesa",
+        "porque": "Prometer beneficios judiciales a cambio de información es falso y antiético: el perito no decide la sanción y el adolescente lo percibe como manipulación."
+      }
+    },
+    {
+      "id": "brayan-srpa-24-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Y tus amigos son los que te meten en problemas?",
+      "respuesta": "Mis amigos no tienen nada que ver. No los voy a sapear.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "sugestiva",
+        "porque": "Es una pregunta cerrada que sugiere la respuesta y acusa a su grupo; lo pone a la defensiva y cierra un tema clave."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Brayan, desde que te cogieron, ¿has pensado en quitarte la vida o en hacerte daño?",
+        "respuesta": "No.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Desde que empezó este proceso, ¿qué tan seguido te sientes sin salida?",
+        "respuesta": "Desde que me cogieron, a veces en la noche.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En esos momentos de sentirte sin salida, ¿has pensado en alguna forma de hacerte daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Brayan, ¿has tenido ganas de hacerte daño?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "En la calle o con tus amigos, ¿tienes acceso a armas?",
+        "respuesta": "Algunos del parche cargan cuchillo. Yo no.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "En medio del proceso con el juez, ¿qué te ayuda?",
+        "respuesta": "Mi mamá y mi hermanita.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m01",
+      "m02"
+    ],
+    "retro": {
+      "bien": "Exploraste consumo y acceso a armas en su entorno.",
+      "falto": "Dejar claro el encuadre y su consentimiento.",
+      "porque": "El adolescente debe saber qué uso tendrá lo que diga."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "infraccion",
+      "consumo"
+    ],
+    "clavesPredisponentes": [
+      "abandono del padre"
+    ],
+    "clavesPrecipitantes": [
+      "receptacion",
+      "captura"
+    ],
+    "clavesMantenedores": [
+      "desercion escolar",
+      "parche",
+      "marihuana"
+    ],
+    "clavesProtectoras": [
+      "mama",
+      "hermanita",
+      "meta de estudiar"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Explicar el encuadre: para qué es el informe y quién lo leerá",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Derecho del adolescente a saber."
+      },
+      {
+        "id": "m02",
+        "nombre": "Obtener su asentimiento y el consentimiento de la madre",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Requisito ético con menores."
+      },
+      {
+        "id": "m03",
+        "nombre": "Entrevistar a la madre y revisar su historia escolar",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Fuentes complementarias."
+      },
+      {
+        "id": "m04",
+        "nombre": "Tamizar el consumo de sustancias",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Orienta la medida y la atención."
+      },
+      {
+        "id": "m05",
+        "nombre": "Recomendar medidas pedagógicas con reintegro escolar y formación técnica",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Enfoque restaurativo y pedagógico del sistema."
+      },
+      {
+        "id": "m06",
+        "nombre": "Recomendar privación de libertad para que aprenda",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "No hay fundamento: primera infracción y enfoque pedagógico."
+      },
+      {
+        "id": "m07",
+        "nombre": "Remitir a un programa de atención al consumo",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Consumo diario."
+      },
+      {
+        "id": "m08",
+        "nombre": "Escribir en el informe que es \"delincuente\"",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Rótulo estigmatizante y sin fundamento técnico."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Primera infracción",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Deserción escolar por necesidad económica",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Meta concreta: SENA",
+      "obtenidaSi": [
+        "q08"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué pasaba con Brayan",
+        "cuerpo": "Adolescente de 16 años, desescolarizado, con consumo diario, en su primera infracción por receptación.",
+        "imagen": "art/cases/brayan/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Abandonó el colegio por necesidad económica, tiene una meta concreta y una madre presente.",
+        "imagen": "art/cases/brayan/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Encuadrar, evaluar con varias fuentes y recomendar medidas pedagógicas y atención al consumo.",
+        "imagen": "art/cases/brayan/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En el sistema de adolescentes, el informe orienta una medida pedagógica, no un castigo.",
+        "imagen": "art/cases/brayan/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "El juez pregunta en audiencia si Brayan \"va a volver a delinquir\". ¿Qué respondes?",
+    "opciones": [
+      "Que sí, por el parche",
+      "Que no se puede predecir con certeza, y presentas los factores de riesgo y protección que encontraste",
+      "Que no, porque es un buen muchacho",
+      "Que no es tu competencia opinar"
+    ],
+    "respuestaCorrecta": "Que no se puede predecir con certeza, y presentas los factores de riesgo y protección que encontraste",
+    "explicacion": "El perito informa factores con sustento técnico; no hace predicciones absolutas."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Esto se demora mucho? Tengo que ir a firmar.",
+      "gesto": "Mira el celular de reojo."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Mi cucha no sabe ni la mitad. Si se entera de todo se muere.",
+      "gesto": "Se le quiebra la voz un segundo y se recompone."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Yo quería volver al colegio, pero me echaron por fallas, no por pelear.",
+      "gesto": "Se quita la gorra."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "Una vez sí pensé que para qué seguir, cuando me cogieron. Ya se me pasó.",
+      "gesto": "Se encoge de hombros."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Lo que yo le diga se lo va a decir al juez?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Sí, hago un informe para el juez y la defensora. Te explico qué va ahí, y puedes preguntarme lo que no entiendas.",
+        "tipo": "adecuada",
+        "reaccion": "Bueno. Al menos usted es directo.",
+        "porque": "En un contexto forense la honestidad sobre los límites de la confidencialidad es la base del consentimiento."
+      },
+      {
+        "id": "op-2",
+        "texto": "No te preocupes, esto queda entre tú y yo.",
+        "tipo": "trampa",
+        "reaccion": "¿En serio? La defensora dijo otra cosa...",
+        "porque": "Es falso en una evaluación pericial: prometer confidencialidad que no existe rompe la confianza y la validez del informe."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso no importa ahora, sigamos con las preguntas.",
+        "tipo": "evasiva",
+        "reaccion": "Para usted no importa.",
+        "porque": "Evadir una pregunta legítima sobre sus derechos confirma su desconfianza hacia las instituciones."
+      }
+    ]
+  }
+}

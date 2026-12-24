@@ -1,0 +1,415 @@
+{
+  "id": "gloria-crianza-26",
+  "version": 1,
+  "titulo": "Un taller de crianza para las familias del barrio",
+  "ficha": {
+    "numero": "EXP-026",
+    "especialidad": "social",
+    "area": "otros",
+    "dificultad": 1,
+    "duracionMin": 60,
+    "etiquetas": [
+      "crianza",
+      "hogar comunitario",
+      "grupo"
+    ]
+  },
+  "avatar": "art/cases/gloria/avatar.webp",
+  "escena": "art/cases/gloria/escena-consulta.png",
+  "ciudad": "Montería",
+  "paciente": {
+    "nombre": "Gloria",
+    "edad": 47,
+    "sexo": "F",
+    "ocupacion": "Madre comunitaria"
+  },
+  "personalidad": {
+    "estilo": "expresivo",
+    "animo": 70,
+    "ansiedad": 30,
+    "confianza": 70,
+    "rasgos": [
+      "cálida",
+      "líder",
+      "práctica"
+    ],
+    "gestos": [
+      "Saluda a todos con cariño.",
+      "Habla con entusiasmo.",
+      "Toma apuntes en una libreta."
+    ]
+  },
+  "motivo": "Las mamás del hogar me preguntan cómo corregir a los niños sin pegarles. Quiero hacer algo con ellas.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Gloria, dice que las mamás del hogar le preguntan cómo corregir sin pegar. ¿Qué le gustaría hacer con ellas?",
+      "respuesta": "Tengo un hogar comunitario con trece niños. Las mamás me preguntan cómo corregir sin pegar. Quiero hacer algo con ellas.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Gloria, ¿Qué ha observado en las familias del hogar sobre la forma de corregir a los niños?",
+      "respuesta": "Muchas dicen que a ellas les pegaron y salieron bien. Otras están cansadas y no saben qué hacer.",
+      "tags": [
+        "necesidad",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Entre los niños del hogar comunitario, ¿alguno le preocupa en este momento?",
+      "respuesta": "Un niño llega con moretones a veces. Ya le pregunté a la mamá y dice que se cae.",
+      "tags": [
+        "alerta"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Han hecho antes actividades sobre crianza en el barrio? ¿Cómo les fue?",
+      "respuesta": "Una vez vino una fundación, dio una charla y no volvió.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Cuánto tiempo lleva como madre comunitaria?",
+      "respuesta": "Doce años. Las familias me tienen confianza.",
+      "tags": [
+        "recursos"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Cuándo podrían reunirse las mamás del hogar?",
+      "respuesta": "Los sábados en la mañana. Entre semana trabajan.",
+      "tags": [
+        "logistica",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Qué apoyos tienen en el barrio para hacer el taller?",
+      "respuesta": "La junta de acción comunal nos presta el salón.",
+      "tags": [
+        "red"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Al final del proceso, ¿qué le gustaría que lograran las mamás?",
+      "respuesta": "Que las mamás aprendan y se apoyen entre ellas.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "gloria-crianza-26-trampa-1",
+      "grupo": "motivo",
+      "texto": "Gloria, ¿y esas mamás no se dan cuenta de que pegarles a los niños está mal?",
+      "respuesta": "Pues... es que así nos criaron a todas.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "juicio",
+        "porque": "Juzgar a las familias rompe la posibilidad de trabajar con ellas; la intervención comunitaria parte de comprender, no de señalar."
+      }
+    },
+    {
+      "id": "gloria-crianza-26-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Por qué no les damos una charla corta y ya, para que entiendan?",
+      "respuesta": "Ya han venido a dar charlas. Nadie vuelve.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "consejo",
+        "porque": "La \"charla\" informativa ignora lo que ella acaba de contar y reproduce un modelo vertical que ya falló en el barrio."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Gloria, cuidando a tantos niños y familias, ¿cómo ha estado usted? ¿Ha tenido pensamientos de morir o de hacerse daño?",
+        "respuesta": "No, gracias a Dios.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Con el trabajo del hogar comunitario, ¿qué tan seguido se siente sobrecargada?",
+        "respuesta": "A veces, pero me gusta lo que hago.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En los días más pesados del hogar, ¿ha pensado en alguna forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Gloria, ¿ha sentido ganas de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "¿Toma algún medicamento? ¿Cómo lo toma?",
+        "respuesta": "Para la tensión.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Con tanta responsabilidad en el barrio, ¿qué la sostiene a usted?",
+        "respuesta": "Los niños, mi familia y la iglesia.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m05"
+    ],
+    "retro": {
+      "bien": "No olvidaste preguntar por la persona que lidera.",
+      "falto": "Atender la señal de alerta del niño con moretones.",
+      "porque": "Los indicios de maltrato activan una ruta de protección, aunque haya un explicación."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "necesidad de crianza positiva",
+      "castigo fisico"
+    ],
+    "clavesPredisponentes": [
+      "crianza con golpes"
+    ],
+    "clavesPrecipitantes": [
+      "solicitud de las madres"
+    ],
+    "clavesMantenedores": [
+      "cansancio",
+      "creencias"
+    ],
+    "clavesProtectoras": [
+      "confianza en gloria",
+      "junta de accion comunal",
+      "salon"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Hacer un diagnóstico participativo con las madres antes de diseñar el taller",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Partir de sus necesidades, no de una charla genérica."
+      },
+      {
+        "id": "m02",
+        "nombre": "Diseñar un ciclo de encuentros los sábados, no una charla única",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La continuidad genera cambio."
+      },
+      {
+        "id": "m03",
+        "nombre": "Usar metodologías vivenciales y fortalecer la red entre madres",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "El apoyo entre pares se sostiene."
+      },
+      {
+        "id": "m04",
+        "nombre": "Formar a Gloria como multiplicadora",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Sostenibilidad del proceso en el barrio."
+      },
+      {
+        "id": "m05",
+        "nombre": "Orientar a Gloria sobre la ruta del ICBF ante sospecha de maltrato",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Indicios en un niño activan una ruta de protección."
+      },
+      {
+        "id": "m06",
+        "nombre": "Exponer en el taller casos concretos de familias del hogar",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Rompe la confidencialidad y estigmatiza."
+      },
+      {
+        "id": "m07",
+        "nombre": "Dar una charla magistral sobre el castigo físico",
+        "coste": 5,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Poco efectiva y ya fracasó antes."
+      },
+      {
+        "id": "m08",
+        "nombre": "Evaluar el proceso con las madres al final",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Ajustar y rendir cuentas a la comunidad."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "La charla anterior no tuvo continuidad",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Señal de alerta en un niño",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Creencias sobre el castigo heredadas",
+      "obtenidaSi": [
+        "q02"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué pedía Gloria",
+        "cuerpo": "Una madre comunitaria quiere un espacio para que las familias aprendan a corregir sin golpes.",
+        "imagen": "art/cases/gloria/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "La charla anterior no funcionó, hay creencias heredadas sobre el castigo y una señal de alerta en un niño.",
+        "imagen": "art/cases/gloria/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Diagnóstico participativo, ciclo de encuentros vivenciales, formar a Gloria y activar la ruta ante el niño.",
+        "imagen": "art/cases/gloria/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En lo comunitario, se trabaja con la comunidad, no para ella.",
+        "imagen": "art/cases/gloria/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Una mamá dice en el taller: \"A mí me pegaron y salí bien\". ¿Cómo respondes?",
+    "opciones": [
+      "Le dices que está equivocada",
+      "Validas su experiencia y abres la conversación sobre otras formas de poner límites que funcionan mejor",
+      "La ignoras y sigues",
+      "Le pides que no vuelva"
+    ],
+    "respuestaCorrecta": "Validas su experiencia y abres la conversación sobre otras formas de poner límites que funcionan mejor",
+    "explicacion": "Confrontar genera resistencia; validar y abrir alternativas permite el cambio."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "Ay, perdone, yo hablo mucho. Las mamás dicen que yo soy la radio del barrio.",
+      "gesto": "Se ríe con ganas."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Lo que me preocupa es un niño, el de doña Marta. Llega con morados.",
+      "gesto": "Baja la voz y mira a los lados."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "A mí también me pegaban de niña. Por eso me duele tanto esto.",
+      "gesto": "Se queda callada un momento."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "Yo estoy bien, cansada pero bien. Lo que me tiene así es lo de ese niño.",
+      "gesto": "Se toca el pecho."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "Si le cuento lo del niño de doña Marta, ¿usted tiene que denunciar?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Si hay sospecha de maltrato a un niño, sí tenemos que activar la ruta de protección. Lo hacemos con cuidado y le explico cada paso.",
+        "tipo": "adecuada",
+        "reaccion": "Bueno... es que el niño no puede seguir así. Le cuento.",
+        "porque": "Explica la obligación legal de proteger al menor con honestidad y la acompaña en la activación de la ruta."
+      },
+      {
+        "id": "op-2",
+        "texto": "No se preocupe, eso queda entre nosotras.",
+        "tipo": "trampa",
+        "reaccion": "Ay, menos mal. Es que no quiero problemas con ella.",
+        "porque": "Suena protector, pero promete callar un posible maltrato infantil: incumple la obligación de protección del menor."
+      },
+      {
+        "id": "op-3",
+        "texto": "Mejor no me cuente eso para no meternos en problemas.",
+        "tipo": "evasiva",
+        "reaccion": "Entonces, ¿quién va a hacer algo?",
+        "porque": "Evitar la información deja al niño desprotegido y desautoriza el liderazgo de Gloria."
+      }
+    ]
+  }
+}

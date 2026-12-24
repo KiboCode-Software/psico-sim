@@ -1,0 +1,416 @@
+{
+  "id": "carmen-memoria-03",
+  "version": 1,
+  "titulo": "Olvidos recientes que preocupan a la familia",
+  "ficha": {
+    "numero": "EXP-003",
+    "especialidad": "neuropsicologia",
+    "area": "adultos",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "memoria",
+      "adulto mayor",
+      "familia"
+    ]
+  },
+  "avatar": "art/cases/carmen/avatar.webp",
+  "escena": "art/cases/carmen/escena-consulta.png",
+  "ciudad": "Pereira",
+  "paciente": {
+    "nombre": "Carmen",
+    "edad": 68,
+    "sexo": "F",
+    "ocupacion": "Docente jubilada"
+  },
+  "personalidad": {
+    "estilo": "colaborador",
+    "animo": 50,
+    "ansiedad": 45,
+    "confianza": 55,
+    "rasgos": [
+      "amable",
+      "orgullosa",
+      "teme ser una carga"
+    ],
+    "gestos": [
+      "Se acomoda las gafas.",
+      "Sonríe con nerviosismo.",
+      "Busca con la mirada a su hija."
+    ],
+    "acompanante": "su hija"
+  },
+  "motivo": "Mi hija dice que repito las cosas. Yo creo que es normal a mi edad.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Doña Carmen, su hija dice que usted repite las cosas. ¿Qué ha notado usted misma y qué le dice ella?",
+      "respuesta": "Se me olvidan las citas y dónde dejo las cosas. Mi hija dice que le pregunto lo mismo varias veces en el día.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Doña Carmen, ¿Desde cuándo empezaron esos olvidos, y han ido cambiando con el tiempo?",
+      "respuesta": "Hace como un año. Al principio eran cosas pequeñas; el mes pasado me perdí volviendo de la plaza de mercado, un camino que hago hace veinte años.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "En la casa, ¿le ha costado más la cocina, las cuentas o los medicamentos?",
+      "respuesta": "Dejé quemar una olla dos veces. Ahora mi hija me ayuda con las cuentas.",
+      "tags": [
+        "funcional"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Qué enfermedades tiene y qué medicamentos toma, incluso los que usa para dormir?",
+      "respuesta": "Hipertensión, con losartán. Y una pastilla para dormir que me formularon hace años y nunca dejé.",
+      "tags": [
+        "medico"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "En su familia, ¿su mamá, su papá o sus hermanos tuvieron problemas de memoria?",
+      "respuesta": "Mi mamá, al final de su vida, ya no reconocía a nadie.",
+      "tags": [
+        "antecedente",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Ahora que está jubilada de la docencia, ¿cómo pasa sus días y qué ha cambiado en lo que le gustaba hacer?",
+      "respuesta": "Vivo sola. Antes leía mucho y tejía; ahora no termino nada, me pierdo en la historia.",
+      "tags": [
+        "rutina",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Quién la acompañó hoy y está pendiente de usted en el día a día?",
+      "respuesta": "Mi hija Patricia. Está en la sala de espera.",
+      "tags": [
+        "red"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Cuando se le olvida algo delante de su hija, ¿cómo se siente?",
+      "respuesta": "Con miedo. Me da vergüenza que me pase delante de la gente.",
+      "tags": [
+        "emocion"
+      ]
+    },
+    {
+      "id": "carmen-memoria-03-trampa-1",
+      "grupo": "motivo",
+      "texto": "Doña Carmen, no se preocupe, olvidarse de cosas a su edad es normal, ¿verdad?",
+      "respuesta": "Eso mismo digo yo. ¿Ve, mija? No era para tanto.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Normalizar antes de evaluar le da la razón a la negación y puede retrasar el estudio de un deterioro cognitivo; también desautoriza a la hija."
+      }
+    },
+    {
+      "id": "carmen-memoria-03-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Su hija exagera un poquito, no le parece?",
+      "respuesta": "Pues sí, ella siempre ha sido muy nerviosa.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "sugestiva",
+        "porque": "Tomar partido divide a la familia y sesga la información; el relato del acompañante es clave en la evaluación neuropsicológica."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Doña Carmen, con todo esto de la memoria, ¿ha pensado que preferiría morirse o en hacerse daño?",
+        "respuesta": "A veces pienso que no quiero ser una carga, pero no he pensado en morirme.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿Cada cuánto le vienen esos pensamientos tristes?",
+        "respuesta": "Muy pocas veces, cuando me equivoco delante de mi hija.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En esos momentos de vergüenza, ¿ha llegado a pensar en alguna forma de hacerse daño?",
+        "respuesta": "No, nunca.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Doña Carmen, ¿ha sentido ganas de hacerse daño de verdad?",
+        "respuesta": "No. Quiero estar bien para mis nietos.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "Con los olvidos, ¿quién maneja sus medicamentos para que no se confunda con las dosis?",
+        "respuesta": "Mi hija me los organiza por semana en un pastillero.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Cuando le da miedo lo de la memoria, ¿qué la ayuda a sentirse bien?",
+        "respuesta": "Mis nietos, la iglesia y las amigas del grupo de oración.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m05"
+    ],
+    "retro": {
+      "bien": "Exploraste ánimo y riesgo, que en el deterioro cognitivo suelen pasarse por alto.",
+      "falto": "Acordar señales de alarma con la familia.",
+      "porque": "La conciencia de los olvidos puede traer tristeza y sensación de ser una carga."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "deterioro cognitivo",
+      "memoria"
+    ],
+    "clavesPredisponentes": [
+      "antecedente familiar"
+    ],
+    "clavesPrecipitantes": [
+      "se perdio"
+    ],
+    "clavesMantenedores": [
+      "vive sola",
+      "pastilla para dormir"
+    ],
+    "clavesProtectoras": [
+      "hija",
+      "nietos",
+      "iglesia"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Entrevistar a la hija como informante, con permiso de Carmen",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "El informante aporta cambios que la persona no percibe."
+      },
+      {
+        "id": "m02",
+        "nombre": "Hacer hoy un tamizaje cognitivo breve",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Orienta sobre la necesidad de una evaluación completa."
+      },
+      {
+        "id": "m03",
+        "nombre": "Remitir a neurología para descartar causas médicas tratables",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Tiroides, déficit vitamínico, efectos de medicamentos, entre otras."
+      },
+      {
+        "id": "m04",
+        "nombre": "Pedir al médico revisar la pastilla para dormir que toma hace años",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Algunos sedantes afectan la memoria en adultos mayores."
+      },
+      {
+        "id": "m05",
+        "nombre": "Acordar con la hija señales de alarma y seguimiento",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Cocina, salidas solas y ánimo bajo son señales que vigilar."
+      },
+      {
+        "id": "m06",
+        "nombre": "Decirle a la familia que es Alzheimer para que se preparen",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "No hay diagnóstico sin evaluación completa."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recomendar crucigramas como único tratamiento",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "No sustituye la evaluación ni el estudio médico."
+      },
+      {
+        "id": "m08",
+        "nombre": "Programar una evaluación neuropsicológica completa en otra sesión",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Memoria, atención, lenguaje y funciones ejecutivas con pruebas estandarizadas."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Desorientación en un trayecto conocido",
+      "obtenidaSi": [
+        "q02"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Pérdida de autonomía en tareas del hogar",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Medicamento para dormir de uso prolongado",
+      "obtenidaSi": [
+        "q04"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Carmen",
+        "cuerpo": "Olvidos progresivos de un año, desorientación en un trayecto conocido y pérdida de autonomía en tareas del hogar.",
+        "imagen": "art/cases/carmen/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "El antecedente familiar y la edad orientan, pero la pastilla para dormir de años es una causa que puede corregirse.",
+        "imagen": "art/cases/carmen/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Tamizar, entrevistar a la hija, remitir a estudio médico y planear una evaluación completa, sin adelantar un diagnóstico.",
+        "imagen": "art/cases/carmen/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En neuropsicología, primero se descartan las causas tratables. El diagnóstico llega después de evaluar.",
+        "imagen": "art/cases/carmen/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Al final, la hija pregunta: \"¿Es Alzheimer?\". ¿Qué respondes?",
+    "opciones": [
+      "Sí, por el antecedente de la mamá",
+      "Todavía no se puede saber; primero hay que evaluar y descartar causas tratables",
+      "No, es normal a su edad",
+      "Que lo pregunte en urgencias"
+    ],
+    "respuestaCorrecta": "Todavía no se puede saber; primero hay que evaluar y descartar causas tratables",
+    "explicacion": "El diagnóstico requiere evaluación completa y estudio médico. Adelantarlo genera angustia y puede ser falso."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "Qué bonita esta oficina. ¿Usted es nueva aquí? Creo que ya se lo pregunté...",
+      "gesto": "Sonríe con algo de vergüenza."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Me da miedo que me pongan exámenes y quede como una boba delante de mi hija.",
+      "gesto": "Aprieta el bolso."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "La semana pasada me perdí volviendo del mercado. No le dije a nadie.",
+      "gesto": "Mira hacia la puerta, donde espera su hija."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "Lo que no quiero es ser una carga. Mi mamá terminó así y fue muy duro.",
+      "gesto": "Se le quiebra la voz."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "Mija, ¿usted me va a decir si tengo lo de mi mamá?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Le voy a explicar con claridad lo que encontremos en la evaluación, a usted primero, y decidimos juntas qué compartir con su hija.",
+        "tipo": "adecuada",
+        "reaccion": "Bueno. Prefiero saber, la verdad.",
+        "porque": "Respeta su autonomía y su derecho a la información sin anticipar un diagnóstico."
+      },
+      {
+        "id": "op-2",
+        "texto": "Ay, no piense en eso, usted está muy bien.",
+        "tipo": "trampa",
+        "reaccion": "Eso dice todo el mundo, pero yo noto cosas.",
+        "porque": "La tranquilización sin evaluación invalida lo que ella sí percibe y cierra la conversación sobre su miedo real."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso se lo explico a su hija cuando terminemos.",
+        "tipo": "evasiva",
+        "reaccion": "Ah... a mi hija. Como si yo no entendiera.",
+        "porque": "Hablar de ella con la hija y no con ella vulnera su autonomía y la infantiliza."
+      }
+    ]
+  }
+}

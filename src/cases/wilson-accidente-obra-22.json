@@ -1,0 +1,415 @@
+{
+  "id": "wilson-accidente-obra-22",
+  "version": 1,
+  "titulo": "Vio caer a un compañero en la obra",
+  "ficha": {
+    "numero": "EXP-022",
+    "especialidad": "organizacional",
+    "area": "crisis",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "accidente laboral",
+      "primeros auxilios psicológicos",
+      "construcción"
+    ]
+  },
+  "avatar": "art/cases/wilson/avatar.webp",
+  "escena": "art/cases/wilson/escena-consulta.png",
+  "ciudad": "Bogotá",
+  "paciente": {
+    "nombre": "Wilson",
+    "edad": 44,
+    "sexo": "M",
+    "ocupacion": "Maestro de obra"
+  },
+  "personalidad": {
+    "estilo": "expresivo",
+    "animo": 35,
+    "ansiedad": 80,
+    "confianza": 50,
+    "rasgos": [
+      "líder",
+      "solidario",
+      "impactado"
+    ],
+    "gestos": [
+      "Le tiemblan las manos.",
+      "Se queda mirando un punto fijo.",
+      "Le da vueltas al casco."
+    ]
+  },
+  "motivo": "Ayer se cayó un compañero del andamio. Yo lo vi todo. No me lo saco de la cabeza.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Wilson, usted vio caer a su compañero ayer. ¿Cómo está hoy?",
+      "respuesta": "Ayer se cayó Jhon del andamio del sexto piso. Yo estaba al lado. No me lo saco de la cabeza.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Wilson, desde la caída de su compañero, ¿qué ha sentido en el cuerpo y en la cabeza?",
+      "respuesta": "No dormí. Me tiemblan las manos y veo la imagen todo el tiempo.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "¿Qué es lo que más necesita saber o hacer ahora mismo sobre su compañero?",
+      "respuesta": "Saber cómo sigue Jhon. Nadie nos dice nada.",
+      "tags": [
+        "necesidad"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "En sus años de obra, ¿le había tocado ver un accidente así?",
+      "respuesta": "Hace años vi un accidente en otra obra, pero no tan cerca.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Como maestro de obra, ¿cómo suele reaccionar usted cuando algo sale mal?",
+      "respuesta": "Soy el que da ánimo a los demás. Ahora no puedo.",
+      "tags": [
+        "recursos"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Cómo está el resto de la cuadrilla después de lo de ayer?",
+      "respuesta": "Callados. Dos no vinieron hoy. Y el ingeniero quiere que sigamos trabajando como si nada.",
+      "tags": [
+        "grupo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Qué sabe su familia de lo que pasó en la obra?",
+      "respuesta": "Mi esposa y mis tres hijos. No les he contado bien.",
+      "tags": [
+        "red"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "¿Qué le ayudaría a usted hoy, aquí en la obra?",
+      "respuesta": "Ver a Jhon y no subirme hoy al andamio.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "wilson-accidente-obra-22-trampa-1",
+      "grupo": "motivo",
+      "texto": "Wilson, usted es un hombre fuerte, seguro esto lo supera rápido.",
+      "respuesta": "Eso creía yo. Pero anoche no dormí nada.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "positivismo",
+        "porque": "Apelar a la fortaleza presiona a no mostrar vulnerabilidad, un estereotipo que en hombres dificulta pedir ayuda."
+      }
+    },
+    {
+      "id": "wilson-accidente-obra-22-trampa-2",
+      "grupo": "historia",
+      "texto": "Por lo menos su compañero está vivo, ¿no? Podría haber sido peor.",
+      "respuesta": "Sí... pero no sé si vuelve a caminar.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "comparacion",
+        "porque": "Comparar con un escenario peor minimiza el impacto del evento y su culpa de sobreviviente."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Wilson, después de lo que vio ayer, ¿ha tenido pensamientos de morir o de hacerse daño?",
+        "respuesta": "No. Estoy asustado, pero no eso.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿Cada cuánto le vuelve la imagen de la caída?",
+        "respuesta": "Cada rato, sobre todo cuando cierro los ojos.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En estas horas tan duras, ¿se le ha pasado por la mente alguna forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Wilson, ¿ha sentido ganas de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "Anoche, para calmarse después del accidente, ¿tomó algo?",
+        "respuesta": "Unas cervezas. No sirvieron.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Después de algo así, ¿qué lo sostiene?",
+        "respuesta": "Mi familia y la fe.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m05"
+    ],
+    "retro": {
+      "bien": "Atendiste lo inmediato antes de explorar la historia.",
+      "falto": "Acordar seguimiento en los días siguientes.",
+      "porque": "Las reacciones agudas suelen disminuir, pero algunas personas desarrollan síntomas persistentes."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "estres agudo",
+      "reaccion ante el accidente"
+    ],
+    "clavesPredisponentes": [
+      "accidente previo"
+    ],
+    "clavesPrecipitantes": [
+      "caida del companero"
+    ],
+    "clavesMantenedores": [
+      "falta de informacion",
+      "presion para seguir trabajando"
+    ],
+    "clavesProtectoras": [
+      "familia",
+      "fe",
+      "cuadrilla"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Ofrecer primeros auxilios psicológicos: escuchar, calmar y atender necesidades",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Respuesta adecuada en las primeras horas."
+      },
+      {
+        "id": "m02",
+        "nombre": "Gestionar información oficial sobre el estado de Jhon",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La incertidumbre aumenta la angustia."
+      },
+      {
+        "id": "m03",
+        "nombre": "Recomendar a la empresa pausar el trabajo en alturas de la cuadrilla hoy",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "No están en condiciones seguras de trabajar."
+      },
+      {
+        "id": "m04",
+        "nombre": "Ofrecer un espacio grupal voluntario de apoyo a la cuadrilla",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "El impacto es colectivo."
+      },
+      {
+        "id": "m05",
+        "nombre": "Acordar seguimiento en una semana y señales de alerta",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Detectar síntomas que persistan."
+      },
+      {
+        "id": "m06",
+        "nombre": "Obligar a todos a contar con detalle lo que vieron en grupo",
+        "coste": 10,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "El relato forzado puede empeorar el impacto."
+      },
+      {
+        "id": "m07",
+        "nombre": "Coordinar con la ARL el reporte y la atención",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Es un evento laboral."
+      },
+      {
+        "id": "m08",
+        "nombre": "Decirle que es fuerte y que eso se le pasa trabajando",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Minimiza la reacción y lo expone al riesgo."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Falta de información sobre el compañero",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Presión para seguir trabajando",
+      "obtenidaSi": [
+        "q06"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Alcohol para calmarse",
+      "obtenidaSi": [
+        "r05"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Wilson",
+        "cuerpo": "Reacción aguda de estrés un día después de ver caer a un compañero: insomnio, temblor e imágenes repetidas.",
+        "imagen": "art/cases/wilson/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "La falta de información, la presión para seguir y el impacto en toda la cuadrilla.",
+        "imagen": "art/cases/wilson/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Primeros auxilios psicológicos, información, pausar el trabajo en alturas, apoyo grupal voluntario y seguimiento.",
+        "imagen": "art/cases/wilson/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En crisis, primero lo básico: seguridad, calma, información y conexión.",
+        "imagen": "art/cases/wilson/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "El ingeniero pregunta si Wilson \"ya está bien\" para subir esta tarde. ¿Qué respondes?",
+    "opciones": [
+      "Que sí, ya habló con psicología",
+      "Que no está en condiciones seguras hoy y recomiendas reubicarlo en tareas sin altura",
+      "Que lo decida Wilson",
+      "Que eso no es tu tema"
+    ],
+    "respuestaCorrecta": "Que no está en condiciones seguras hoy y recomiendas reubicarlo en tareas sin altura",
+    "explicacion": "La seguridad en alturas exige concentración; tras un evento así, se reubica temporalmente."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "Perdóneme la mugre, vine directo de la obra.",
+      "gesto": "Se sacude el pantalón."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Cierro los ojos y lo veo caer otra vez. Ese ruido no se me olvida.",
+      "gesto": "Se agarra la cabeza."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Yo era el que tenía que revisar el arnés ese día. No lo revisé.",
+      "gesto": "Se le quiebra la voz."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, eso no. Tengo tres pelados que dependen de mí.",
+      "gesto": "Se endereza."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted cree que fue culpa mía?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Veo que eso lo está pesando mucho. Las responsabilidades del accidente las investigan otros; aquí podemos hablar de esa culpa que siente.",
+        "tipo": "adecuada",
+        "reaccion": "Sí... es lo que más me pesa.",
+        "porque": "No absuelve ni culpa; acoge la emoción y la deja disponible para trabajarla."
+      },
+      {
+        "id": "op-2",
+        "texto": "No, Wilson, para nada, usted no tuvo la culpa.",
+        "tipo": "trampa",
+        "reaccion": "Usted no sabe lo del arnés...",
+        "porque": "Absolver sin conocer los hechos no es creíble y cierra justo lo que él necesita hablar."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso lo decide la investigación.",
+        "tipo": "evasiva",
+        "reaccion": "Entonces sí puede ser...",
+        "porque": "Responde solo desde lo legal y deja sola la culpa que siente."
+      }
+    ]
+  }
+}

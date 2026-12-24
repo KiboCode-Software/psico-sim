@@ -1,0 +1,419 @@
+{
+  "id": "andres-depresion-02",
+  "version": 1,
+  "titulo": "Ánimo bajo y aislamiento después de una pérdida",
+  "ficha": {
+    "numero": "EXP-002",
+    "especialidad": "clinica",
+    "area": "adultos",
+    "dificultad": 3,
+    "duracionMin": 60,
+    "etiquetas": [
+      "depresión",
+      "duelo",
+      "aislamiento"
+    ]
+  },
+  "avatar": "art/cases/andres/avatar.webp",
+  "escena": "art/cases/andres/escena-consulta.png",
+  "ciudad": "Medellín",
+  "paciente": {
+    "nombre": "Andrés",
+    "edad": 27,
+    "sexo": "M",
+    "ocupacion": "Estudiante de maestría"
+  },
+  "personalidad": {
+    "estilo": "abatido",
+    "animo": 15,
+    "ansiedad": 35,
+    "confianza": 25,
+    "rasgos": [
+      "retraído",
+      "reflexivo",
+      "autocrítico"
+    ],
+    "gestos": [
+      "Mira al piso.",
+      "Habla en voz muy baja.",
+      "Se queda en silencio largo rato."
+    ],
+    "acompanante": "su hermana"
+  },
+  "motivo": "Mi hermana insistió en que viniera. Ya casi nada me importa.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Andrés, dice que su hermana insistió en que viniera. ¿Qué vio ella que le preocupó?",
+      "respuesta": "Mi hermana insistió. Hace unos tres meses no tengo ganas de nada; dejé de ir a clases y paso casi todo el día en la cama.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Andrés, cuando dice que ya casi nada le importa, ¿cómo se le pasan los días, de la mañana a la noche?",
+      "respuesta": "Casi siempre triste, como vacío. Me cuesta concentrarme y me despierto a las cuatro de la mañana sin poder volver a dormir.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Andrés, en estos meses sin ganas de nada, ¿ha cambiado su forma de comer?",
+      "respuesta": "Como muy poco. Creo que he bajado unos cinco kilos.",
+      "tags": [
+        "sintoma"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "La remisión habla de una pérdida. ¿Qué pasó en su vida antes de empezar a sentirse así?",
+      "respuesta": "Mi papá murió en junio, de un infarto. Dos semanas después terminé con mi pareja.",
+      "tags": [
+        "precipitante",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Antes de esto, ¿tuvo alguna época en la que se sintiera igual de vacío?",
+      "respuesta": "En el colegio tuve una época muy mala, pero nunca consulté a nadie.",
+      "tags": [
+        "antecedente"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Desde que dejó de ir a la maestría, ¿con quién comparte el día y a quién le cuenta cómo está?",
+      "respuesta": "Vivo solo desde la ruptura. Mi hermana me llama todos los días; con mis amigos ya casi no hablo.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Para dormir o para no pensar, ¿ha recurrido al alcohol o a alguna sustancia?",
+      "respuesta": "Últimamente tomo casi todas las noches, para poder dormir.",
+      "tags": [
+        "consumo"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Si casi nada le importa, ¿qué es eso que todavía sí le importa?",
+      "respuesta": "Mi hermana y mi sobrina. Por ellas vine.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "andres-depresion-02-trampa-1",
+      "grupo": "motivo",
+      "texto": "Andrés, usted es joven y tiene toda la vida por delante. ¿No cree que debería intentar ver el lado bueno?",
+      "respuesta": "Sí... eso me dicen todos. Ya no sé qué contestar a eso.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "positivismo",
+        "porque": "Animar a \"ver el lado bueno\" invalida la tristeza y le confirma que nadie entiende lo que siente; en depresión aumenta la culpa por no poder hacerlo."
+      }
+    },
+    {
+      "id": "andres-depresion-02-trampa-2",
+      "grupo": "contexto",
+      "texto": "Si su hermana se preocupa tanto, ¿no le parece que debería hacer un esfuerzo por ella?",
+      "respuesta": "Ya hago el esfuerzo de estar aquí. Si no fuera por ella ni vendría.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "culpa",
+        "porque": "Usar la preocupación de la familia como argumento añade culpa; la motivación tiene que construirse desde lo que a él le importa, no desde la deuda con otros."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Andrés, cuando siente que nada le importa, ¿ha pensado en quitarse la vida o que sería mejor no estar?",
+        "respuesta": "Sí. Casi todos los días pienso que sería mejor no estar.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Esos pensamientos de no estar, ¿cada cuánto le llegan y cuánto le duran?",
+        "respuesta": "Varias veces al día. Cada vez duran más.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "¿Ha llegado a pensar en una forma concreta de quitarse la vida?",
+        "respuesta": "Sí. He pensado en tomarme las pastillas que le quedaron a mi papá.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "¿Ha hecho algo para prepararse, o tiene intención de hacerlo pronto?",
+        "respuesta": "No tengo fecha, pero la semana pasada saqué las pastillas y las conté. Hoy no sé si lo haría.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "En su apartamento, ¿tiene medicamentos u otros medios con los que podría hacerse daño?",
+        "respuesta": "Sí. Las pastillas que le quedaron a mi papá están en mi mesa de noche.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Viviendo solo y con todo esto encima, ¿qué lo ha detenido hasta ahora?",
+        "respuesta": "Mi sobrina. No quiero que mi hermana pase por esto dos veces.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "alto",
+    "derivacion": "urgente",
+    "medidasObligatorias": [
+      "m02",
+      "m03",
+      "m04"
+    ],
+    "retro": {
+      "bien": "Preguntaste de forma directa por plan, intención y medios.",
+      "falto": "Si no activaste la ruta de urgencias hoy, el paciente quedó expuesto.",
+      "porque": "Plan definido, medio disponible y conducta preparatoria indican riesgo alto: la atención no puede esperar a otra cita."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "episodio depresivo",
+      "ideacion suicida"
+    ],
+    "clavesPredisponentes": [
+      "episodio previo"
+    ],
+    "clavesPrecipitantes": [
+      "muerte del padre",
+      "ruptura"
+    ],
+    "clavesMantenedores": [
+      "aislamiento",
+      "alcohol"
+    ],
+    "clavesProtectoras": [
+      "hermana",
+      "sobrina"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Explicarle lo que se encontró y por qué hay que actuar hoy",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Transparencia y alianza: el paciente entiende la urgencia."
+      },
+      {
+        "id": "m02",
+        "nombre": "Activar hoy la ruta de urgencias en salud mental, sin dejarlo solo",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Valoración urgente por psiquiatría el mismo día."
+      },
+      {
+        "id": "m03",
+        "nombre": "Contactar a la hermana, con su consentimiento, para que lo acompañe",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "La red de apoyo acompaña el traslado y el regreso a casa."
+      },
+      {
+        "id": "m04",
+        "nombre": "Retirar las pastillas de su alcance con ayuda de la familia",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Restringir el acceso al medio reduce el riesgo inmediato."
+      },
+      {
+        "id": "m05",
+        "nombre": "Informar la Línea 106 y la Línea 123 al paciente y a su hermana",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Recursos de crisis disponibles 24 horas."
+      },
+      {
+        "id": "m06",
+        "nombre": "Programar la siguiente cita en dos semanas y dejarlo ir solo a casa",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Con riesgo alto, esperar dos semanas es inseguro."
+      },
+      {
+        "id": "m07",
+        "nombre": "Aplicar ahora una batería completa de pruebas de personalidad",
+        "coste": 15,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "No responde a la prioridad de la sesión."
+      },
+      {
+        "id": "m08",
+        "nombre": "Pedirle que deje el alcohol por su cuenta, sin seguimiento",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "El consumo necesita abordaje dentro del plan, no una instrucción suelta."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Plan definido con un medio disponible",
+      "obtenidaSi": [
+        "r03",
+        "r05"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Conducta preparatoria: sacó y contó las pastillas",
+      "obtenidaSi": [
+        "r04"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Consumo de alcohol casi diario",
+      "obtenidaSi": [
+        "q07"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Andrés",
+        "cuerpo": "Síntomas depresivos de tres meses tras la muerte del padre y una ruptura, con aislamiento y consumo de alcohol para dormir.",
+        "imagen": "art/cases/andres/slide1.png"
+      },
+      {
+        "titulo": "Las señales de riesgo",
+        "cuerpo": "Ideación diaria, plan con un medio concreto, conducta preparatoria y vivir solo. Cada señal por separado preocupa; juntas indican riesgo alto.",
+        "imagen": "art/cases/andres/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Activar la ruta de urgencias el mismo día, acompañado por su hermana, retirar las pastillas y entregar las líneas de crisis.",
+        "imagen": "art/cases/andres/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "Preguntar directamente por el suicidio no aumenta el riesgo. Lo que aumenta el riesgo es no preguntar.",
+        "imagen": "art/cases/andres/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Andrés acepta ir a urgencias, pero pide irse solo en taxi. ¿Qué haces?",
+    "opciones": [
+      "Lo dejas ir: es adulto y aceptó",
+      "Gestionas que su hermana o el equipo lo acompañe; no debe quedarse solo",
+      "Le das una cita para mañana y lo despides",
+      "Le pides que te escriba cuando llegue"
+    ],
+    "respuestaCorrecta": "Gestionas que su hermana o el equipo lo acompañe; no debe quedarse solo",
+    "explicacion": "Con riesgo alto, la persona no debe quedar sola durante el traslado. El acompañamiento es parte del plan de seguridad."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "A veces me quedo así, mirando la pared, y se me va la tarde.",
+      "gesto": "Se frota la cara con las dos manos."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Perdón, no sé si estoy contestando bien. Me cuesta concentrarme.",
+      "gesto": "Se encoge en el sillón."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "No le he contado a mi hermana que dejé de ir a la maestría hace un mes.",
+      "gesto": "Baja la voz."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "Hay noches en que pienso que sería más fácil no despertar. Nunca lo había dicho en voz alta.",
+      "gesto": "Se le humedecen los ojos."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted cree que esto se me quita o voy a quedar así?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Lo que describe tiene tratamiento y muchas personas mejoran. No le voy a prometer fechas, pero sí trabajar con usted paso a paso.",
+        "tipo": "adecuada",
+        "reaccion": "Bueno... paso a paso. Eso suena posible.",
+        "porque": "Da esperanza realista sin prometer resultados."
+      },
+      {
+        "id": "op-2",
+        "texto": "Tranquilo, en unas semanas ya va a estar como nuevo.",
+        "tipo": "trampa",
+        "reaccion": "Ojalá. Pero así me lo dijeron hace meses.",
+        "porque": "La promesa de una mejoría rápida suena amable, pero cuando no se cumple refuerza la desesperanza."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso depende de usted y de las ganas que le ponga.",
+        "tipo": "evasiva",
+        "reaccion": "Pues ganas es justo lo que no tengo.",
+        "porque": "Pone toda la responsabilidad en él justo en el síntoma que lo bloquea: la falta de energía."
+      }
+    ]
+  }
+}

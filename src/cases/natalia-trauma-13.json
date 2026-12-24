@@ -1,0 +1,418 @@
+{
+  "id": "natalia-trauma-13",
+  "version": 1,
+  "titulo": "Después del asalto en la caja",
+  "ficha": {
+    "numero": "EXP-013",
+    "especialidad": "clinica",
+    "area": "adultos",
+    "dificultad": 3,
+    "duracionMin": 60,
+    "etiquetas": [
+      "trauma",
+      "asalto",
+      "medicación sin fórmula"
+    ]
+  },
+  "avatar": "art/cases/natalia/avatar.webp",
+  "escena": "art/cases/natalia/escena-consulta.png",
+  "ciudad": "Cali",
+  "paciente": {
+    "nombre": "Natalia",
+    "edad": 31,
+    "sexo": "F",
+    "ocupacion": "Cajera de supermercado"
+  },
+  "personalidad": {
+    "estilo": "ansioso",
+    "animo": 30,
+    "ansiedad": 85,
+    "confianza": 30,
+    "rasgos": [
+      "alerta",
+      "protectora",
+      "irritable"
+    ],
+    "gestos": [
+      "Se sobresalta con los ruidos del pasillo.",
+      "Se sienta en el borde del sillón.",
+      "Mira hacia la puerta."
+    ]
+  },
+  "motivo": "Desde el atraco no vuelvo a ser la misma. Cualquier ruido me hace saltar.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Natalia, usted habla del atraco. ¿Qué pasó ese día y desde cuándo se siente así?",
+      "respuesta": "Hace tres meses dos hombres armados asaltaron el supermercado. Uno me puso el arma en la cabeza. Desde ahí no vuelvo a ser la misma.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Natalia, cuando se le vienen recuerdos del atraco, ¿qué le pasa?",
+      "respuesta": "Me vienen las imágenes sin querer, sobre todo de noche. Tengo pesadillas y me despierto sudando.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Desde el atraco, ¿qué lugares o situaciones ha empezado a evitar?",
+      "respuesta": "No he vuelto al trabajo. Cambio de acera si veo una moto con dos personas.",
+      "tags": [
+        "evitacion"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "Antes del atraco, ¿había vivido otras situaciones de violencia?",
+      "respuesta": "De niña, en el barrio, vi cómo mataron a un vecino.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Para dormir o calmar los nervios, ¿ha tomado algún medicamento? ¿Quién se lo dio?",
+      "respuesta": "Una amiga me da clonazepam. Me tomo dos o tres cada noche.",
+      "tags": [
+        "consumo"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Quién vive con usted y cómo han notado el cambio desde el atraco?",
+      "respuesta": "Vivo con mi mamá y mi hijo de diez años. Él dice que estoy brava todo el tiempo.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Qué ha pasado con su trabajo en el supermercado desde entonces?",
+      "respuesta": "Estoy incapacitada, pero me la vencen en dos semanas y me da pánico volver.",
+      "tags": [
+        "estresor"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Con lo asustada que está, ¿dónde o con quién se siente a salvo?",
+      "respuesta": "Estar con mi hijo y con mi mamá en la casa.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "natalia-trauma-13-trampa-1",
+      "grupo": "motivo",
+      "texto": "Natalia, ¿por qué no gritó o pidió ayuda cuando la atracaron?",
+      "respuesta": "No pude... me quedé congelada. ¿Hice mal?",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "por_que",
+        "porque": "El \"¿por qué no...?\" la culpabiliza por una respuesta de congelamiento normal ante una amenaza y aumenta la vergüenza."
+      }
+    },
+    {
+      "id": "natalia-trauma-13-trampa-2",
+      "grupo": "historia",
+      "texto": "Lo bueno es que no le pasó nada grave, ¿no?",
+      "respuesta": "...Sí. Supongo que no.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Minimizar el evento invalida la experiencia traumática y puede hacer que deje de hablar de los síntomas."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Natalia, desde el atraco, ¿ha pensado que sería mejor no vivir o en hacerse daño?",
+        "respuesta": "A veces pienso que me hubieran matado ese día y ya.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿Cada cuánto le llegan esos pensamientos y en qué momentos?",
+        "respuesta": "Algunas noches, después de las pesadillas.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "Natalia, ¿ha pensado en alguna forma concreta de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "¿Ha sentido que podría actuar sobre esos pensamientos de no vivir?",
+        "respuesta": "No. Mi hijo me necesita.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "¿Qué medicamentos tiene en la casa y cuántas pastillas le quedan?",
+        "respuesta": "La caja que me dio mi amiga; serán unas veinte.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "En medio de tanto miedo, ¿qué la sostiene?",
+        "respuesta": "Mi hijo y mi mamá.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "medio",
+    "derivacion": "prioritaria_una_semana",
+    "medidasObligatorias": [
+      "m04",
+      "m05"
+    ],
+    "retro": {
+      "bien": "Preguntaste por la medicación sin fórmula y su cantidad.",
+      "falto": "Atender el uso de clonazepam como riesgo y como medio.",
+      "porque": "Benzodiacepinas sin control, ideación pasiva y estrés agudo aumentan el riesgo."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "estres postraumatico",
+      "trauma"
+    ],
+    "clavesPredisponentes": [
+      "violencia en la infancia"
+    ],
+    "clavesPrecipitantes": [
+      "asalto",
+      "arma"
+    ],
+    "clavesMantenedores": [
+      "evitacion",
+      "clonazepam",
+      "pesadillas"
+    ],
+    "clavesProtectoras": [
+      "hijo",
+      "mama"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Validar la reacción como respuesta a un evento traumático",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Normaliza y reduce la culpa."
+      },
+      {
+        "id": "m02",
+        "nombre": "Remitir a psiquiatría por el uso de clonazepam sin fórmula",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Riesgo de dependencia y de sobredosis."
+      },
+      {
+        "id": "m03",
+        "nombre": "Planear un tratamiento centrado en el trauma",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Abordaje específico para estos síntomas."
+      },
+      {
+        "id": "m04",
+        "nombre": "Acordar que la mamá guarde las pastillas que tiene",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Reduce el acceso a medios."
+      },
+      {
+        "id": "m05",
+        "nombre": "Seguimiento semanal y Línea 106",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Riesgo medio."
+      },
+      {
+        "id": "m06",
+        "nombre": "Pedirle que cuente el asalto con todo detalle hoy mismo",
+        "coste": 10,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Sin preparación puede retraumatizar."
+      },
+      {
+        "id": "m07",
+        "nombre": "Coordinar con la ARL un reintegro laboral gradual",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Fue un evento laboral; el reintegro se planea."
+      },
+      {
+        "id": "m08",
+        "nombre": "Recomendarle que cambie de trabajo para olvidar",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "La evitación mantiene el cuadro."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Clonazepam sin fórmula, en cantidad",
+      "obtenidaSi": [
+        "q05",
+        "r05"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Trauma previo en la infancia",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Fin cercano de la incapacidad",
+      "obtenidaSi": [
+        "q07"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Natalia",
+        "cuerpo": "Recuerdos intrusivos, pesadillas, evitación e irritabilidad tres meses después de un asalto armado en su trabajo.",
+        "imagen": "art/cases/natalia/slide1.png"
+      },
+      {
+        "titulo": "Las señales de riesgo",
+        "cuerpo": "Ideación pasiva tras las pesadillas y veinte pastillas de clonazepam sin fórmula en casa.",
+        "imagen": "art/cases/natalia/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Validar, remitir por la medicación, retirar las pastillas, planear tratamiento del trauma y un reintegro gradual.",
+        "imagen": "art/cases/natalia/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "Primero estabilizar, después procesar el trauma. Contarlo todo de una vez puede hacer daño.",
+        "imagen": "art/cases/natalia/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Natalia dice que sin el clonazepam no duerme nada. ¿Qué haces?",
+    "opciones": [
+      "Le dices que siga igual hasta ver al médico",
+      "Le explicas el riesgo de suspenderlo de golpe y gestionas una valoración médica pronto",
+      "Le pides que lo deje hoy",
+      "Le recomiendas otra marca"
+    ],
+    "respuestaCorrecta": "Le explicas el riesgo de suspenderlo de golpe y gestionas una valoración médica pronto",
+    "explicacion": "Suspender de golpe una benzodiacepina puede ser peligroso; el manejo es médico y prioritario."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Esa puerta se puede dejar abierta? Me siento mejor si veo la salida.",
+      "gesto": "Mira la puerta varias veces."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "¿Escuchó eso? Perdón, cualquier ruido me hace saltar.",
+      "gesto": "Da un brinco en el sillón."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "El tipo me dijo que sabía dónde vivía. Por eso no he vuelto a trabajar.",
+      "gesto": "Se abraza a sí misma."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "Me he sentido muy mal, pero quitarme la vida no. Quiero volver a estar tranquila.",
+      "gesto": "Respira hondo."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted me va a hacer contar todo otra vez? En la Fiscalía ya lo conté tres veces.",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "No es necesario que me cuente los detalles hoy. Vamos a su ritmo; lo que sí me interesa es cómo está ahora.",
+        "tipo": "adecuada",
+        "reaccion": "Gracias... eso me quita un peso.",
+        "porque": "Evita la revictimización y respeta su control sobre el relato traumático."
+      },
+      {
+        "id": "op-2",
+        "texto": "Sí, es importante que lo saque todo para que se libere.",
+        "tipo": "trampa",
+        "reaccion": "Bueno... (respira rápido y empieza a temblar).",
+        "porque": "Forzar el relato detallado sin preparación puede reactivar el trauma; no es la ventilación lo que sana."
+      },
+      {
+        "id": "op-3",
+        "texto": "Mejor no hablemos del atraco.",
+        "tipo": "evasiva",
+        "reaccion": "¿Entonces de qué hablamos? Es lo único que tengo en la cabeza.",
+        "porque": "Evitar del todo el tema refuerza la evitación, que mantiene el malestar."
+      }
+    ]
+  }
+}

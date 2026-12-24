@@ -1,0 +1,418 @@
+{
+  "id": "efrain-inundacion-28",
+  "version": 1,
+  "titulo": "Después de la inundación en La Mojana",
+  "ficha": {
+    "numero": "EXP-028",
+    "especialidad": "social",
+    "area": "crisis",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "emergencias",
+      "inundación",
+      "comunidad rural"
+    ]
+  },
+  "avatar": "art/cases/efrain/avatar.webp",
+  "escena": "art/cases/efrain/escena-consulta.png",
+  "ciudad": "San Marcos, Sucre",
+  "paciente": {
+    "nombre": "Efraín",
+    "edad": 70,
+    "sexo": "M",
+    "ocupacion": "Campesino"
+  },
+  "personalidad": {
+    "estilo": "colaborador",
+    "animo": 40,
+    "ansiedad": 45,
+    "confianza": 60,
+    "rasgos": [
+      "sereno",
+      "sabio",
+      "preocupado"
+    ],
+    "gestos": [
+      "Se quita el sombrero al hablar.",
+      "Cuenta historias del pueblo.",
+      "Se queda en silencio pensando en el ganado."
+    ]
+  },
+  "motivo": "El agua se llevó la cosecha y los animales. Estamos en el albergue de la escuela.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Don Efraín, el agua se llevó la cosecha y los animales. ¿Cómo están usted y su familia hoy en el albergue?",
+      "respuesta": "Estamos en el albergue de la escuela hace diez días. El agua se llevó la cosecha, las vacas y la mitad de la casa.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Don Efraín, con lo que perdió, ¿qué es lo que más le preocupa ahora?",
+      "respuesta": "Mi esposa no come y no duerme. Y qué vamos a hacer cuando baje el agua.",
+      "tags": [
+        "necesidad",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "En el albergue de la escuela, ¿cómo ha dormido?",
+      "respuesta": "Poco. Me despierto pensando en el ganado.",
+      "tags": [
+        "sintoma"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "En La Mojana, ¿habían vivido inundaciones antes?",
+      "respuesta": "En 2010 y en 2021. Cada vez es peor.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Las otras veces que se inundaron, ¿cómo salieron adelante?",
+      "respuesta": "Entre vecinos levantamos las casas. Nos ayudamos.",
+      "tags": [
+        "recursos"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Cómo están las demás familias en el albergue?",
+      "respuesta": "Hay peleas por el espacio y la comida. Los niños no tienen qué hacer.",
+      "tags": [
+        "grupo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Qué ayudas han recibido desde la inundación?",
+      "respuesta": "Mercados de la alcaldía. Nadie nos ha explicado lo de la reparación.",
+      "tags": [
+        "ruta"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "En medio de esta pérdida, ¿qué le da fuerza?",
+      "respuesta": "La fe y mis nietos. Y que acá todos nos conocemos.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "efrain-inundacion-28-trampa-1",
+      "grupo": "motivo",
+      "texto": "Don Efraín, por lo menos usted y su familia están vivos, eso es lo importante, ¿no?",
+      "respuesta": "Sí, sí... gracias a Dios.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "positivismo",
+        "porque": "Señalar \"lo positivo\" antes de escuchar la pérdida invalida el duelo por la tierra, los animales y el trabajo de toda una vida."
+      }
+    },
+    {
+      "id": "efrain-inundacion-28-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Y no han pensado en irse a vivir a la ciudad, donde no se inunda?",
+      "respuesta": "Yo no sé hacer nada en la ciudad. Mi vida es el campo.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "consejo",
+        "porque": "Sugerir abandonar el territorio desconoce su identidad campesina y sus redes; las decisiones de reasentamiento son colectivas."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Don Efraín, con todo lo que se llevó el agua, ¿ha pensado en morir o en hacerse daño?",
+        "respuesta": "No. Uno ya está viejo, pero hay que seguir.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Cuando piensa en lo perdido, ¿qué tan seguido se siente sin esperanza?",
+        "respuesta": "Algunas noches, cuando pienso en lo perdido.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En esas noches en el albergue, ¿ha pensado en alguna forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Don Efraín, ¿ha sentido ganas de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "Con la inundación, ¿qué pasó con sus medicamentos?",
+        "respuesta": "Los de la tensión, pero se me mojaron y no he podido reponerlos.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "En el albergue, ¿qué lo sostiene?",
+        "respuesta": "Mi esposa, mis nietos y la comunidad.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m05"
+    ],
+    "retro": {
+      "bien": "Preguntaste por su esposa y por la comunidad, no solo por él.",
+      "falto": "Reponer su medicación para la tensión.",
+      "porque": "En emergencias, lo básico de salud física también protege la salud mental."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "perdidas",
+      "emergencia",
+      "estres"
+    ],
+    "clavesPredisponentes": [
+      "inundaciones previas"
+    ],
+    "clavesPrecipitantes": [
+      "inundacion"
+    ],
+    "clavesMantenedores": [
+      "hacinamiento",
+      "incertidumbre",
+      "falta de informacion"
+    ],
+    "clavesProtectoras": [
+      "fe",
+      "nietos",
+      "comunidad",
+      "experiencia previa"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Ofrecer primeros auxilios psicológicos a la familia",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Escuchar, calmar y atender necesidades."
+      },
+      {
+        "id": "m02",
+        "nombre": "Gestionar atención médica para él y para su esposa",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Medicamentos perdidos y una persona que no come ni duerme."
+      },
+      {
+        "id": "m03",
+        "nombre": "Organizar con la comunidad actividades para los niños en el albergue",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Rutina y protección para la infancia."
+      },
+      {
+        "id": "m04",
+        "nombre": "Facilitar espacios de organización comunitaria en el albergue",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Recuperar la capacidad colectiva que ya tienen."
+      },
+      {
+        "id": "m05",
+        "nombre": "Acordar seguimiento y señales de alerta en la familia",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Atento al estado de la esposa."
+      },
+      {
+        "id": "m06",
+        "nombre": "Hacer una sesión grupal obligatoria para que todos cuenten lo vivido",
+        "coste": 10,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "El relato forzado puede empeorar el impacto."
+      },
+      {
+        "id": "m07",
+        "nombre": "Gestionar información clara sobre las ayudas y la reconstrucción",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La incertidumbre aumenta la angustia."
+      },
+      {
+        "id": "m08",
+        "nombre": "Diagnosticar trastornos a los albergados",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Las reacciones son esperables en la fase aguda."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Esposa que no come ni duerme",
+      "obtenidaSi": [
+        "q02"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Medicamentos perdidos",
+      "obtenidaSi": [
+        "r05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Experiencia comunitaria previa",
+      "obtenidaSi": [
+        "q05"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué pasaba con Efraín",
+        "cuerpo": "Un campesino mayor y su familia en un albergue tras perder cosecha, animales y casa.",
+        "imagen": "art/cases/efrain/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "La esposa está peor que él, perdió sus medicamentos y la comunidad ya superó emergencias antes.",
+        "imagen": "art/cases/efrain/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Primeros auxilios psicológicos, atención médica, actividades para los niños y organización comunitaria.",
+        "imagen": "art/cases/efrain/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En desastres, se refuerzan los recursos que la comunidad ya tiene.",
+        "imagen": "art/cases/efrain/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Un funcionario te pide aplicar una prueba de depresión a todos los albergados. ¿Qué respondes?",
+    "opciones": [
+      "La aplicas para tener datos",
+      "Explicas que en la fase aguda se priorizan necesidades básicas y apoyo psicosocial, y se identifica a quien necesite más ayuda",
+      "Te niegas a cualquier evaluación",
+      "Que lo haga otro profesional"
+    ],
+    "respuestaCorrecta": "Explicas que en la fase aguda se priorizan necesidades básicas y apoyo psicosocial, y se identifica a quien necesite más ayuda",
+    "explicacion": "En emergencias, el tamizaje masivo temprano no es la prioridad; se identifica a las personas en mayor riesgo."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "En el albergue los niños no paran de preguntar cuándo volvemos.",
+      "gesto": "Le da vueltas al sombrero."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Mi señora no come casi nada. Eso sí me preocupa más que yo.",
+      "gesto": "Mira hacia la ventana."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Esta es la tercera vez que el agua nos saca. Ya no sé si me quedan fuerzas para empezar otra vez.",
+      "gesto": "Se le humedecen los ojos."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, señorita, uno no piensa en eso. Uno piensa en los nietos.",
+      "gesto": "Se endereza en la silla."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Ustedes nos van a ayudar con lo de las casas o esto es solo hablar?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Yo no manejo las ayudas de vivienda, pero sí le puedo orientar a dónde ir y acompañar a la comunidad para que la escuchen.",
+        "tipo": "adecuada",
+        "reaccion": "Bueno, eso ya es algo. Gracias por ser clara.",
+        "porque": "Aclara el rol del psicólogo sin crear falsas expectativas y conecta con rutas reales."
+      },
+      {
+        "id": "op-2",
+        "texto": "Claro, don Efraín, ya vamos a gestionar todo eso.",
+        "tipo": "trampa",
+        "reaccion": "Así dijeron los de la vez pasada...",
+        "porque": "Prometer lo que no depende de uno genera desconfianza cuando no se cumple; en comunidades revictimizadas es especialmente dañino."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso no es tema de esta conversación.",
+        "tipo": "evasiva",
+        "reaccion": "Pues para nosotros es el único tema.",
+        "porque": "Desconoce la necesidad más urgente de la persona; la atención psicosocial articula lo emocional con lo práctico."
+      }
+    ]
+  }
+}

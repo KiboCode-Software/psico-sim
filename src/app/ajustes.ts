@@ -1,0 +1,44 @@
+import { create } from 'zustand';
+
+const KEY = 'psico-sim:ajustes';
+
+export const TAMANOS = [1, 1.15, 1.3] as const;
+
+interface Ajustes {
+  /** Índice en TAMANOS. */
+  letra: number;
+  /** Lee en voz alta lo que dice el paciente. */
+  voz: boolean;
+  /** Sonido del cuarto y de la lluvia. */
+  ambiente: boolean;
+  /** Muestra frases sugeridas en la entrevista. */
+  guia: boolean;
+}
+
+const INICIAL: Ajustes = { letra: 0, voz: false, ambiente: false, guia: true };
+
+function leer(): Ajustes {
+  try {
+    const a = { ...INICIAL, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Ajustes>) };
+    return { ...a, letra: TAMANOS[a.letra] ? a.letra : 0 };
+  } catch {
+    return INICIAL;
+  }
+}
+
+interface AjustesState extends Ajustes {
+  cambiar: (p: Partial<Ajustes>) => void;
+}
+
+export const useAjustes = create<AjustesState>((set, get) => ({
+  ...leer(),
+  cambiar: (p) => {
+    set(p);
+    const { letra, voz, ambiente, guia } = get();
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ letra, voz, ambiente, guia }));
+    } catch {
+      // sin almacenamiento: el ajuste dura hasta recargar
+    }
+  },
+}));

@@ -1,0 +1,416 @@
+{
+  "id": "marcela-declaracion-23",
+  "version": 1,
+  "titulo": "Miedo a declarar en la audiencia",
+  "ficha": {
+    "numero": "EXP-023",
+    "especialidad": "juridica",
+    "area": "adultos",
+    "dificultad": 1,
+    "duracionMin": 60,
+    "etiquetas": [
+      "víctima",
+      "audiencia",
+      "acompañamiento"
+    ]
+  },
+  "avatar": "art/cases/marcela/avatar.webp",
+  "escena": "art/cases/marcela/escena-consulta.png",
+  "ciudad": "Cúcuta",
+  "paciente": {
+    "nombre": "Marcela",
+    "edad": 30,
+    "sexo": "F",
+    "ocupacion": "Vendedora de almacén"
+  },
+  "personalidad": {
+    "estilo": "ansioso",
+    "animo": 60,
+    "ansiedad": 70,
+    "confianza": 50,
+    "rasgos": [
+      "sencilla",
+      "creyente",
+      "nerviosa"
+    ],
+    "gestos": [
+      "Se frota las manos.",
+      "Reza en voz baja.",
+      "Pregunta si lo está haciendo bien."
+    ]
+  },
+  "motivo": "Tengo que declarar en la audiencia contra el que me robó. Me tiembla todo de pensarlo.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Marcela, dice que le tiembla todo al pensar en la audiencia. ¿Qué la trae hoy?",
+      "respuesta": "La próxima semana declaro en la audiencia contra el hombre que me robó con cuchillo. Me tiembla todo de pensarlo.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Marcela, de la audiencia, ¿qué es lo que más le preocupa?",
+      "respuesta": "Verlo en la sala y quedarme en blanco. Que no me crean.",
+      "tags": [
+        "preocupacion",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Desde el robo hasta hoy, ¿cómo ha estado?",
+      "respuesta": "Ya mejor, eso fue hace ocho meses. Solo me pongo nerviosa con esto de la audiencia.",
+      "tags": [
+        "curso"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Ha estado antes en un juzgado o en una audiencia?",
+      "respuesta": "Nunca. No sé ni cómo es por dentro.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Quién le ha explicado cómo funciona el proceso penal?",
+      "respuesta": "Una abogada de la Fiscalía me llamó una vez.",
+      "tags": [
+        "ruta"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Quién podría acompañarla el día de la audiencia?",
+      "respuesta": "Mi esposo, si le dan permiso en el trabajo.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Le preocupa su seguridad por haber denunciado al hombre que la robó?",
+      "respuesta": "Un poco. Él vive cerca de mi barrio.",
+      "tags": [
+        "seguridad"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Cuando se pone nerviosa, ¿qué la ayuda?",
+      "respuesta": "Rezar y hablar con mi mamá.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "marcela-declaracion-23-trampa-1",
+      "grupo": "motivo",
+      "texto": "Marcela, tranquila, usted va a ver que todo sale bien en la audiencia.",
+      "respuesta": "Ojalá... pero usted no sabe cómo me mira ese tipo.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "tranquiliza",
+        "porque": "La tranquilización prematura no reduce la ansiedad anticipatoria y le transmite que su miedo no se entiende."
+      }
+    },
+    {
+      "id": "marcela-declaracion-23-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Y usted está segura de que fue él? A veces la memoria nos engaña.",
+      "respuesta": "¿Cómo así? Claro que fue él... ¿o usted no me cree?",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "duda",
+        "porque": "Cuestionar el testimonio de la víctima en una preparación psicológica la revictimiza y no es el rol del psicólogo que la acompaña."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Marcela, con los nervios por la audiencia, ¿ha tenido pensamientos de morir o de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿En qué momentos se siente desbordada por lo de la audiencia?",
+        "respuesta": "Solo cuando pienso en la audiencia.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En los momentos de más angustia, ¿ha pensado en hacerse daño de alguna forma?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Marcela, ¿ha sentido ganas de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "¿Está tomando algo para los nervios antes de la audiencia?",
+        "respuesta": "Aromática de toronjil.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Para enfrentar la audiencia, ¿en quién se apoya?",
+        "respuesta": "Mi esposo, mi mamá y mi niña.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m01"
+    ],
+    "retro": {
+      "bien": "Preguntaste por su seguridad además de su ansiedad.",
+      "falto": "Explicar los límites de tu rol en el proceso.",
+      "porque": "Debe saber que tu apoyo no influye en lo que va a declarar."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "ansiedad anticipatoria",
+      "audiencia"
+    ],
+    "clavesPredisponentes": [
+      "primera vez en un juzgado"
+    ],
+    "clavesPrecipitantes": [
+      "citacion a declarar"
+    ],
+    "clavesMantenedores": [
+      "miedo a verlo",
+      "incertidumbre"
+    ],
+    "clavesProtectoras": [
+      "esposo",
+      "mama",
+      "fe"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Explicar su rol: acompañar su bienestar, sin intervenir en el contenido de lo que declara",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Protege la validez de su testimonio."
+      },
+      {
+        "id": "m02",
+        "nombre": "Explicarle cómo es una audiencia, quiénes estarán y qué derechos tiene como víctima",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Lo desconocido aumenta la ansiedad."
+      },
+      {
+        "id": "m03",
+        "nombre": "Enseñar técnicas de respiración y anclaje para el día de la audiencia",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Manejo de la ansiedad en el momento."
+      },
+      {
+        "id": "m04",
+        "nombre": "Coordinar con la Fiscalía medidas para que no tenga contacto con el acusado",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Por su seguridad y tranquilidad."
+      },
+      {
+        "id": "m05",
+        "nombre": "Ensayar con ella lo que debe decir en la declaración",
+        "coste": 10,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Contamina el testimonio."
+      },
+      {
+        "id": "m06",
+        "nombre": "Planear con ella quién la acompaña y cómo llega ese día",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Apoyo concreto."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recomendarle que no vaya si se siente muy nerviosa",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Tiene obligaciones y derechos en el proceso; se le apoya para asistir."
+      },
+      {
+        "id": "m08",
+        "nombre": "Programar una sesión después de la audiencia",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Cierre y seguimiento."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Primera vez en un juzgado",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Miedo a encontrarse con el acusado",
+      "obtenidaSi": [
+        "q02",
+        "q07"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Orientación escasa del proceso",
+      "obtenidaSi": [
+        "q05"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Marcela",
+        "cuerpo": "Ansiedad anticipatoria antes de declarar como víctima, sin otros síntomas relevantes.",
+        "imagen": "art/cases/marcela/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "No conoce el proceso, teme encontrarse con el acusado y ha tenido poca orientación.",
+        "imagen": "art/cases/marcela/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Explicar tu rol, informar cómo es la audiencia, enseñar manejo de la ansiedad y coordinar su seguridad.",
+        "imagen": "art/cases/marcela/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "Preparar a una víctima es cuidar su bienestar, nunca decirle qué declarar.",
+        "imagen": "art/cases/marcela/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Marcela te pregunta qué debería decir si le preguntan cuánto duró el robo. ¿Qué respondes?",
+    "opciones": [
+      "Le sugieres un tiempo aproximado",
+      "Le dices que responda solo lo que recuerde, y que \"no recuerdo\" también es una respuesta válida",
+      "Le dices que diga lo mismo que en la denuncia",
+      "Le pides que lo consulte con su esposo"
+    ],
+    "respuestaCorrecta": "Le dices que responda solo lo que recuerde, y que \"no recuerdo\" también es una respuesta válida",
+    "explicacion": "El acompañamiento no orienta el contenido; se le recuerda que puede decir lo que recuerda."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Usted va a estar ese día en el juzgado?",
+      "gesto": "Se aprieta las manos."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Se me viene la imagen del cuchillo y siento que me falta el aire.",
+      "gesto": "Respira rápido."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Mi mamá no quiere que declare. Dice que es peligroso. Yo sí quiero.",
+      "gesto": "Levanta la mirada, decidida."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, no he pensado en hacerme daño. Tengo a mi niña.",
+      "gesto": "Se toca el pecho."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Le puedo pedir que me diga qué decir en la audiencia para que no me enrede?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "No puedo decirle qué declarar, porque su testimonio tiene que ser suyo. Sí puedo explicarle cómo es la audiencia y practicar cómo manejar los nervios.",
+        "tipo": "adecuada",
+        "reaccion": "Ah, ok. Eso de los nervios es lo que más necesito.",
+        "porque": "Protege la validez del testimonio y responde a su necesidad real: manejar la ansiedad."
+      },
+      {
+        "id": "op-2",
+        "texto": "Claro, ensayemos lo que va a decir para que quede perfecto.",
+        "tipo": "trampa",
+        "reaccion": "Sí, por favor. ¿Qué le digo si me preguntan por la hora?",
+        "porque": "Ensayar el contenido del testimonio lo contamina y puede invalidar la declaración."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso hágalo con el fiscal.",
+        "tipo": "evasiva",
+        "reaccion": "El fiscal casi no me contesta...",
+        "porque": "La deja sin apoyo y no aclara lo que sí puede hacer el psicólogo."
+      }
+    ]
+  }
+}

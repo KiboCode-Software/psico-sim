@@ -1,0 +1,416 @@
+{
+  "id": "daniela-vocacional-19",
+  "version": 1,
+  "titulo": "\"Mis papás quieren que estudie Medicina\"",
+  "ficha": {
+    "numero": "EXP-019",
+    "especialidad": "educativa",
+    "area": "infancia",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "orientación vocacional",
+      "presión familiar",
+      "adolescente"
+    ]
+  },
+  "avatar": "art/cases/daniela/avatar.webp",
+  "escena": "art/cases/daniela/escena-consulta.png",
+  "ciudad": "Villavicencio",
+  "paciente": {
+    "nombre": "Daniela",
+    "edad": 17,
+    "sexo": "F",
+    "ocupacion": "Estudiante de grado once"
+  },
+  "personalidad": {
+    "estilo": "colaborador",
+    "animo": 50,
+    "ansiedad": 60,
+    "confianza": 55,
+    "rasgos": [
+      "creativa",
+      "responsable",
+      "conciliadora"
+    ],
+    "gestos": [
+      "Se mira los dedos manchados de pintura.",
+      "Sonríe al hablar de arte.",
+      "Duda antes de hablar de sus papás."
+    ]
+  },
+  "motivo": "Mis papás quieren que estudie Medicina. Yo quiero Artes, pero me da miedo decirlo.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Daniela, dices que tus papás quieren Medicina y tú Artes. ¿Qué te trae a orientación en este momento?",
+      "respuesta": "Falta poco para el Saber 11 y no sé qué estudiar. Mis papás quieren Medicina. Yo quiero Artes Plásticas.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Daniela, con esta decisión encima, ¿cómo te has sentido estas semanas?",
+      "respuesta": "Ansiosa. No duermo bien y lloro cuando me preguntan qué voy a estudiar.",
+      "tags": [
+        "emocion",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "¿Cómo te va en las materias que tienen que ver con Medicina y con Artes?",
+      "respuesta": "Bien en todo. En química y biología normal; en artes soy la mejor.",
+      "tags": [
+        "rendimiento"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Por qué crees que tus papás quieren que estudies Medicina?",
+      "respuesta": "Mi papá quería ser médico y no pudo. Mi hermano mayor ya está en Medicina.",
+      "tags": [
+        "familia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Qué has hecho hasta ahora en el arte?",
+      "respuesta": "Gané un concurso departamental de pintura el año pasado.",
+      "tags": [
+        "recursos"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Has podido hablar con tus papás de que quieres estudiar Artes?",
+      "respuesta": "Una vez. Mi papá dijo que de arte uno se muere de hambre.",
+      "tags": [
+        "conflicto",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Además de tus papás, ¿quién te apoya con lo del arte?",
+      "respuesta": "Con mi profesora de artes y con mi tía, que es diseñadora.",
+      "tags": [
+        "red"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Si estudiaras Artes, ¿cómo te imaginas en diez años?",
+      "respuesta": "Con un taller propio, dando clases y exponiendo.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "daniela-vocacional-19-trampa-1",
+      "grupo": "motivo",
+      "texto": "Daniela, tus papás solo quieren lo mejor para ti. ¿No crees que deberías darle una oportunidad a Medicina?",
+      "respuesta": "Sí, ya sé... todos me dicen eso.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "consejo",
+        "porque": "Tomar partido por la opción de los padres anula la exploración vocacional, que es justamente el objetivo; ella deja de decir lo que piensa."
+      }
+    },
+    {
+      "id": "daniela-vocacional-19-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Y de Artes sí se puede vivir?",
+      "respuesta": "Pues... no sé. Ya no sé si es buena idea.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "juicio",
+        "porque": "Una duda sobre la viabilidad, sin datos, funciona como desaprobación y refuerza el miedo que la trajo."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Daniela, con la presión de tus papás, ¿has pensado en morir o en hacerte daño?",
+        "respuesta": "No. Estoy estresada, pero no.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Cuando discuten por la carrera, ¿qué tan seguido te sientes sin salida?",
+        "respuesta": "Cuando discutimos, pero se me pasa.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En los momentos de más presión, ¿has pensado en alguna forma de hacerte daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Daniela, ¿has tenido ganas de hacerte daño?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "En tu casa, ¿tienes a tu alcance medicamentos u objetos peligrosos?",
+        "respuesta": "Lo normal de una casa.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Cuando la presión por la carrera es mucha, ¿qué te ayuda?",
+        "respuesta": "Pintar y hablar con mi tía.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m07"
+    ],
+    "retro": {
+      "bien": "Descartaste riesgo sin convertir la orientación en un caso clínico.",
+      "falto": "Acordar señales de alerta en época de exámenes.",
+      "porque": "El conflicto familiar y el examen pueden aumentar la ansiedad."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "indecision vocacional",
+      "ansiedad"
+    ],
+    "clavesPredisponentes": [
+      "expectativas del padre"
+    ],
+    "clavesPrecipitantes": [
+      "saber 11",
+      "fin del bachillerato"
+    ],
+    "clavesMantenedores": [
+      "conflicto familiar",
+      "miedo a decepcionar"
+    ],
+    "clavesProtectoras": [
+      "tia",
+      "profesora de artes",
+      "talento"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Explorar intereses, aptitudes y valores con herramientas de orientación",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Decisión basada en información."
+      },
+      {
+        "id": "m02",
+        "nombre": "Investigar con ella programas, campo laboral y costos de las opciones",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Responde con datos al temor de \"morirse de hambre\"."
+      },
+      {
+        "id": "m03",
+        "nombre": "Preparar con ella una conversación con sus padres",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Fortalece su voz en la familia."
+      },
+      {
+        "id": "m04",
+        "nombre": "Ofrecer una sesión familiar de orientación",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Los padres también necesitan información."
+      },
+      {
+        "id": "m05",
+        "nombre": "Decirle que estudie lo que quieren sus padres para evitar problemas",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Desconoce su autonomía y su proyecto de vida."
+      },
+      {
+        "id": "m06",
+        "nombre": "Decirle que ignore a sus padres y se inscriba sola",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Profundiza el conflicto sin acompañarla."
+      },
+      {
+        "id": "m07",
+        "nombre": "Acordar seguimiento y señales de alerta en época de exámenes",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Atento a la ansiedad."
+      },
+      {
+        "id": "m08",
+        "nombre": "Enseñar técnicas de manejo de la ansiedad para el examen",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Apoyo para el Saber 11."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Expectativa heredada del padre",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Talento reconocido en artes",
+      "obtenidaSi": [
+        "q05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Red de apoyo en el arte (tía y profesora)",
+      "obtenidaSi": [
+        "q07"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Daniela",
+        "cuerpo": "Ansiedad por elegir carrera entre lo que desea y lo que esperan sus padres, cerca del Saber 11.",
+        "imagen": "art/cases/daniela/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "La expectativa viene del sueño no cumplido del padre. Ella tiene talento demostrado y red en el arte.",
+        "imagen": "art/cases/daniela/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Orientar con información, preparar la conversación familiar e incluir a los padres.",
+        "imagen": "art/cases/daniela/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "La orientación vocacional acompaña la decisión; no la toma por la persona.",
+        "imagen": "art/cases/daniela/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "El padre llama a pedirte que \"la convenzas\" de estudiar Medicina. ¿Qué respondes?",
+    "opciones": [
+      "Aceptas, él paga el colegio",
+      "Le explicas tu rol y lo invitas a una sesión familiar para revisar juntos la información",
+      "Le dices que Daniela tiene razón",
+      "Le cuentas lo que Daniela dijo en sesión"
+    ],
+    "respuestaCorrecta": "Le explicas tu rol y lo invitas a una sesión familiar para revisar juntos la información",
+    "explicacion": "El orientador no toma partido ni rompe la confidencialidad: facilita el diálogo con información."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Le puedo mostrar algo? Tengo fotos de mis dibujos en el celular.",
+      "gesto": "Saca el celular con una sonrisa tímida."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Si mi papá se entera de que vine a hablar de esto, me mata. Bueno, es una forma de decir.",
+      "gesto": "Se ríe nerviosa."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Me presenté a un concurso de ilustración y quedé finalista. No se lo he contado a nadie en la casa.",
+      "gesto": "Le brillan los ojos."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, nunca he pensado en hacerme daño. Es más bien que me siento atrapada.",
+      "gesto": "Juega con la manga del saco."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted qué haría en mi lugar?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "No te voy a decir qué escoger, pero sí te ayudo a mirar tus opciones y a preparar cómo hablar con tus papás.",
+        "tipo": "adecuada",
+        "reaccion": "Eso me sirve más, la verdad.",
+        "porque": "La orientación vocacional acompaña la decisión; no la toma por la estudiante."
+      },
+      {
+        "id": "op-2",
+        "texto": "Yo estudiaría lo que me hace feliz, sin importar lo que digan.",
+        "tipo": "trampa",
+        "reaccion": "Usted lo dice fácil porque no vive con mi papá.",
+        "porque": "Suena empoderador, pero da un consejo personal que ignora su contexto familiar y la deja sola frente al conflicto."
+      },
+      {
+        "id": "op-3",
+        "texto": "Lo que hagan tus papás está bien, ellos pagan.",
+        "tipo": "evasiva",
+        "reaccion": "Ah... ok.",
+        "porque": "Reduce la decisión a lo económico y cierra la exploración."
+      }
+    ]
+  }
+}

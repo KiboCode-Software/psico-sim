@@ -1,0 +1,417 @@
+{
+  "id": "sandra-acoso-laboral-21",
+  "version": 1,
+  "titulo": "Humillaciones del jefe frente al equipo",
+  "ficha": {
+    "numero": "EXP-021",
+    "especialidad": "organizacional",
+    "area": "adultos",
+    "dificultad": 3,
+    "duracionMin": 60,
+    "etiquetas": [
+      "acoso laboral",
+      "comité de convivencia",
+      "riesgo psicosocial"
+    ]
+  },
+  "avatar": "art/cases/sandra/avatar.webp",
+  "escena": "art/cases/sandra/escena-consulta.png",
+  "ciudad": "Pereira",
+  "paciente": {
+    "nombre": "Sandra",
+    "edad": 36,
+    "sexo": "F",
+    "ocupacion": "Auxiliar contable"
+  },
+  "personalidad": {
+    "estilo": "ansioso",
+    "animo": 30,
+    "ansiedad": 75,
+    "confianza": 35,
+    "rasgos": [
+      "responsable",
+      "íntegra",
+      "temerosa"
+    ],
+    "gestos": [
+      "Contiene el llanto.",
+      "Aprieta un pañuelo.",
+      "Baja la voz al hablar del jefe."
+    ]
+  },
+  "motivo": "Mi jefe me grita delante de todos y me quitó todas mis funciones. Ya no aguanto.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Sandra, dice que su jefe le grita delante de todos y le quitó sus funciones. ¿Qué ha pasado exactamente?",
+      "respuesta": "Mi jefe me grita delante de todos, me dice inútil y hace tres meses me quitó todas mis funciones. Me tiene sentada sin hacer nada.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Sandra, ¿Cómo le ha afectado esto en el cuerpo y en el sueño?",
+      "respuesta": "Lloro antes de entrar, tengo gastritis y no duermo.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "¿Desde cuándo empezó su jefe a tratarla así? ¿Pasó algo antes?",
+      "respuesta": "Desde que me negué a firmar unos soportes que no cuadraban, hace cinco meses.",
+      "tags": [
+        "inicio"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Cómo era su trabajo como auxiliar contable antes de esto?",
+      "respuesta": "Llevaba ocho años sin problemas y con buenas evaluaciones.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Sabe si su jefe ha tratado así a otras personas?",
+      "respuesta": "Una compañera renunció el año pasado por lo mismo.",
+      "tags": [
+        "patron"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Ha reportado lo que pasa con su jefe? ¿Qué la ha detenido?",
+      "respuesta": "No. Me da miedo que me echen; soy cabeza de hogar.",
+      "tags": [
+        "barrera",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Tiene correos, mensajes o testigos de lo que pasa?",
+      "respuesta": "Correos donde me quita funciones y dos compañeros que han visto los gritos.",
+      "tags": [
+        "pruebas"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Si dice que ya no aguanta, ¿qué necesitaría en este momento?",
+      "respuesta": "Que pare. Y conservar mi trabajo.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "sandra-acoso-laboral-21-trampa-1",
+      "grupo": "motivo",
+      "texto": "Sandra, ¿y usted le ha dicho a su jefe cómo se siente? A veces la gente no se da cuenta.",
+      "respuesta": "Sí... bueno, una vez. Me gritó más.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "consejo",
+        "porque": "Proponer que lo hable directamente con el agresor ignora la asimetría de poder y puede exponerla a más hostigamiento."
+      }
+    },
+    {
+      "id": "sandra-acoso-laboral-21-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿No será que usted se lo toma muy personal? Hay jefes así con todo el mundo.",
+      "respuesta": "Puede ser... Ya ni sé si estoy exagerando.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Normalizar el maltrato hace que dude de su propia percepción, un efecto típico del acoso laboral."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Sandra, cuando dice que ya no aguanta, ¿ha pensado en morir o en hacerse daño?",
+        "respuesta": "A veces pienso que sería mejor desaparecer.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿En qué momentos le llegan esos pensamientos y cada cuánto?",
+        "respuesta": "Los domingos en la noche y después de un mal día.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "Después de un mal día con su jefe, ¿ha pensado en alguna forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Sandra, ¿ha sentido que podría hacerlo?",
+        "respuesta": "No. Mis hijos me necesitan.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "Para dormir o para la ansiedad, ¿qué medicamentos tiene en la casa?",
+        "respuesta": "Omeprazol y unos para dormir que me regaló una vecina.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Con todo lo que pasa en la oficina, ¿qué la sostiene?",
+        "respuesta": "Mis dos hijos y mi hermana.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "medio",
+    "derivacion": "prioritaria_una_semana",
+    "medidasObligatorias": [
+      "m01",
+      "m02"
+    ],
+    "retro": {
+      "bien": "Preguntaste por la ideación sin minimizar el acoso.",
+      "falto": "Atender los medicamentos para dormir sin fórmula.",
+      "porque": "Ideación pasiva con un estresor activo y medios disponibles exige seguimiento cercano."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "acoso laboral",
+      "ideacion pasiva"
+    ],
+    "clavesPredisponentes": [
+      "cabeza de hogar"
+    ],
+    "clavesPrecipitantes": [
+      "se nego a firmar",
+      "retiro de funciones"
+    ],
+    "clavesMantenedores": [
+      "miedo a perder el empleo",
+      "gritos"
+    ],
+    "clavesProtectoras": [
+      "hijos",
+      "hermana",
+      "companeros testigos"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Acordar seguimiento semanal, Línea 106 y retiro de las pastillas sin fórmula",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Riesgo medio."
+      },
+      {
+        "id": "m02",
+        "nombre": "Remitir a atención clínica por EPS por los síntomas",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "El malestar requiere atención especializada."
+      },
+      {
+        "id": "m03",
+        "nombre": "Orientarla sobre el comité de convivencia laboral y la Ley 1010 de 2006",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Rutas formales frente al acoso laboral."
+      },
+      {
+        "id": "m04",
+        "nombre": "Recomendarle documentar los hechos y guardar los correos",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Las pruebas sostienen la queja."
+      },
+      {
+        "id": "m05",
+        "nombre": "Contarle al jefe la queja para \"aclarar el malentendido\"",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "La expone a represalias sin su consentimiento."
+      },
+      {
+        "id": "m06",
+        "nombre": "Proponer a la empresa evaluar el riesgo psicosocial del área",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Hay un patrón: una compañera renunció por lo mismo."
+      },
+      {
+        "id": "m07",
+        "nombre": "Decirle que aguante porque necesita el trabajo",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Normaliza el acoso."
+      },
+      {
+        "id": "m08",
+        "nombre": "Remitir a medicina laboral por la gastritis y el insomnio",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Síntomas físicos asociados al estrés."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "El acoso empezó tras negarse a firmar soportes",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Patrón: otra compañera renunció",
+      "obtenidaSi": [
+        "q05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Pruebas y testigos disponibles",
+      "obtenidaSi": [
+        "q07"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Sandra",
+        "cuerpo": "Humillaciones públicas y retiro de funciones durante meses, con síntomas físicos, insomnio e ideación pasiva.",
+        "imagen": "art/cases/sandra/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Empezó tras negarse a algo irregular, no es la primera persona afectada y hay pruebas.",
+        "imagen": "art/cases/sandra/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Proteger su seguridad emocional, orientar sobre las rutas de acoso laboral y documentar, sin exponerla.",
+        "imagen": "art/cases/sandra/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En el acoso laboral, la persona decide cuándo y cómo denunciar. Tu papel es informar y proteger.",
+        "imagen": "art/cases/sandra/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Sandra no quiere poner la queja todavía por miedo. ¿Qué haces?",
+    "opciones": [
+      "Pones la queja tú por ella",
+      "Respetas su decisión, la ayudas a documentar y mantienes el seguimiento de su salud",
+      "Le dices que entonces no puedes ayudarla",
+      "Hablas con el jefe en privado"
+    ],
+    "respuestaCorrecta": "Respetas su decisión, la ayudas a documentar y mantienes el seguimiento de su salud",
+    "explicacion": "Se respeta su autonomía y se cuida su salud mientras decide."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Esto aparece en mi historia laboral? Es que si se entera...",
+      "gesto": "Mira hacia la puerta."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Me duele el estómago todos los domingos en la noche, pensando en el lunes.",
+      "gesto": "Se toca el abdomen."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Tengo guardados los correos donde me quita las funciones. Los imprimí.",
+      "gesto": "Abre un poco la carpeta."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "He pensado en renunciar, no en hacerme daño. Pero estoy al límite.",
+      "gesto": "Le tiembla la voz."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted me cree?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "La escucho y me tomo en serio lo que me cuenta. Vamos a revisar qué ha pasado y qué opciones tiene, incluido el comité de convivencia.",
+        "tipo": "adecuada",
+        "reaccion": "Gracias. Hace meses que nadie me lo decía.",
+        "porque": "Valida sin juzgar los hechos y orienta hacia las rutas formales (Ley 1010)."
+      },
+      {
+        "id": "op-2",
+        "texto": "Claro que le creo, su jefe es un abusador.",
+        "tipo": "trampa",
+        "reaccion": "Sí, ¿cierto? (se emociona)",
+        "porque": "Calificar al jefe sin conocer los hechos pierde la neutralidad y puede exponerla si lo repite."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso no me corresponde decidirlo.",
+        "tipo": "evasiva",
+        "reaccion": "Ah... ya veo.",
+        "porque": "La frialdad confirma su miedo a no ser creída."
+      }
+    ]
+  }
+}

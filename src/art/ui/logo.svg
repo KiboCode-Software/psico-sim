@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Centro de Práctica Psicológica">
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#18302B"/>
+  <g fill="none" stroke="#D3AE63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 37V23"/>
+    <path d="M24 24c0-6.6-4.2-9.6-9.6-9.6 0 6 4.2 9.6 9.6 9.6z"/>
+    <path d="M24 21c0-5 3.6-7.9 9-7.9 0 5-3.6 7.9-9 7.9z"/>
+  </g>
+</svg>

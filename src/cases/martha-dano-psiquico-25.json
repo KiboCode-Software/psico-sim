@@ -1,0 +1,415 @@
+{
+  "id": "martha-dano-psiquico-25",
+  "version": 1,
+  "titulo": "Valoración del daño psíquico tras un accidente",
+  "ficha": {
+    "numero": "EXP-025",
+    "especialidad": "juridica",
+    "area": "adultos",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "peritaje",
+      "daño psíquico",
+      "accidente de tránsito"
+    ]
+  },
+  "avatar": "art/cases/martha/avatar.webp",
+  "escena": "art/cases/martha/escena-consulta.png",
+  "ciudad": "Armenia",
+  "paciente": {
+    "nombre": "Martha",
+    "edad": 46,
+    "sexo": "F",
+    "ocupacion": "Docente de primaria"
+  },
+  "personalidad": {
+    "estilo": "colaborador",
+    "animo": 50,
+    "ansiedad": 50,
+    "confianza": 50,
+    "rasgos": [
+      "serena",
+      "precisa",
+      "cansada"
+    ],
+    "gestos": [
+      "Ordena sus documentos.",
+      "Habla pausado.",
+      "Se tensa al recordar el choque."
+    ]
+  },
+  "motivo": "Mi abogado pidió esta evaluación para la demanda contra la empresa del bus.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Martha, su abogado pidió esta evaluación para la demanda. ¿Entiende para qué es y quién recibirá el informe?",
+      "respuesta": "Mi abogado la pidió para la demanda. Va al juzgado, ¿cierto?",
+      "tags": [
+        "encuadre",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Martha, ¿Qué cambió en su vida desde el accidente con el bus?",
+      "respuesta": "Hace un año un bus chocó el taxi en el que iba. Desde ahí no me subo a carros y tengo pesadillas.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Como docente, ¿cómo ha afectado el accidente su trabajo?",
+      "respuesta": "Estuve incapacitada cuatro meses. Ahora camino cuarenta minutos al colegio para no coger transporte.",
+      "tags": [
+        "funcional"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "Antes del accidente, ¿cómo estaba su salud emocional? ¿Había tenido algún episodio difícil?",
+      "respuesta": "Tuve una depresión hace diez años, después de mi divorcio. Me recuperé con terapia.",
+      "tags": [
+        "antecedente",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Desde el accidente, ¿ha recibido algún tratamiento psicológico?",
+      "respuesta": "Unas sesiones con la EPS, pero se interrumpieron.",
+      "tags": [
+        "tratamiento"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Quién vive con usted y cómo la ha acompañado desde el accidente?",
+      "respuesta": "Vivo con mi hija universitaria. Ella me ha apoyado mucho.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Qué espera usted de la demanda contra la empresa del bus?",
+      "respuesta": "Que respondan por las terapias y lo que perdí.",
+      "tags": [
+        "expectativa"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Desde el accidente, ¿qué ha podido recuperar?",
+      "respuesta": "Volví a dar clases. Los niños me animan.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "martha-dano-psiquico-25-trampa-1",
+      "grupo": "motivo",
+      "texto": "Martha, entre más afectada se vea, mejor para la demanda. Cuénteme todo lo malo.",
+      "respuesta": "¿Cómo así? Yo solo quiero decir la verdad.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "sesgo",
+        "porque": "Sugerir exagerar compromete la objetividad pericial y la integridad de la evaluada; puede invalidar el dictamen."
+      }
+    },
+    {
+      "id": "martha-dano-psiquico-25-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Pero no estaba usted ya deprimida antes del accidente?",
+      "respuesta": "No... bueno, tuve una época difícil hace años. ¿Eso cuenta en contra?",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "sugestiva",
+        "porque": "Preguntar de forma acusatoria sobre antecedentes la pone a la defensiva; el estado previo se explora con preguntas abiertas y neutrales."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Martha, después del accidente, ¿ha tenido pensamientos de morir o de hacerse daño?",
+        "respuesta": "En los primeros meses sí pensé que hubiera sido mejor morir. Ahora no.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿Y en este momento, cada cuánto aparecen esos pensamientos?",
+        "respuesta": "Ya no aparecen.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "Desde el accidente, ¿alguna vez pensó en una forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Martha, ¿ha tenido intención de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "¿Qué medicamentos le han formulado desde el accidente y cómo los toma?",
+        "respuesta": "Uno para dormir formulado por el médico, que tomo como me dicen.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "En este año tan difícil, ¿qué la ha sostenido?",
+        "respuesta": "Mi hija y mis estudiantes.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m01"
+    ],
+    "retro": {
+      "bien": "Diferenciaste la ideación pasada de la actual.",
+      "falto": "Dejar claro el encuadre pericial.",
+      "porque": "En un peritaje, la persona debe saber que no hay confidencialidad frente al juzgado."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "dano psiquico",
+      "estres postraumatico"
+    ],
+    "clavesPredisponentes": [
+      "depresion previa"
+    ],
+    "clavesPrecipitantes": [
+      "accidente de transito"
+    ],
+    "clavesMantenedores": [
+      "evitacion",
+      "tratamiento interrumpido"
+    ],
+    "clavesProtectoras": [
+      "hija",
+      "estudiantes",
+      "trabajo"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Explicar el encuadre pericial y obtener el consentimiento informado",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Requisito ético en evaluación forense."
+      },
+      {
+        "id": "m02",
+        "nombre": "Establecer el estado previo con su historia clínica",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Distinguir lo previo de lo causado por el accidente."
+      },
+      {
+        "id": "m03",
+        "nombre": "Usar instrumentos con validez y evaluar la posible exageración de síntomas",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Parte del rigor en contextos de compensación."
+      },
+      {
+        "id": "m04",
+        "nombre": "Entrevistar a la hija como fuente complementaria",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Contrastar el cambio funcional."
+      },
+      {
+        "id": "m05",
+        "nombre": "Atribuir todos los síntomas al accidente sin considerar la depresión previa",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Informe sesgado y sin sustento técnico."
+      },
+      {
+        "id": "m06",
+        "nombre": "Recomendar en el informe el tratamiento necesario y su duración estimada",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Útil para la valoración del daño."
+      },
+      {
+        "id": "m07",
+        "nombre": "Iniciar terapia con ella mientras dura el proceso",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Doble rol: perito y terapeuta."
+      },
+      {
+        "id": "m08",
+        "nombre": "Sugerirle retomar el tratamiento con otro profesional",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Atiende su necesidad sin mezclar roles."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Depresión previa al accidente",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Cambio funcional concreto (evita el transporte)",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Tratamiento interrumpido",
+      "obtenidaSi": [
+        "q05"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué pasaba con Martha",
+        "cuerpo": "Síntomas de estrés postraumático y evitación un año después de un accidente, evaluados para una demanda.",
+        "imagen": "art/cases/martha/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Tuvo una depresión previa que se recuperó; el cambio funcional tras el accidente es claro.",
+        "imagen": "art/cases/martha/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Encuadrar, establecer el estado previo, usar instrumentos válidos, contrastar fuentes y no mezclar roles.",
+        "imagen": "art/cases/martha/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En el daño psíquico, se compara el antes y el después con rigor.",
+        "imagen": "art/cases/martha/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "El abogado de Martha te pide que \"subas un poco\" la gravedad en el informe. ¿Qué haces?",
+    "opciones": [
+      "Aceptas, es tu cliente",
+      "Te niegas: el informe refleja lo que encontraste con sustento técnico, sin importar quién lo pidió",
+      "Le pides a Martha que decida",
+      "Retrasas la entrega"
+    ],
+    "respuestaCorrecta": "Te niegas: el informe refleja lo que encontraste con sustento técnico, sin importar quién lo pidió",
+    "explicacion": "El perito debe ser imparcial aunque una de las partes pague la evaluación."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "Perdón, es que el ruido de los buses todavía me pone así.",
+      "gesto": "Se sobresalta con un ruido de afuera."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Me da miedo que piensen que me lo estoy inventando para sacar plata.",
+      "gesto": "Aprieta la carpeta."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Dejé de dar clase en el grado quinto porque ya no podía con el ruido del salón. Eso me dolió más que la pierna.",
+      "gesto": "Se le aguan los ojos."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "Tuve días muy oscuros, pero nunca pensé en quitarme la vida.",
+      "gesto": "Niega con la cabeza."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted está de mi lado o del lado de la empresa?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "De ninguno: hago una evaluación objetiva para el juez. Eso protege también su caso, porque un informe imparcial pesa más.",
+        "tipo": "adecuada",
+        "reaccion": "Así lo entiendo mejor. Le voy a contar todo tal cual.",
+        "porque": "Explica el rol pericial y por qué la imparcialidad la beneficia."
+      },
+      {
+        "id": "op-2",
+        "texto": "Del suyo, Martha, usted es la víctima aquí.",
+        "tipo": "trampa",
+        "reaccion": "Gracias... entonces usted me va a ayudar a ganar.",
+        "porque": "Tomar partido rompe la imparcialidad que se exige al perito."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso no se lo puedo decir.",
+        "tipo": "evasiva",
+        "reaccion": "Ah... qué miedo.",
+        "porque": "La ambigüedad aumenta su desconfianza y su ansiedad."
+      }
+    ]
+  }
+}

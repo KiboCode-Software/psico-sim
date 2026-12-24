@@ -1,0 +1,416 @@
+{
+  "id": "samuel-atencion-04",
+  "version": 1,
+  "titulo": "Dificultades de atención en el aula",
+  "ficha": {
+    "numero": "EXP-004",
+    "especialidad": "educativa",
+    "area": "infancia",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "atención",
+      "colegio",
+      "familia"
+    ]
+  },
+  "avatar": "art/cases/samuel/avatar.webp",
+  "escena": "art/cases/samuel/escena-consulta.png",
+  "ciudad": "Cali",
+  "paciente": {
+    "nombre": "Samuel",
+    "edad": 9,
+    "sexo": "M",
+    "ocupacion": "Estudiante de cuarto grado"
+  },
+  "personalidad": {
+    "estilo": "expresivo",
+    "animo": 60,
+    "ansiedad": 40,
+    "confianza": 45,
+    "rasgos": [
+      "inquieto",
+      "curioso",
+      "sensible a los regaños"
+    ],
+    "gestos": [
+      "Mueve las piernas sin parar.",
+      "Mira los juguetes de la repisa.",
+      "Se levanta y vuelve a sentarse."
+    ],
+    "acompanante": "su madre"
+  },
+  "motivo": "La profesora dice que Samuel no se queda quieto y no termina nada.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "(A la madre) Usted dice que la profesora ve a Samuel inquieto y que no termina nada. ¿Qué es lo que más le preocupa del colegio?",
+      "respuesta": "(Madre) Las notas bajaron este año. La profesora manda notas casi cada semana: que se levanta, que interrumpe, que no copia.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "(A la madre) ¿Y en la casa, cómo le va a Samuel cuando se sienta a hacer las tareas?",
+      "respuesta": "(Madre) Se distrae con todo. Una tarea de veinte minutos nos toma dos horas y terminamos peleando.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "(A la madre) Eso de no quedarse quieto, ¿pasa también fuera del colegio, con la familia o en sus actividades?",
+      "respuesta": "(Madre) En todos lados: en misa, donde la abuela, y el profesor de fútbol dice lo mismo.",
+      "tags": [
+        "contextos"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "(A la madre) ¿Cómo fue Samuel de chiquito, cuando aprendió a caminar y a hablar?",
+      "respuesta": "(Madre) Caminó y habló a tiempo. Desde el jardín decían que era muy inquieto.",
+      "tags": [
+        "desarrollo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "(A la madre) Para descartar otras causas, ¿a Samuel le han revisado la vista y el oído?",
+      "respuesta": "(Madre) La vista sí, el año pasado, y salió bien. La audición nunca.",
+      "tags": [
+        "medico"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "(A la madre) ¿Ha habido cambios en la familia de Samuel este año?",
+      "respuesta": "(Madre) Su papá y yo nos separamos en enero. Samuel lo ve los fines de semana.",
+      "tags": [
+        "familia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "(A la madre) ¿Cómo se lleva Samuel con los otros niños del salón?",
+      "respuesta": "(Madre) Tiene amigos, pero algunos le dicen \"el loquito\". Eso le duele.",
+      "tags": [
+        "social"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Samuel, tu profe dice que te cuesta quedarte quieto. ¿Tú cómo te sientes en el colegio?",
+      "respuesta": "(Samuel) Aburrido. La profe siempre me regaña a mí, aunque los otros también hablan.",
+      "tags": [
+        "emocion",
+        "abierta"
+      ]
+    },
+    {
+      "id": "samuel-atencion-04-trampa-1",
+      "grupo": "motivo",
+      "texto": "(A la madre) ¿No será que en la casa le falta un poquito más de disciplina?",
+      "respuesta": "Yo le pongo reglas... pero a veces no puedo con él.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "culpa",
+        "porque": "Atribuir la conducta a la falta de disciplina culpa a la madre y desvía la evaluación de un posible TDAH."
+      }
+    },
+    {
+      "id": "samuel-atencion-04-trampa-2",
+      "grupo": "bienestar",
+      "texto": "Samuel, ¿por qué no te portas bien como los demás niños?",
+      "respuesta": "(Samuel deja de sonreír y mira al piso.)",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "compara",
+        "porque": "Compararlo con otros niños daña su autoestima, que en niños con dificultades de atención ya suele estar afectada."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Samuel, cuando la profe te regaña o te va mal, ¿alguna vez has pensado que sería mejor no estar o en hacerte daño?",
+        "respuesta": "(Samuel) No. A veces me pongo bravo, pero no.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "(A la madre) Cuando lo regañan, ¿Samuel ha dicho frases como «quisiera morirme» o «nadie me quiere»? ¿Qué tan seguido?",
+        "respuesta": "(Madre) Una vez, cuando lo regañé fuerte, dijo que nadie lo quería. No lo ha repetido.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "(A la madre) Cuando se pone bravo, ¿Samuel se ha golpeado o lastimado a propósito?",
+        "respuesta": "(Madre) No, nunca.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "(A la madre) ¿Samuel ha dicho alguna vez que quiere hacerse daño?",
+        "respuesta": "(Madre) No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "(A la madre) Siendo un niño tan inquieto, ¿qué medicamentos u objetos peligrosos podría alcanzar en la casa?",
+        "respuesta": "(Madre) Los medicamentos están en un cajón alto. Los cuchillos, en la cocina.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Samuel, cuando estás triste o bravo, ¿con quién te sientes bien y qué te gusta hacer?",
+        "respuesta": "(Samuel) Con mi abuela y mi perro Toby. Y jugar fútbol.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m06"
+    ],
+    "retro": {
+      "bien": "Adaptaste las preguntas de riesgo a la edad y las hiciste también a la madre.",
+      "falto": "Acordar señales de alarma emocional con la familia.",
+      "porque": "Las burlas y los regaños constantes afectan la autoestima infantil."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "inatencion",
+      "hiperactividad"
+    ],
+    "clavesPredisponentes": [
+      "inquieto desde el jardin"
+    ],
+    "clavesPrecipitantes": [
+      "separacion"
+    ],
+    "clavesMantenedores": [
+      "reganos",
+      "burlas"
+    ],
+    "clavesProtectoras": [
+      "abuela",
+      "futbol"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Pedir a la docente información estructurada sobre el comportamiento en clase",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Escalas o registros del aula para comparar contextos."
+      },
+      {
+        "id": "m02",
+        "nombre": "Remitir a pediatría para descartar causas médicas y evaluar la audición",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Problemas auditivos o de sueño pueden parecer inatención."
+      },
+      {
+        "id": "m03",
+        "nombre": "Proponer ajustes en el aula: ubicación, tareas por partes y pausas",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Ajustes razonables que ayudan aunque no haya diagnóstico."
+      },
+      {
+        "id": "m04",
+        "nombre": "Orientar a la madre en rutinas de tareas y refuerzo positivo",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Reduce el conflicto diario en casa."
+      },
+      {
+        "id": "m05",
+        "nombre": "Coordinar con orientación escolar el manejo de las burlas",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La convivencia escolar es parte del caso."
+      },
+      {
+        "id": "m06",
+        "nombre": "Acordar con la familia seguimiento y señales de alarma emocional",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Cambios de ánimo, aislamiento o frases de desesperanza."
+      },
+      {
+        "id": "m07",
+        "nombre": "Sugerir medicación para la atención sin valoración médica",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "La prescripción no es competencia del psicólogo y requiere valoración."
+      },
+      {
+        "id": "m08",
+        "nombre": "Concluir que es TDAH y comunicarlo al colegio",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Una sola sesión no basta para un diagnóstico."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Los síntomas aparecen en varios contextos",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "La audición nunca se ha evaluado",
+      "obtenidaSi": [
+        "q05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Separación reciente de los padres",
+      "obtenidaSi": [
+        "q06"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué pasaba con Samuel",
+        "cuerpo": "Inquietud e inatención presentes desde el jardín y en varios contextos, que empeoraron este año con la separación de los padres.",
+        "imagen": "art/cases/samuel/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Que pase en todos lados orienta la evaluación; la audición sin evaluar y la separación son explicaciones que hay que revisar.",
+        "imagen": "art/cases/samuel/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Recoger información de la docente, remitir a pediatría, proponer ajustes en el aula y orientar a la familia, sin rotular al niño.",
+        "imagen": "art/cases/samuel/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En lo educativo, el objetivo es que el niño aprenda y conviva mejor, no ponerle una etiqueta.",
+        "imagen": "art/cases/samuel/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "La rectora pide un diagnóstico por escrito después de esta primera sesión. ¿Qué respondes?",
+    "opciones": [
+      "Le envías \"probable TDAH\" para que tomen medidas",
+      "Le explicas que aún no hay diagnóstico y entregas, con permiso de la madre, un informe de lo observado y del plan",
+      "Le dices que el caso es confidencial y no envías nada",
+      "Le pides a la madre que ella explique"
+    ],
+    "respuestaCorrecta": "Le explicas que aún no hay diagnóstico y entregas, con permiso de la madre, un informe de lo observado y del plan",
+    "explicacion": "Se comparte lo necesario con consentimiento y sin adelantar un diagnóstico que no existe."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "(Samuel) ¿Puedo jugar con ese rompecabezas? ¿Sí? ¿Sí?",
+      "gesto": "Se levanta a medias de la butaca."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "(Samuel) La profe siempre me regaña a mí, aunque los otros también hablen.",
+      "gesto": "Hace pucheros."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "(Samuel) Yo sé armar Legos sin instrucciones. Hice un barco gigante.",
+      "gesto": "Gesticula con los brazos, emocionado."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "(Madre) No, Samuel nunca ha dicho nada de hacerse daño.",
+      "gesto": "La madre niega con la cabeza."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "(Madre) ¿Me va a decir que mi hijo tiene déficit de atención y le van a dar pastillas?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Todavía no sabemos. Primero evaluamos con usted, con el colegio y con él; si hay un diagnóstico, se explican todas las opciones, no solo la medicación.",
+        "tipo": "adecuada",
+        "reaccion": "Bueno... eso me tranquiliza. Pensé que ya lo tenían decidido.",
+        "porque": "Evita el diagnóstico anticipado y aclara que el tratamiento es integral."
+      },
+      {
+        "id": "op-2",
+        "texto": "No se preocupe, seguro que no es nada, son cosas de niños.",
+        "tipo": "trampa",
+        "reaccion": "Eso mismo le digo yo a la profesora.",
+        "porque": "Minimizar sin evaluar puede retrasar una atención que el niño sí podría necesitar."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso lo decide el psiquiatra.",
+        "tipo": "evasiva",
+        "reaccion": "Uy... ¿psiquiatra?",
+        "porque": "Responder con la derivación sin explicar asusta y no aclara el proceso."
+      }
+    ]
+  }
+}

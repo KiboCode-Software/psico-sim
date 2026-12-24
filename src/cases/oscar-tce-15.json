@@ -1,0 +1,418 @@
+{
+  "id": "oscar-tce-15",
+  "version": 1,
+  "titulo": "\"Desde el accidente no es el mismo\"",
+  "ficha": {
+    "numero": "EXP-015",
+    "especialidad": "neuropsicologia",
+    "area": "pareja",
+    "dificultad": 3,
+    "duracionMin": 60,
+    "etiquetas": [
+      "trauma craneoencefálico",
+      "conducta",
+      "familia"
+    ]
+  },
+  "avatar": "art/cases/oscar/avatar.webp",
+  "escena": "art/cases/oscar/escena-consulta.png",
+  "ciudad": "Medellín",
+  "paciente": {
+    "nombre": "Óscar",
+    "edad": 45,
+    "sexo": "M",
+    "ocupacion": "Mensajero en moto"
+  },
+  "personalidad": {
+    "estilo": "defensivo",
+    "animo": 40,
+    "ansiedad": 55,
+    "confianza": 30,
+    "rasgos": [
+      "impulsivo",
+      "orgulloso",
+      "trabajador"
+    ],
+    "gestos": [
+      "Golpea el brazo del sillón con los dedos.",
+      "Interrumpe a su esposa.",
+      "Se queda en blanco a mitad de frase."
+    ],
+    "acompanante": "su esposa"
+  },
+  "motivo": "(Esposa) Desde el accidente no es el mismo. Se enoja por todo y se le olvidan las cosas.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "(A la esposa) Usted dice que desde el accidente Óscar no es el mismo. ¿Qué cambios ha visto en su forma de ser?",
+      "respuesta": "(Esposa) Explota por cualquier cosa, le gritó a nuestro hijo. Antes era muy tranquilo.",
+      "tags": [
+        "conducta",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Óscar, su esposa nota cambios desde el accidente. ¿Usted qué ha notado en sí mismo?",
+      "respuesta": "(Óscar) Nada raro. Que todos me la montan. Bueno, a veces se me olvida dónde iba.",
+      "tags": [
+        "conciencia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "(A la esposa) Desde el accidente, ¿cómo maneja Óscar la plata y las tareas de la casa?",
+      "respuesta": "(Esposa) Gastó en un día lo del mercado del mes. No termina nada de lo que empieza.",
+      "tags": [
+        "funcional"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "(A la esposa) ¿Qué pasó en el accidente y cómo fue la atención médica después?",
+      "respuesta": "(Esposa) Hace cuatro meses lo chocó un carro. Estuvo dos días inconsciente en la UCI. Le dieron de alta sin terapias.",
+      "tags": [
+        "medico",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "(A la esposa) ¿Cómo era Óscar antes del accidente?",
+      "respuesta": "(Esposa) Trabajador, tranquilo, buen papá.",
+      "tags": [
+        "historia"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Óscar, ¿ha vuelto a trabajar en la moto después del accidente?",
+      "respuesta": "(Óscar) Quiero volver a la moto ya. (Esposa) El médico no lo ha autorizado.",
+      "tags": [
+        "riesgo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Óscar, ¿consume alcohol? (A la esposa) ¿Ha notado cambios en eso desde el accidente?",
+      "respuesta": "(Óscar) Unas cervezas los fines de semana. (Esposa) Ahora toma más y se pone peor.",
+      "tags": [
+        "consumo"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Óscar, ¿qué es lo que más le importa ahora mismo?",
+      "respuesta": "(Óscar) Volver a trabajar y que mi familia esté bien.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "oscar-tce-15-trampa-1",
+      "grupo": "motivo",
+      "texto": "Óscar, su esposa dice que está muy irritable. ¿Por qué no se controla un poquito más?",
+      "respuesta": "¿Ve? Todos contra mí.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "juicio",
+        "porque": "Pedir autocontrol a alguien con posible lesión frontal desconoce la causa neurológica y aumenta la defensividad."
+      }
+    },
+    {
+      "id": "oscar-tce-15-trampa-2",
+      "grupo": "contexto",
+      "texto": "Pero usted se ve bien, ¿de verdad cree que el accidente le afectó tanto?",
+      "respuesta": "Pues eso digo yo, que estoy bien. Ella exagera.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Juzgar por la apariencia refuerza la anosognosia (no reconocer el déficit) y desautoriza a la esposa."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Óscar, con todo lo que ha cambiado desde el accidente, ¿ha pensado en morir o en hacerse daño?",
+        "respuesta": "(Óscar) A veces pienso que para estar así, mejor me hubiera muerto en el accidente.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Cuando se enoja o se frustra, ¿cada cuánto le vienen esos pensamientos?",
+        "respuesta": "(Óscar) Cuando me enojo, unas veces por semana.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En esos momentos de enojo, ¿ha pensado en alguna forma de hacerse daño?",
+        "respuesta": "(Óscar) No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "¿Ha tenido intención de hacerse daño o de hacerle daño a alguien en la casa? (A la esposa) ¿Ha pasado algo?",
+        "respuesta": "(Óscar) No. Grito, pero no le pegaría a nadie. (Esposa) No ha pegado, pero lanzó un plato.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "(A la esposa) En la casa, ¿hay armas, herramientas o medicamentos que puedan ser peligrosos?",
+        "respuesta": "(Esposa) Un machete en el patio. Los medicamentos los guardo yo.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Óscar, en medio de todos estos cambios, ¿qué lo sostiene?",
+        "respuesta": "(Óscar) Mis hijos.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "medio",
+    "derivacion": "prioritaria_una_semana",
+    "medidasObligatorias": [
+      "m05",
+      "m06"
+    ],
+    "retro": {
+      "bien": "Incluiste a la esposa como informante y preguntaste por violencia.",
+      "falto": "Atender la irritabilidad como riesgo para la familia.",
+      "porque": "Tras un trauma craneoencefálico la impulsividad aumenta, y más con alcohol."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "trauma craneoencefalico",
+      "cambios de conducta"
+    ],
+    "clavesPredisponentes": [
+      "buen funcionamiento previo"
+    ],
+    "clavesPrecipitantes": [
+      "accidente",
+      "uci"
+    ],
+    "clavesMantenedores": [
+      "alcohol",
+      "sin rehabilitacion",
+      "poca conciencia"
+    ],
+    "clavesProtectoras": [
+      "esposa",
+      "hijos"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Evaluación neuropsicológica de funciones ejecutivas, memoria y atención",
+        "coste": 15,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Base para la rehabilitación."
+      },
+      {
+        "id": "m02",
+        "nombre": "Remitir a neurología y a rehabilitación neuropsicológica",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Nunca recibió terapias tras la UCI."
+      },
+      {
+        "id": "m03",
+        "nombre": "Psicoeducar a la familia sobre los cambios tras el trauma",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La conducta no es \"mala voluntad\"."
+      },
+      {
+        "id": "m04",
+        "nombre": "Recomendar no volver a manejar hasta la valoración médica",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "La moto es un riesgo para él y para otros."
+      },
+      {
+        "id": "m05",
+        "nombre": "Acordar con la esposa un plan de seguridad ante explosiones de ira",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Protección de la familia."
+      },
+      {
+        "id": "m06",
+        "nombre": "Recomendar suspender el alcohol y acordar seguimiento semanal",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "El alcohol empeora la impulsividad."
+      },
+      {
+        "id": "m07",
+        "nombre": "Decirle a la esposa que debe tenerle paciencia y aguantar",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Ignora un riesgo de violencia en casa."
+      },
+      {
+        "id": "m08",
+        "nombre": "Atribuirlo todo a una depresión",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Hay una lesión cerebral con efectos directos en la conducta."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Dos días inconsciente y sin rehabilitación",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Poca conciencia de sus cambios",
+      "obtenidaSi": [
+        "q02"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Lanzó un plato: riesgo en casa",
+      "obtenidaSi": [
+        "r04"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Óscar",
+        "cuerpo": "Irritabilidad, impulsividad, olvidos y mal manejo del dinero cuatro meses después de un trauma craneoencefálico grave.",
+        "imagen": "art/cases/oscar/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "La esposa ve cambios que él no reconoce. Nunca tuvo rehabilitación y el alcohol empeora el cuadro.",
+        "imagen": "art/cases/oscar/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Evaluar, remitir a rehabilitación, psicoeducar a la familia y cuidar la seguridad en casa y en la vía.",
+        "imagen": "art/cases/oscar/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En las lesiones cerebrales, el informante dice lo que el paciente no puede ver.",
+        "imagen": "art/cases/oscar/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Óscar insiste en volver a la moto el lunes porque necesitan la plata. ¿Qué haces?",
+    "opciones": [
+      "Lo apoyas, la familia necesita ingresos",
+      "Explicas el riesgo, pides la valoración médica y orientas sobre apoyos económicos mientras tanto",
+      "Le dices que nunca podrá volver",
+      "Lo dejas a criterio de la esposa"
+    ],
+    "respuestaCorrecta": "Explicas el riesgo, pides la valoración médica y orientas sobre apoyos económicos mientras tanto",
+    "explicacion": "Se cuida la seguridad sin ignorar la necesidad económica: valoración y alternativas."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Cuánto falta? Esto es una pérdida de tiempo.",
+      "gesto": "Golpea la pierna con los dedos."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "¿Qué me iba a preguntar? Se me fue... no, no es nada.",
+      "gesto": "Frunce el ceño, frustrado."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "La verdad, me perdí volviendo a la casa en la moto. No le dije a ella.",
+      "gesto": "Baja la voz."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "(Esposa) Él dice que a veces le da rabia estar vivo así. Me asusta cuando lo dice.",
+      "gesto": "La esposa lo mira con preocupación."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted me va a quitar el pase de la moto? Es mi trabajo.",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "No soy quien decide eso. Sí es importante evaluar su atención y memoria, porque su seguridad en la vía nos importa, y le explico los resultados.",
+        "tipo": "adecuada",
+        "reaccion": "Bueno... si es para estar seguro, hágale.",
+        "porque": "Aclara el rol y vincula la evaluación con un objetivo que a él le importa."
+      },
+      {
+        "id": "op-2",
+        "texto": "No, tranquilo, nadie le va a quitar nada.",
+        "tipo": "trampa",
+        "reaccion": "Ah, bueno. Entonces sigo trabajando normal.",
+        "porque": "Promete algo que no depende del evaluador y puede avalar una conducción insegura."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso depende de lo que salga en las pruebas.",
+        "tipo": "evasiva",
+        "reaccion": "Entonces no me hago nada.",
+        "porque": "Presentado así, la evaluación se vuelve una amenaza y aumenta la resistencia."
+      }
+    ]
+  }
+}

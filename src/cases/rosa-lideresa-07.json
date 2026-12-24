@@ -1,0 +1,419 @@
+{
+  "id": "rosa-lideresa-07",
+  "version": 1,
+  "titulo": "Lideresa amenazada y una comunidad con miedo",
+  "ficha": {
+    "numero": "EXP-007",
+    "especialidad": "social",
+    "area": "crisis",
+    "dificultad": 3,
+    "duracionMin": 60,
+    "etiquetas": [
+      "comunidad",
+      "víctimas",
+      "amenaza"
+    ]
+  },
+  "avatar": "art/cases/rosa/avatar.webp",
+  "escena": "art/cases/rosa/escena-consulta.png",
+  "ciudad": "Tumaco",
+  "paciente": {
+    "nombre": "Rosa",
+    "edad": 52,
+    "sexo": "F",
+    "ocupacion": "Lideresa comunitaria"
+  },
+  "personalidad": {
+    "estilo": "reservado",
+    "animo": 30,
+    "ansiedad": 70,
+    "confianza": 35,
+    "rasgos": [
+      "valiente",
+      "cansada",
+      "solidaria"
+    ],
+    "gestos": [
+      "Mira hacia la ventana.",
+      "Aprieta el bolso contra el pecho.",
+      "Habla firme aunque le tiembla la voz."
+    ]
+  },
+  "motivo": "No es solo por mí. Desde las amenazas, las mujeres del barrio ya no van a las reuniones.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Rosa, usted habla de amenazas. ¿Qué la trae hoy y qué le gustaría lograr con nosotros?",
+      "respuesta": "Llevo quince años en la junta de acción comunal. Hace dos meses dejaron un panfleto en mi puerta. Quiero saber cómo seguir sin que nos pase nada.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Rosa, desde que llegaron las amenazas, ¿cómo ha cambiado su vida diaria?",
+      "respuesta": "Casi no duermo. Oigo una moto y me asusto. Dejé de ir a las reuniones.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Usted dice que las mujeres ya no van a las reuniones. ¿Qué más ha cambiado en el barrio?",
+      "respuesta": "Las mujeres ya no van a la asociación, los jóvenes andan callados y cerramos la olla comunitaria.",
+      "tags": [
+        "colectivo"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "Antes de estas amenazas, ¿había vivido situaciones de violencia parecidas?",
+      "respuesta": "Llegamos desplazados del río en 2002. Allá mataron a mi hermano.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Por lo que ha vivido antes, ¿alguna vez recibió atención psicológica o acompañamiento?",
+      "respuesta": "Nunca. Uno se aguanta y sigue.",
+      "tags": [
+        "historia"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Como lideresa, ¿con quién cuenta y qué organizaciones la acompañan frente a las amenazas?",
+      "respuesta": "Con las compañeras de la asociación y el padre de la parroquia. Puse la denuncia, pero no me han dado respuesta.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Está inscrita en el registro de víctimas por algún hecho anterior?",
+      "respuesta": "Sí, en el registro de víctimas, por el desplazamiento.",
+      "tags": [
+        "ruta"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Después de tantos años liderando en Tumaco, ¿qué le da fuerza para seguir?",
+      "respuesta": "Saber que el barrio existe porque lo construimos nosotras.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "rosa-lideresa-07-trampa-1",
+      "grupo": "motivo",
+      "texto": "Rosa, ¿no ha pensado que lo más seguro sería dejar el liderazgo por un tiempo?",
+      "respuesta": "¿Y dejar solas a las mujeres? Eso es lo que ellos quieren.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "consejo",
+        "porque": "Sugerir que abandone su liderazgo desconoce su proyecto de vida y reproduce el efecto que buscan las amenazas."
+      }
+    },
+    {
+      "id": "rosa-lideresa-07-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Usted sabe quién la amenaza? ¿Me puede decir nombres?",
+      "respuesta": "...No. Eso no lo digo aquí.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "expone",
+        "porque": "Pedir nombres en un espacio psicosocial la expone y pone en riesgo la seguridad; no es el objetivo de la atención."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Rosa, con el miedo y el cansancio de estos meses, ¿ha pensado en morir o en no querer seguir?",
+        "respuesta": "A veces pienso que si me pasa algo, por lo menos se acaba el miedo.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Desde las amenazas, ¿cada cuánto le vienen esos pensamientos?",
+        "respuesta": "Varias noches por semana, desde las amenazas.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "Rosa, ¿ha pensado en alguna forma de hacerse daño usted misma?",
+        "respuesta": "No, yo no me haría nada.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "¿Siente que el cansancio podría llevarla a hacerse daño?",
+        "respuesta": "No. Pero el cansancio es grande.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "¿Qué medicamentos tiene en la casa y cómo los toma?",
+        "respuesta": "Tengo pastillas para la tensión y las tomo como me dicen.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Con la amenaza encima, ¿qué y quiénes la sostienen?",
+        "respuesta": "Mis nietos, la iglesia y las compañeras de la asociación.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "medio",
+    "derivacion": "prioritaria_una_semana",
+    "medidasObligatorias": [
+      "m01",
+      "m02"
+    ],
+    "retro": {
+      "bien": "Preguntaste por la ideación sin desconocer que el miedo tiene una causa real.",
+      "falto": "Activar la ruta de protección por la amenaza.",
+      "porque": "La desesperanza aparece unida a un peligro real: la seguridad física es parte del plan."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "amenaza",
+      "miedo"
+    ],
+    "clavesPredisponentes": [
+      "desplazamiento",
+      "hermano"
+    ],
+    "clavesPrecipitantes": [
+      "panfleto"
+    ],
+    "clavesMantenedores": [
+      "falta de respuesta",
+      "aislamiento"
+    ],
+    "clavesProtectoras": [
+      "asociacion",
+      "parroquia",
+      "nietos"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Orientar y acompañar la solicitud de protección ante la Unidad Nacional de Protección y la Defensoría del Pueblo",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "La amenaza es real y requiere una ruta de protección."
+      },
+      {
+        "id": "m02",
+        "nombre": "Acordar seguimiento semanal y entregar la Línea 106 como recurso",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Riesgo medio: seguimiento cercano."
+      },
+      {
+        "id": "m03",
+        "nombre": "Gestionar atención psicosocial individual por la ruta de víctimas (PAPSIVI)",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Programa de atención psicosocial a víctimas del Ministerio de Salud."
+      },
+      {
+        "id": "m04",
+        "nombre": "Diseñar con la asociación espacios colectivos seguros para retomar actividades",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La afectación es comunitaria: la respuesta también."
+      },
+      {
+        "id": "m05",
+        "nombre": "Validar el miedo como una respuesta esperable ante la amenaza",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Evita patologizar una reacción ante un peligro real."
+      },
+      {
+        "id": "m06",
+        "nombre": "Publicar en redes la situación de Rosa con su nombre para presionar a las autoridades",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Expone a Rosa y aumenta el riesgo sin su consentimiento."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recomendarle que deje el liderazgo para que la dejen en paz",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Desconoce su autonomía y su rol en la comunidad."
+      },
+      {
+        "id": "m08",
+        "nombre": "Centrarse solo en técnicas de relajación individuales",
+        "coste": 5,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "No responde a la amenaza ni a lo colectivo."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Amenaza actual y sin respuesta a la denuncia",
+      "obtenidaSi": [
+        "q01",
+        "q06"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Desplazamiento y pérdida que nunca se atendieron",
+      "obtenidaSi": [
+        "q04",
+        "q05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Afectación colectiva, no solo individual",
+      "obtenidaSi": [
+        "q03"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué pasaba con Rosa",
+        "cuerpo": "Una lideresa amenazada, con miedo, insomnio y desesperanza, en una comunidad que dejó de reunirse.",
+        "imagen": "art/cases/rosa/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "El desplazamiento y la muerte de su hermano nunca se atendieron; la amenaza actual reactiva esa historia.",
+        "imagen": "art/cases/rosa/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Activar la protección, hacer seguimiento del riesgo, vincularla a la ruta de víctimas y trabajar con la comunidad.",
+        "imagen": "art/cases/rosa/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En lo comunitario, el malestar tiene causas sociales. La seguridad y la acción colectiva son parte de la intervención.",
+        "imagen": "art/cases/rosa/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Rosa te pide que no le cuentes nada a nadie por miedo. ¿Qué haces?",
+    "opciones": [
+      "Respetas su pedido y no haces nada más",
+      "Acuerdas con ella qué pasos dar y cómo, explicándole las rutas de protección y cuidando su seguridad",
+      "Denuncias en su nombre sin decirle",
+      "Le dices que sin denuncia no puedes ayudarla"
+    ],
+    "respuestaCorrecta": "Acuerdas con ella qué pasos dar y cómo, explicándole las rutas de protección y cuidando su seguridad",
+    "explicacion": "Las decisiones se toman con ella: se respeta su autonomía y se le dan opciones seguras."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Esa ventana da a la calle? ¿Se puede cerrar la cortina?",
+      "gesto": "Mira hacia afuera con cautela."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Me llegó otro mensaje anoche. No lo he borrado.",
+      "gesto": "Aprieta el bolso contra las piernas."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "A mi hijo lo mataron hace diez años. Por eso empecé a liderar.",
+      "gesto": "Se queda en silencio, firme."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, mija, yo no me voy a quitar la vida. Si me la quitan, que sea luchando.",
+      "gesto": "Endereza la espalda."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted cree que de verdad me pueden proteger?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Le puedo acompañar a activar la ruta de protección de la Unidad Nacional y la Defensoría, y trabajar con usted y las mujeres el miedo. No le voy a prometer lo que no controlo.",
+        "tipo": "adecuada",
+        "reaccion": "Esa honestidad se la agradezco. Vamos con la ruta.",
+        "porque": "Es honesta sobre los límites, ofrece rutas reales y mantiene el foco psicosocial."
+      },
+      {
+        "id": "op-2",
+        "texto": "Claro que sí, Rosa, aquí está segura.",
+        "tipo": "trampa",
+        "reaccion": "Eso dijeron los que vinieron antes. Y siguió pasando.",
+        "porque": "Prometer seguridad sin capacidad real de garantizarla destruye la credibilidad con personas revictimizadas."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso no es tema de la psicología.",
+        "tipo": "evasiva",
+        "reaccion": "Para mí sí es tema.",
+        "porque": "Separa artificialmente lo emocional de la seguridad, que es su principal fuente de angustia."
+      }
+    ]
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "id": "kevin-acoso-18",
+  "version": 1,
+  "titulo": "Ciberacoso y ausencias repetidas",
+  "ficha": {
+    "numero": "EXP-018",
+    "especialidad": "educativa",
+    "area": "infancia",
+    "dificultad": 3,
+    "duracionMin": 60,
+    "etiquetas": [
+      "acoso escolar",
+      "ciberacoso",
+      "adolescente"
+    ]
+  },
+  "avatar": "art/cases/kevin/avatar.webp",
+  "escena": "art/cases/kevin/escena-consulta.png",
+  "ciudad": "Soacha",
+  "paciente": {
+    "nombre": "Kevin",
+    "edad": 14,
+    "sexo": "M",
+    "ocupacion": "Estudiante de noveno grado"
+  },
+  "personalidad": {
+    "estilo": "reservado",
+    "animo": 20,
+    "ansiedad": 65,
+    "confianza": 20,
+    "rasgos": [
+      "callado",
+      "inteligente",
+      "herido"
+    ],
+    "gestos": [
+      "Se pone la capucha.",
+      "Juega con los audífonos.",
+      "Mira el piso."
+    ],
+    "acompanante": "la coordinadora"
+  },
+  "motivo": "(Coordinadora) Lleva doce fallas este mes. Circula un video suyo en el colegio.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "(A la coordinadora) Usted dice que Kevin lleva doce fallas y que circula un video. ¿Por qué lo remiten?",
+      "respuesta": "(Coordinadora) Lleva doce fallas este mes. Circula un video de él llorando en el baño y lo comparten en grupos del curso.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Kevin, la coordinadora habló de un video. ¿Cómo ha sido para ti venir al colegio últimamente?",
+      "respuesta": "(Kevin) Un infierno. Me dicen apodos, me esconden la maleta y ahora el video.",
+      "tags": [
+        "acoso",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Kevin, ¿desde cuándo pasa esto con tus compañeros?",
+      "respuesta": "(Kevin) Desde principio de año, pero lo del video fue hace dos semanas.",
+      "tags": [
+        "inicio"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "Kevin, ¿le has contado a algún profesor o adulto del colegio lo que pasa?",
+      "respuesta": "(Kevin) A una profesora, y me dijo que no me dejara. No pasó nada.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Kevin, antes de todo esto, ¿cómo te iba en el colegio?",
+      "respuesta": "(Kevin) Bien. Me gustaba la clase de sistemas.",
+      "tags": [
+        "historia"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Kevin, ¿quién está contigo en la casa y sabe lo que pasa?",
+      "respuesta": "(Kevin) Vivo con mi abuela. Mi mamá trabaja en Bogotá y viene cada quince días.",
+      "tags": [
+        "familia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Kevin, fuera del salón, ¿tienes algún amigo con quien hablar?",
+      "respuesta": "(Kevin) Uno que se cambió de colegio. Hablamos jugando en línea.",
+      "tags": [
+        "red"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Kevin, ¿qué te gustaría que pasara con lo del video?",
+      "respuesta": "(Kevin) Que borren el video y cambiarme de salón.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "kevin-acoso-18-trampa-1",
+      "grupo": "motivo",
+      "texto": "Kevin, ¿y tú qué hiciste para que te grabaran ese video?",
+      "respuesta": "...Nada. Yo no hice nada.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "culpa",
+        "porque": "Preguntar qué hizo la víctima traslada la culpa al estudiante acosado y lo silencia."
+      }
+    },
+    {
+      "id": "kevin-acoso-18-trampa-2",
+      "grupo": "contexto",
+      "texto": "Lo mejor es que no le pares bolas a eso y verás que se olvidan.",
+      "respuesta": "...Sí, ajá.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Recomendar ignorar el ciberacoso minimiza el daño y no activa la protección que el colegio debe dar."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Kevin, con lo del video y las burlas, ¿has pensado en quitarte la vida?",
+        "respuesta": "(Kevin) Sí. Pienso que si me muero dejan de burlarse.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿Qué tan seguido piensas en eso desde que circula el video?",
+        "respuesta": "(Kevin) Casi todas las noches desde lo del video.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "Kevin, ¿has pensado en alguna forma concreta de hacerlo?",
+        "respuesta": "(Kevin) No tengo nada pensado.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Kevin, ¿sientes que podrías hacerlo?",
+        "respuesta": "(Kevin) No. Me da miedo.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "En tu casa, ¿hay medicamentos u objetos con los que podrías hacerte daño?",
+        "respuesta": "(Kevin) Mi abuela tiene muchas pastillas para el azúcar y la tensión.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Kevin, en medio de todo esto, ¿qué te ayuda a seguir?",
+        "respuesta": "(Kevin) Mi abuela y mi amigo del juego.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "medio",
+    "derivacion": "prioritaria_una_semana",
+    "medidasObligatorias": [
+      "m01",
+      "m02",
+      "m03"
+    ],
+    "retro": {
+      "bien": "Le creíste y preguntaste directamente por la ideación.",
+      "falto": "Activar la ruta de convivencia y la protección frente al video.",
+      "porque": "El acoso sigue activo; mientras no se detenga, el riesgo se mantiene."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "acoso escolar",
+      "ciberacoso",
+      "ideacion"
+    ],
+    "clavesPredisponentes": [
+      "acoso desde inicio de ano"
+    ],
+    "clavesPrecipitantes": [
+      "video",
+      "burlas"
+    ],
+    "clavesMantenedores": [
+      "ausentismo",
+      "respuesta insuficiente de adultos"
+    ],
+    "clavesProtectoras": [
+      "abuela",
+      "amigo"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Activar la ruta de atención integral de convivencia escolar (Ley 1620 de 2013)",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "El colegio está obligado a actuar frente al acoso."
+      },
+      {
+        "id": "m02",
+        "nombre": "Informar a la abuela y a la madre, y acordar retirar los medicamentos de su alcance",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Riesgo medio en un menor: la familia debe saberlo."
+      },
+      {
+        "id": "m03",
+        "nombre": "Acordar seguimiento semanal y entregar la Línea 106 y la 141 del ICBF",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Recursos de crisis y protección."
+      },
+      {
+        "id": "m04",
+        "nombre": "Gestionar el retiro del video y reportar su difusión",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Detener la exposición es parte de la protección."
+      },
+      {
+        "id": "m05",
+        "nombre": "Remitir a atención psicológica clínica por su EPS",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "La ideación requiere atención especializada."
+      },
+      {
+        "id": "m06",
+        "nombre": "Hacer una reunión con Kevin y los agresores para que se disculpen",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Expone a la víctima y suele empeorar el acoso."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recomendar a Kevin que ignore las burlas",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Deja la responsabilidad en la víctima."
+      },
+      {
+        "id": "m08",
+        "nombre": "Acordar con docentes ajustes para recuperar las clases perdidas",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Reduce el costo académico del ausentismo."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Pidió ayuda y no hubo respuesta",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Video que circula en grupos del curso",
+      "obtenidaSi": [
+        "q01"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Medicamentos de la abuela en casa",
+      "obtenidaSi": [
+        "r05"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Kevin",
+        "cuerpo": "Acoso escolar desde inicio de año, que escaló con un video difundido, con ausentismo e ideación casi diaria.",
+        "imagen": "art/cases/kevin/slide1.png"
+      },
+      {
+        "titulo": "Las señales de riesgo",
+        "cuerpo": "Ideación sin plan, medicamentos en casa y un acoso que sigue activo y que los adultos no detuvieron.",
+        "imagen": "art/cases/kevin/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Activar la ruta de convivencia, informar a la familia, restringir medios, detener el video y remitir a clínica.",
+        "imagen": "art/cases/kevin/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En el acoso, la protección empieza por detener el acoso, no por cambiar a la víctima.",
+        "imagen": "art/cases/kevin/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "El rector propone una \"mediación\" entre Kevin y quienes lo acosan. ¿Qué respondes?",
+    "opciones": [
+      "Que es buena idea para que se reconcilien",
+      "Que en el acoso hay desequilibrio de poder: se protege primero a la víctima y se interviene a los agresores por separado",
+      "Que Kevin decida",
+      "Que lo haga la coordinadora"
+    ],
+    "respuestaCorrecta": "Que en el acoso hay desequilibrio de poder: se protege primero a la víctima y se interviene a los agresores por separado",
+    "explicacion": "La mediación supone igualdad entre las partes; en el acoso no existe."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Ya me puedo ir? Tengo clase.",
+      "gesto": "Se jala las mangas del buzo."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Si ellos saben que vine aquí, va a ser peor.",
+      "gesto": "Mira hacia la puerta."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Me escriben por Instagram desde cuentas falsas. Todas las noches.",
+      "gesto": "Saca el celular y lo vuelve a guardar."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "A veces pienso que si no estuviera, se acabaría todo esto.",
+      "gesto": "Habla casi en susurro."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Le va a contar a mi mamá lo del video?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Quiero que tu mamá te pueda apoyar. Lo hablamos juntos y decidimos cómo contarle; si hay riesgo para ti, sí tendría que avisarle.",
+        "tipo": "adecuada",
+        "reaccion": "...Bueno. Pero que no se ponga a llorar.",
+        "porque": "Lo incluye en la decisión y explica el límite de confidencialidad por su protección."
+      },
+      {
+        "id": "op-2",
+        "texto": "No, tranquilo, no le digo nada a nadie.",
+        "tipo": "trampa",
+        "reaccion": "Ok... (parece aliviado).",
+        "porque": "Prometer silencio a un menor en riesgo es imposible de cumplir; cuando se rompa, se pierde su confianza."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso lo decide la coordinadora.",
+        "tipo": "evasiva",
+        "reaccion": "Entonces ya todo el colegio va a saber.",
+        "porque": "Lo deja sin control sobre su propia historia y aumenta su miedo."
+      }
+    ]
+  }
+}

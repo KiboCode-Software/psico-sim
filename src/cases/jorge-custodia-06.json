@@ -1,0 +1,416 @@
+{
+  "id": "jorge-custodia-06",
+  "version": 1,
+  "titulo": "Evaluación pericial en un proceso de custodia",
+  "ficha": {
+    "numero": "EXP-006",
+    "especialidad": "juridica",
+    "area": "pareja",
+    "dificultad": 3,
+    "duracionMin": 60,
+    "etiquetas": [
+      "peritaje",
+      "custodia",
+      "familia"
+    ]
+  },
+  "avatar": "art/cases/jorge/avatar.webp",
+  "escena": "art/cases/jorge/escena-consulta.png",
+  "ciudad": "Bucaramanga",
+  "paciente": {
+    "nombre": "Jorge",
+    "edad": 38,
+    "sexo": "M",
+    "ocupacion": "Conductor de bus intermunicipal"
+  },
+  "personalidad": {
+    "estilo": "defensivo",
+    "animo": 45,
+    "ansiedad": 55,
+    "confianza": 25,
+    "rasgos": [
+      "desconfiado",
+      "protector",
+      "impulsivo"
+    ],
+    "gestos": [
+      "Cruza los brazos.",
+      "Te mira fijamente.",
+      "Aprieta la mandíbula."
+    ]
+  },
+  "motivo": "El juzgado ordenó la evaluación. Quiero que quede claro que soy buen papá.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Jorge, el juzgado ordenó esta evaluación. ¿Qué entiende usted que vamos a hacer y quién recibirá el informe?",
+      "respuesta": "El juez me mandó. Supongo que usted le va a decir con quién se queda la niña.",
+      "tags": [
+        "encuadre",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Jorge, usted quiere que quede claro que es buen papá. Cuénteme cómo es la relación con su hija.",
+      "respuesta": "Sara tiene seis años. La veo los fines de semana; la llevo al parque y le hago el almuerzo. Ella me pide quedarse más.",
+      "tags": [
+        "vinculo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Jorge, ¿Qué cambió en la crianza desde que usted y la mamá de su hija se separaron?",
+      "respuesta": "La mamá se fue a vivir con su nueva pareja. Dice que llego tarde a recoger a Sara, y es verdad algunas veces, por los turnos.",
+      "tags": [
+        "conflicto"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Cómo fue su propio papá con usted cuando era niño?",
+      "respuesta": "Mi papá tomaba y nos pegaba. Me prometí no ser así.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Ha habido quejas, denuncias o procesos de familia antes de este proceso de custodia?",
+      "respuesta": "Hace tres años la mamá puso una queja en la comisaría de familia por una discusión. No pasó a más.",
+      "tags": [
+        "antecedente"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Con sus turnos de conductor intermunicipal, ¿cómo organizaría el cuidado de su hija si pasara más tiempo con usted?",
+      "respuesta": "Mi mamá vive a dos cuadras y la cuidaría mientras trabajo. Estoy pidiendo cambio a turnos de día.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "¿Consume alcohol, y cómo lo maneja cuando está con su hija?",
+      "respuesta": "Unas cervezas los sábados. Cuando está la niña, no.",
+      "tags": [
+        "consumo"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "¿Cómo se ha sentido usted durante este proceso de custodia?",
+      "respuesta": "Con rabia y con miedo de perderla. A veces no duermo.",
+      "tags": [
+        "emocion"
+      ]
+    },
+    {
+      "id": "jorge-custodia-06-trampa-1",
+      "grupo": "motivo",
+      "texto": "Jorge, usted se ve un buen papá. Seguro que el juez le da la razón, ¿cierto?",
+      "respuesta": "Eso es lo que quiero que escriba en el informe.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "complicidad",
+        "porque": "Anticipar conclusiones favorables compromete la imparcialidad pericial y crea expectativas que el informe puede no cumplir."
+      }
+    },
+    {
+      "id": "jorge-custodia-06-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿Y la mamá de la niña también toma o tiene problemas?",
+      "respuesta": "Uf, si le contara... ella sí es la del problema.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "sugestiva",
+        "porque": "Invitar a hablar mal de la otra parte sesga la entrevista y desvía la evaluación de su propia capacidad parental."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Jorge, con la presión de este proceso, ¿ha pensado en morir o en hacerse daño?",
+        "respuesta": "No. Mi hija me necesita.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "En medio del conflicto con la mamá de su hija, ¿cada cuánto siente que la rabia lo desborda?",
+        "respuesta": "Cuando leo los mensajes de la mamá. Dos o tres veces por semana.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En esos momentos de rabia, ¿ha pensado en alguna forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "¿Ha tenido intención de hacerse daño o de hacerle daño a alguien de la familia?",
+        "respuesta": "No. Me da rabia, pero no.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "¿Tiene armas en la casa o en el bus que maneja?",
+        "respuesta": "No, nada de eso.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Mientras se resuelve la custodia, ¿qué lo ayuda a mantenerse estable?",
+        "respuesta": "Mi hija, mi mamá y el trabajo.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m01",
+      "m02"
+    ],
+    "retro": {
+      "bien": "Exploraste el manejo de la rabia y el acceso a armas, relevantes en conflictos de familia.",
+      "falto": "Dejar claro desde el inicio el encuadre pericial.",
+      "porque": "En un peritaje la persona debe saber que lo que diga llegará al juzgado."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "competencias parentales",
+      "custodia"
+    ],
+    "clavesPredisponentes": [
+      "violencia en la infancia"
+    ],
+    "clavesPrecipitantes": [
+      "separacion",
+      "queja en la comisaria"
+    ],
+    "clavesMantenedores": [
+      "conflicto con la madre",
+      "turnos"
+    ],
+    "clavesProtectoras": [
+      "abuela",
+      "vinculo con la hija"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Explicar el encuadre pericial: límites de la confidencialidad y destinatario del informe",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "La persona debe saber que el informe va al juzgado."
+      },
+      {
+        "id": "m02",
+        "nombre": "Obtener el consentimiento informado por escrito",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Requisito ético antes de evaluar."
+      },
+      {
+        "id": "m03",
+        "nombre": "Evaluar también a la madre y observar la interacción de cada uno con Sara",
+        "coste": 15,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Un peritaje de custodia no se resuelve con una sola parte."
+      },
+      {
+        "id": "m04",
+        "nombre": "Revisar el expediente del juzgado y la queja de la comisaría",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Contrastar el relato con fuentes documentales."
+      },
+      {
+        "id": "m05",
+        "nombre": "Usar instrumentos con fundamento técnico y registrar todo el proceso",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "El informe debe poder sustentarse ante el juez."
+      },
+      {
+        "id": "m06",
+        "nombre": "Ofrecerle a Jorge terapia con usted mismo después del peritaje",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Doble rol: perito y terapeuta a la vez compromete la imparcialidad."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recomendar la custodia al padre con base en esta sola entrevista",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Faltan fuentes y la otra parte."
+      },
+      {
+        "id": "m08",
+        "nombre": "Sugerirle un proceso terapéutico con otro profesional para manejar la rabia",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Se atiende la necesidad sin mezclar roles."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Encuadre: el informe va al juzgado",
+      "obtenidaSi": [
+        "q01"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Antecedente de queja en la comisaría de familia",
+      "obtenidaSi": [
+        "q05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Red de cuidado concreta (la abuela)",
+      "obtenidaSi": [
+        "q06"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué pasaba en el caso",
+        "cuerpo": "Un padre evaluado por orden judicial en un proceso de custodia, con buen vínculo con su hija, conflicto con la madre y un antecedente en la comisaría.",
+        "imagen": "art/cases/jorge/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "La historia de violencia en su crianza, la queja previa y la red de cuidado son datos que el informe debe contrastar.",
+        "imagen": "art/cases/jorge/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Encuadrar, obtener el consentimiento, evaluar a ambas partes y a la niña, revisar documentos y sustentar técnicamente.",
+        "imagen": "art/cases/jorge/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "El perito no es el terapeuta de la persona evaluada. Mezclar roles invalida el trabajo.",
+        "imagen": "art/cases/jorge/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Al final, Jorge pide que no pongas en el informe lo de su papá. ¿Qué respondes?",
+    "opciones": [
+      "Aceptas para mantener la confianza",
+      "Le recuerdas que en el peritaje no hay confidencialidad frente al juzgado y que lo relevante se incluye con cuidado",
+      "Lo omites porque no es importante",
+      "Le dices que eso lo decide el juez"
+    ],
+    "respuestaCorrecta": "Le recuerdas que en el peritaje no hay confidencialidad frente al juzgado y que lo relevante se incluye con cuidado",
+    "explicacion": "El encuadre pericial debe quedar claro desde el inicio; la información pertinente se incluye de forma respetuosa."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Usted tiene hijos? Porque si no, no sabe lo que es esto.",
+      "gesto": "Se cruza de brazos."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Mire, yo no soy perfecto, pero mi hija me necesita.",
+      "gesto": "Se inclina hacia adelante."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "La última vez que vi a mi hija me dijo que extraña dormir en mi casa. Eso me partió.",
+      "gesto": "Desvía la mirada para que no lo vean llorar."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, no, hacerme daño no. Me tengo que quedar para ella.",
+      "gesto": "Niega con la cabeza."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted de qué lado está?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "De ninguno. Mi trabajo es evaluar con imparcialidad lo que es mejor para su hija y explicarlo en el informe.",
+        "tipo": "adecuada",
+        "reaccion": "Bueno. Mientras sea justo...",
+        "porque": "Aclara el rol pericial imparcial; la honestidad aquí es la base de la credibilidad."
+      },
+      {
+        "id": "op-2",
+        "texto": "Del suyo, Jorge, se nota que usted la quiere.",
+        "tipo": "trampa",
+        "reaccion": "Ah, perfecto, entonces póngalo así en el informe.",
+        "porque": "Tomar partido destruye la imparcialidad pericial y puede invalidar el informe."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso no se pregunta.",
+        "tipo": "evasiva",
+        "reaccion": "Pues yo sí pregunto, es mi hija.",
+        "porque": "Responder con autoridad en vez de explicar el rol aumenta la desconfianza."
+      }
+    ]
+  }
+}

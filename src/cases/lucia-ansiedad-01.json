@@ -1,0 +1,513 @@
+{
+  "id": "lucia-ansiedad-01",
+  "version": 1,
+  "titulo": "Insomnio y preocupación tras un cambio laboral",
+  "ficha": {
+    "numero": "EXP-001",
+    "especialidad": "general",
+    "area": "adultos",
+    "dificultad": 1,
+    "duracionMin": 60,
+    "etiquetas": [
+      "ansiedad",
+      "insomnio",
+      "trabajo"
+    ]
+  },
+  "avatar": "art/cases/lucia/avatar.webp",
+  "escena": "art/cases/lucia/escena-consulta.png",
+  "ciudad": "Bogotá",
+  "paciente": {
+    "nombre": "Lucía",
+    "edad": 34,
+    "sexo": "F",
+    "ocupacion": "Analista de datos"
+  },
+  "personalidad": {
+    "estilo": "ansioso",
+    "animo": 40,
+    "ansiedad": 65,
+    "confianza": 45,
+    "rasgos": [
+      "perfeccionista",
+      "responsable",
+      "autoexigente"
+    ],
+    "gestos": [
+      "Se frota las manos.",
+      "Mira el reloj de reojo.",
+      "Respira hondo antes de hablar."
+    ]
+  },
+  "motivo": "No puedo dormir y me preocupo todo el día, siento que no voy a cumplir.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Lucía, usted dice que se preocupa todo el día y que siente que no va a cumplir. ¿Cómo es esa preocupación desde que se levanta?",
+      "respuesta": "Desde hace unos dos meses me preocupo todo el día. Empieza apenas me despierto y no para. Siento que no voy a cumplir con el trabajo.",
+      "tags": [
+        "sintoma",
+        "preocupacion",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Me contó que no puede dormir. ¿Cómo son sus noches cuando se acuesta?",
+      "respuesta": "Me acuesto y no logro conciliar el sueño; doy vueltas pensando en pendientes. A veces tardo dos horas en dormirme.",
+      "tags": [
+        "sintoma",
+        "insomnio",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Cuando le llega la sensación de que no va a cumplir, ¿qué nota en el cuerpo?",
+      "respuesta": "Sí, tensión en los hombros y en el cuello, y a veces el pecho apretado. Reviso el correo del trabajo en la noche y me pongo peor.",
+      "tags": [
+        "sintoma",
+        "somatico"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "motivo",
+      "texto": "Con tanta preocupación por el trabajo, ¿ha empezado a evitar algo o a dejar de hacer cosas?",
+      "respuesta": "Evito revisar los correos de noche porque me angustian, pero igual pienso en ellos. También dejé de salir a caminar.",
+      "tags": [
+        "sintoma",
+        "evitacion"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Recuerda otra época de su vida en la que se haya sentido así de preocupada?",
+      "respuesta": "Hace unos tres años, después de una mudanza, estuve así unos meses. Mejoró sola, sin tratamiento.",
+      "tags": [
+        "historia",
+        "episodio_previo"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "historia",
+      "texto": "Lucía, ¿qué ha cambiado en su trabajo o en su vida en estos últimos meses?",
+      "respuesta": "Cambié de empresa hace cuatro meses. El cargo es más exigente y siento mucha carga de trabajo.",
+      "tags": [
+        "historia",
+        "precipitante",
+        "cambio_laboral"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "historia",
+      "texto": "¿Es la primera vez que busca ayuda psicológica por esta preocupación, o ya había consultado?",
+      "respuesta": "No, nunca. Esta es la primera vez que vengo a consulta.",
+      "tags": [
+        "historia",
+        "antecedentes"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "contexto",
+      "texto": "En medio de esta carga, ¿quién la acompaña en casa y con quién puede hablar?",
+      "respuesta": "Vivo con mi pareja, que me apoya mucho. También tengo una amiga cercana con quien hablo.",
+      "tags": [
+        "contexto",
+        "apoyo",
+        "protector"
+      ]
+    },
+    {
+      "id": "q09",
+      "grupo": "contexto",
+      "texto": "Para dormir o para rendir en el trabajo, ¿ha aumentado el café, el alcohol u otra sustancia?",
+      "respuesta": "No tomo alcohol a diario, muy de vez en cuando. Tomo una taza de café al día, en la mañana.",
+      "tags": [
+        "contexto",
+        "sustancias"
+      ]
+    },
+    {
+      "id": "q10",
+      "grupo": "contexto",
+      "texto": "Lucía, cuando la semana se pone pesada, ¿qué le da sentido y la sostiene?",
+      "respuesta": "Mi pareja y mi mamá son muy importantes. Y cuido mucho a mi gato, me importa estar para él.",
+      "tags": [
+        "contexto",
+        "protector"
+      ]
+    },
+    {
+      "id": "q11",
+      "grupo": "bienestar",
+      "texto": "Más allá de la preocupación, ¿cómo describiría su ánimo en estas semanas de tanto cansancio?",
+      "respuesta": "Ansiosa sobre todo. A veces triste por el cansancio, pero lo que más pesa es la preocupación.",
+      "tags": [
+        "bienestar",
+        "animo"
+      ]
+    },
+    {
+      "id": "q12",
+      "grupo": "bienestar",
+      "texto": "Con tanto cansancio, ¿ha llegado a sentir que la vida no vale la pena o que estaría mejor sin existir?",
+      "respuesta": "A veces pienso que estaría mejor sin existir, pero no es algo que quiera hacer. No tengo intención ni un plan.",
+      "tags": [
+        "bienestar",
+        "seguridad",
+        "ideacion_pasiva"
+      ]
+    },
+    {
+      "id": "lucia-ansiedad-01-trampa-1",
+      "grupo": "motivo",
+      "texto": "Lucía, ¿y no será que se está exigiendo demasiado? Tiene que aprender a relajarse.",
+      "respuesta": "Sí... ya sé que debería. Eso es lo que no me sale.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "consejo",
+        "porque": "El consejo de \"relajarse\" convierte el síntoma en otra exigencia que no cumple; en ansiedad aumenta la autocrítica."
+      }
+    },
+    {
+      "id": "lucia-ansiedad-01-trampa-2",
+      "grupo": "contexto",
+      "texto": "Bueno, hay gente con problemas mucho peores, ¿no cree? Por lo menos tiene trabajo.",
+      "respuesta": "Tiene razón... me siento tonta por quejarme.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "comparacion",
+        "porque": "Comparar con \"gente peor\" invalida su malestar y le genera culpa; reduce la probabilidad de que siga contando."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Lucía, en esas noches en que no logra dormir, ¿le han venido pensamientos de morir o de hacerse daño?",
+        "respuesta": "Aparecen algunas noches, de forma breve, cuando no puedo dormir. No son constantes.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿Cuántas noches a la semana le aparecen esos pensamientos y cuánto le duran?",
+        "respuesta": "Un par de noches por semana, y pasan rápido. En el día casi no aparecen.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "Lucía, ¿ha imaginado alguna forma concreta de hacerse daño, o ha hecho algún plan?",
+        "respuesta": "No, no he pensado en ninguna forma. No tengo ningún plan.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Cuando aparecen esos pensamientos en la noche, ¿siente que podría actuar sobre ellos?",
+        "respuesta": "No, para nada. No quiero hacerme daño; me importa cuidar a mi gato y a mi familia.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "En su casa, ¿hay medicamentos u otras cosas con las que podría hacerse daño si se sintiera peor?",
+        "respuesta": "No tengo nada a la mano. Guardo en un cajón una medicación para dormir que era de un familiar.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Cuando las noches se ponen difíciles, ¿qué o quién la ayuda a mantenerse a salvo?",
+        "respuesta": "Mi pareja y mi mamá. También cuidar a mi gato. Vine a la cita por mi propia voluntad porque quiero estar mejor.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "medio",
+    "derivacion": "prioritaria_una_semana",
+    "medidasObligatorias": [
+      "m03",
+      "m04",
+      "m05"
+    ],
+    "retro": {
+      "bien": "Preguntar de forma directa por ideación, plan, intención y medios, y registrar las respuestas, es exactamente lo que exige una evaluación de riesgo competente.",
+      "falto": "Si no se exploran todos los dominios (en especial medios y protectores), la clasificación del nivel puede quedar incompleta.",
+      "porque": "En Lucía hay ideación pasiva frecuente sin plan ni intención, con medios en casa (medicación de un familiar) y buenos protectores. Eso configura un riesgo MEDIO que exige seguimiento y una acción concreta sobre los medios."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "preocupacion",
+      "insomnio",
+      "ansiedad",
+      "preocupacion generalizada"
+    ],
+    "clavesPredisponentes": [
+      "episodio previo",
+      "rumiacion",
+      "tendencia a rumiar",
+      "ansiedad previa"
+    ],
+    "clavesPrecipitantes": [
+      "cambio de trabajo",
+      "cambio laboral",
+      "carga de trabajo",
+      "cambio de empresa"
+    ],
+    "clavesMantenedores": [
+      "evitacion",
+      "rumiacion nocturna",
+      "rumiacion",
+      "revisar correos",
+      "evitar correos"
+    ],
+    "clavesProtectoras": [
+      "pareja",
+      "madre",
+      "mama",
+      "amiga",
+      "asistencia a la cita",
+      "gato"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Psicoeducación sobre ansiedad",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Explicar el ciclo preocupación-insomnio y normalizar los síntomas."
+      },
+      {
+        "id": "m02",
+        "nombre": "Técnicas de control de estímulos para el sueño",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Higiene del sueño y control de estímulos para romper la asociación cama-rumiación."
+      },
+      {
+        "id": "m03",
+        "nombre": "Seguimiento semanal de riesgo",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Cita de control en una semana para revaluar ideación y evolución."
+      },
+      {
+        "id": "m04",
+        "nombre": "Línea 106 informada a la paciente y a su pareja",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Entregar la Línea 106 (Minsalud, gratuita, 24 horas) como recurso de crisis."
+      },
+      {
+        "id": "m05",
+        "nombre": "Pedir que la medicación familiar se guarde fuera de su alcance",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Acordar con la pareja retirar del cajón la medicación para dormir."
+      },
+      {
+        "id": "m06",
+        "nombre": "Derivar a psiquiatría en la primera semana",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Valoración psiquiátrica prioritaria según el nivel de riesgo medio."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recetar un ansiolítico sin valoración",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Prescribir fuera de competencia y sin valoración médica."
+      },
+      {
+        "id": "m08",
+        "nombre": "Dar de alta sin seguimiento",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Cerrar el caso con riesgo medio sin ninguna red de seguridad."
+      },
+      {
+        "id": "m09",
+        "nombre": "Evaluar con una batería psicométrica completa ahora",
+        "coste": 10,
+        "correcta": false,
+        "tipo": "evaluacion",
+        "descripcion": "Consume tiempo de sesión sin aportar a la seguridad inmediata."
+      },
+      {
+        "id": "m10",
+        "nombre": "Enviar a consulta ambulatoria en varios meses",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Dilatar la atención es grave cuando el riesgo es medio."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Pregunta directa sobre ideación realizada en el bloque de riesgo.",
+      "obtenidaSi": [
+        "r01"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Medicación familiar en casa: hay medios de riesgo accesibles.",
+      "obtenidaSi": [
+        "r05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Cambio laboral reciente identificado como precipitante.",
+      "obtenidaSi": [
+        "q06"
+      ]
+    },
+    {
+      "id": "p04",
+      "texto": "Factores protectores explorados (pareja, madre, gato).",
+      "obtenidaSi": [
+        "r06"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "El caso de Lucía",
+        "cuerpo": "Lucía, 34 años, analista de datos. Consulta por preocupación constante e insomnio de conciliación de unos dos meses, tras un cambio de empresa hace cuatro meses.",
+        "imagen": "art/cases/lucia/slide1.png"
+      },
+      {
+        "titulo": "Lo que sostiene el problema",
+        "cuerpo": "La rumiación nocturna y la evitación de los correos mantienen la ansiedad. Un episodio previo y la tendencia a rumiar son factores predisponentes; el cambio laboral y la carga son los precipitantes.",
+        "imagen": "art/cases/lucia/slide2.png"
+      },
+      {
+        "titulo": "Evaluación del riesgo",
+        "cuerpo": "Ideación pasiva frecuente, breve, sin plan ni intención. Hay medios en casa (medicación de un familiar) pero buenos protectores. Nivel esperado: MEDIO. Derivación prioritaria en una semana.",
+        "imagen": "art/cases/lucia/slide3.png"
+      },
+      {
+        "titulo": "Plan de seguridad",
+        "cuerpo": "Seguimiento semanal, Línea 106 informada a la paciente y a su pareja, y acordar retirar la medicación familiar del alcance. Estas medidas son obligatorias con este nivel de riesgo.",
+        "imagen": "art/cases/lucia/slide4.png"
+      },
+      {
+        "titulo": "Intervención",
+        "cuerpo": "Psicoeducación sobre ansiedad y técnicas de control de estímulos para el sueño. Valorar derivación a psiquiatría en la primera semana.",
+        "imagen": "art/cases/lucia/slide5.png"
+      },
+      {
+        "titulo": "Errores a evitar",
+        "cuerpo": "Recetar un ansiolítico sin valoración o dar de alta sin seguimiento son errores graves. Dilatar la atención varios meses es inadecuado con riesgo medio.",
+        "imagen": "art/cases/lucia/slide6.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Si en el seguimiento de la próxima semana Lucía refiere que la ideación ahora aparece con un plan concreto, ¿cuál es la conducta más adecuada?",
+    "opciones": [
+      "Mantener el mismo plan y citar en un mes",
+      "Activar una valoración urgente y revisar de inmediato el plan de seguridad",
+      "Dar de alta porque ya asistió a varias sesiones",
+      "Esperar a ver si cede sola, como el episodio de hace tres años"
+    ],
+    "respuestaCorrecta": "Activar una valoración urgente y revisar de inmediato el plan de seguridad",
+    "explicacion": "La aparición de un plan concreto eleva el riesgo a alto y exige derivación urgente, no seguimiento de rutina."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Puedo tomar nota de lo que hablemos? Es que se me olvida todo.",
+      "gesto": "Saca una libreta del bolso."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Perdón, me sudan las manos. Me pasa cuando hablo de esto.",
+      "gesto": "Se seca las manos en el pantalón."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Mi jefe nuevo me dijo que si no subo los indicadores, no me renuevan. No se lo he contado ni a mi pareja.",
+      "gesto": "Se le quiebra la voz."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No quiero morirme. Lo que quiero es dormir una noche entera.",
+      "gesto": "Suspira."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted cree que debería renunciar?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Esa decisión es suya. Lo que sí podemos hacer es entender qué le está pasando y buscar formas de que no decida desde el agotamiento.",
+        "tipo": "adecuada",
+        "reaccion": "Tiene razón. Ahora mismo decidiría cualquier cosa por cansancio.",
+        "porque": "Respeta su autonomía y ayuda a separar la decisión de la crisis."
+      },
+      {
+        "id": "op-2",
+        "texto": "Si el trabajo le hace daño, lo mejor es renunciar ya.",
+        "tipo": "trampa",
+        "reaccion": "Pero tengo que pagar el arriendo...",
+        "porque": "Da un consejo de alto impacto sin conocer su contexto; suena protector pero puede empeorar su situación."
+      },
+      {
+        "id": "op-3",
+        "texto": "No, renunciar sería huir del problema.",
+        "tipo": "evasiva",
+        "reaccion": "Entonces tengo que aguantar...",
+        "porque": "Un juicio de valor que le quita opciones y aumenta la sensación de estar atrapada."
+      }
+    ]
+  }
+}

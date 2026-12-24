@@ -1,0 +1,416 @@
+{
+  "id": "camilo-toc-12",
+  "version": 1,
+  "titulo": "Lavados y comprobaciones que no paran",
+  "ficha": {
+    "numero": "EXP-012",
+    "especialidad": "clinica",
+    "area": "adultos",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "obsesiones",
+      "compulsiones",
+      "pareja"
+    ]
+  },
+  "avatar": "art/cases/camilo/avatar.webp",
+  "escena": "art/cases/camilo/escena-consulta.png",
+  "ciudad": "Bogotá",
+  "paciente": {
+    "nombre": "Camilo",
+    "edad": 35,
+    "sexo": "M",
+    "ocupacion": "Ingeniero de sistemas"
+  },
+  "personalidad": {
+    "estilo": "ansioso",
+    "animo": 45,
+    "ansiedad": 75,
+    "confianza": 40,
+    "rasgos": [
+      "meticuloso",
+      "analítico",
+      "avergonzado"
+    ],
+    "gestos": [
+      "Se frota los nudillos.",
+      "Evita tocar el brazo del sillón.",
+      "Ordena los objetos de la mesa."
+    ]
+  },
+  "motivo": "Me lavo las manos hasta que me sangran. Sé que es absurdo, pero no puedo parar.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Camilo, dice que se lava las manos hasta que le sangran. ¿Cuántas veces al día pasa y qué lo empuja a hacerlo?",
+      "respuesta": "Me lavo las manos hasta treinta veces al día. Me sangran los nudillos. Sé que es exagerado, pero si no lo hago siento que voy a enfermar a mi hija.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Camilo, justo antes de lavarse, ¿qué pensamientos o imágenes le llegan?",
+      "respuesta": "Imágenes de gérmenes, de mi hija en una clínica por mi culpa. El lavado me calma un rato.",
+      "tags": [
+        "obsesion",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Además de lavarse, ¿hay otras cosas que tenga que revisar o repetir para quedarse tranquilo?",
+      "respuesta": "Reviso la estufa y las chapas muchas veces antes de salir. Llego tarde al trabajo por eso.",
+      "tags": [
+        "compulsion"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Desde cuándo pasa lo de los lavados y hubo algún momento en que empeorara?",
+      "respuesta": "Empezó leve en la universidad. Empeoró mucho cuando nació mi hija, hace un año.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Alguna vez le había contado esto a un profesional?",
+      "respuesta": "No. Me daba vergüenza contarlo.",
+      "tags": [
+        "historia"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Cómo está afectando esto a su familia en la casa?",
+      "respuesta": "Mi esposa está cansada. Le pido que se lave y que no salga con la bebé. Peleamos mucho.",
+      "tags": [
+        "pareja",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Como ingeniero, ¿cómo le está yendo en el trabajo con todo esto?",
+      "respuesta": "Trabajo remoto la mayoría de días, así lo disimulo.",
+      "tags": [
+        "funcional"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Si esto mejorara, ¿qué es lo primero que le gustaría recuperar?",
+      "respuesta": "Cargar a mi hija sin miedo.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "camilo-toc-12-trampa-1",
+      "grupo": "motivo",
+      "texto": "Camilo, usted mismo dice que es absurdo. ¿Por qué no intenta simplemente no lavarse la próxima vez?",
+      "respuesta": "Si fuera tan fácil no estaría aquí con las manos así.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "simplifica",
+        "porque": "Pedir que \"simplemente\" deje la conducta desconoce el mecanismo del TOC; aumenta la vergüenza y no es una técnica (la exposición requiere un plan gradual)."
+      }
+    },
+    {
+      "id": "camilo-toc-12-trampa-2",
+      "grupo": "historia",
+      "texto": "Bueno, todos somos un poco obsesivos con algo, ¿no?",
+      "respuesta": "Usted no se lava hasta sangrar, me imagino.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Normalizar en exceso minimiza un sufrimiento clínicamente significativo y le transmite que no se le está tomando en serio."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Camilo, con todo el desgaste que le causan los lavados, ¿ha pensado en morir o en hacerse daño?",
+        "respuesta": "A veces pienso que mi familia estaría mejor sin mí, pero no quiero morir.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿En qué momentos le aparecen esos pensamientos y cada cuánto?",
+        "respuesta": "Pocas veces, después de una pelea fuerte.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En los peores días, ¿ha pensado en alguna forma concreta de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Camilo, ¿ha sentido que podría actuar sobre esos pensamientos?",
+        "respuesta": "No. Mi hija me necesita.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "En su casa, ¿hay medicamentos u otras cosas peligrosas a su alcance?",
+        "respuesta": "Solo los de la bebé, que guardamos arriba.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "En medio de los rituales y el cansancio, ¿qué lo sostiene?",
+        "respuesta": "Mi hija y que mi esposa no se ha ido.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m06"
+    ],
+    "retro": {
+      "bien": "Exploraste el sentimiento de ser una carga.",
+      "falto": "Acordar señales de alerta tras las peleas de pareja.",
+      "porque": "El conflicto familiar es el momento en que aparece la desesperanza."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "obsesiones",
+      "compulsiones",
+      "toc"
+    ],
+    "clavesPredisponentes": [
+      "inicio en la universidad"
+    ],
+    "clavesPrecipitantes": [
+      "nacimiento de la hija"
+    ],
+    "clavesMantenedores": [
+      "lavado",
+      "comprobacion",
+      "acomodacion de la familia"
+    ],
+    "clavesProtectoras": [
+      "hija",
+      "esposa"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Psicoeducar sobre obsesiones y compulsiones",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Entender el ciclo reduce la vergüenza."
+      },
+      {
+        "id": "m02",
+        "nombre": "Planear exposición con prevención de respuesta",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Tratamiento de elección para este cuadro."
+      },
+      {
+        "id": "m03",
+        "nombre": "Remitir a psiquiatría para valorar tratamiento farmacológico",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Interferencia alta en la vida diaria."
+      },
+      {
+        "id": "m04",
+        "nombre": "Incluir a la esposa para reducir la acomodación familiar",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Las peticiones a la familia mantienen el ciclo."
+      },
+      {
+        "id": "m05",
+        "nombre": "Recomendar crema y guantes para que pueda seguir lavándose",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Cuida la piel pero facilita la compulsión."
+      },
+      {
+        "id": "m06",
+        "nombre": "Acordar seguimiento y señales de alerta",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Atento a la desesperanza tras conflictos."
+      },
+      {
+        "id": "m07",
+        "nombre": "Decirle que solo use fuerza de voluntad y deje de lavarse",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Invalida y suele aumentar la ansiedad."
+      },
+      {
+        "id": "m08",
+        "nombre": "Tranquilizarlo cada vez que pregunte si la bebé se enfermará",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Dar seguridad repetida funciona como otra compulsión."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Empeoramiento tras el nacimiento de la hija",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Acomodación familiar",
+      "obtenidaSi": [
+        "q06"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Comprobaciones además de lavados",
+      "obtenidaSi": [
+        "q03"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Camilo",
+        "cuerpo": "Obsesiones de contaminación y daño a su hija, con lavados y comprobaciones que ocupan horas al día.",
+        "imagen": "art/cases/camilo/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Empeoró con el nacimiento de la hija y la familia se acomodó a sus rituales.",
+        "imagen": "art/cases/camilo/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Psicoeducar, planear exposición con prevención de respuesta, remitir a psiquiatría e incluir a la pareja.",
+        "imagen": "art/cases/camilo/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "Tranquilizar una y otra vez no ayuda: se vuelve parte del ritual.",
+        "imagen": "art/cases/camilo/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "En sesión, Camilo te pregunta tres veces si de verdad la bebé no se va a enfermar. ¿Qué haces?",
+    "opciones": [
+      "Le respondes cada vez para calmarlo",
+      "Señalas con calidez que esa pregunta es parte del ciclo y practican tolerar la duda",
+      "Le dices que sí se puede enfermar",
+      "Cambias de tema"
+    ],
+    "respuestaCorrecta": "Señalas con calidez que esa pregunta es parte del ciclo y practican tolerar la duda",
+    "explicacion": "La búsqueda de seguridad es una compulsión; se trabaja tolerar la incertidumbre."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Le molesta si me aplico crema? Me arden las manos.",
+      "gesto": "Saca un tubo de crema y se frota con cuidado."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Perdón, ¿usted tocó esa puerta antes de cerrarla? No, nada, olvídelo.",
+      "gesto": "Mira la manija de la puerta."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Lo que más me da miedo no es la mugre. Es enfermar a mi hija.",
+      "gesto": "Respira hondo."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No quiero hacerme daño. Lo que quiero es que mi cabeza descanse un rato.",
+      "gesto": "Se aprieta las manos."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted cree que me estoy volviendo loco?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "No. Lo que describe tiene nombre, es frecuente y tiene tratamiento. Que lo vea como absurdo es justamente parte de cómo funciona.",
+        "tipo": "adecuada",
+        "reaccion": "Tiene nombre... no sé por qué, pero eso me alivia.",
+        "porque": "Psicoeducar sobre el trastorno reduce la vergüenza y el miedo a \"enloquecer\", frecuente en TOC."
+      },
+      {
+        "id": "op-2",
+        "texto": "Para nada, usted es una persona muy inteligente.",
+        "tipo": "trampa",
+        "reaccion": "Sí, eso no me ha servido de mucho.",
+        "porque": "El elogio no responde la duda ni explica nada; confunde inteligencia con salud mental."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso lo veremos más adelante, cuando tenga el diagnóstico.",
+        "tipo": "evasiva",
+        "reaccion": "O sea que sí puede ser...",
+        "porque": "Dejar la duda abierta alimenta la rumiación típica del TOC."
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+.vscode/*
+!.vscode/extensions.json
+test-results
+playwright-report
+.pw-browsers
+.DS_Store
+
+# Retratos originales en alta resolución (no se publican)
+art-originales/

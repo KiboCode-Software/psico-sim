@@ -1,0 +1,418 @@
+{
+  "id": "yorbelis-migracion-27",
+  "version": 1,
+  "titulo": "Sola con dos hijos en una ciudad nueva",
+  "ficha": {
+    "numero": "EXP-027",
+    "especialidad": "social",
+    "area": "pareja",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "migración",
+      "red de apoyo",
+      "maternidad"
+    ]
+  },
+  "avatar": "art/cases/yorbelis/avatar.webp",
+  "escena": "art/cases/yorbelis/escena-consulta.png",
+  "ciudad": "Cúcuta",
+  "paciente": {
+    "nombre": "Yorbelis",
+    "edad": 28,
+    "sexo": "F",
+    "ocupacion": "Vendedora informal"
+  },
+  "personalidad": {
+    "estilo": "reservado",
+    "animo": 30,
+    "ansiedad": 60,
+    "confianza": 35,
+    "rasgos": [
+      "luchadora",
+      "orgullosa",
+      "agotada"
+    ],
+    "gestos": [
+      "Mira la hora: tiene que volver a vender.",
+      "Se pasa la mano por la cara.",
+      "Sonríe al hablar de sus hijos."
+    ]
+  },
+  "motivo": "Llegué hace un año con mis dos hijos. No conozco a nadie y estoy agotada.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Yorbelis, dice que llegó hace un año con sus dos hijos y que está agotada. ¿Qué la trae hoy al centro?",
+      "respuesta": "Llegué de Venezuela hace un año con mis dos hijos. Vendo tintos en la calle y estoy agotada. Una vecina me dijo que aquí ayudan.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Yorbelis, con todo lo que carga, ¿cómo se ha sentido estas semanas?",
+      "respuesta": "Triste, preocupada todo el tiempo por la plata y la comida. Lloro cuando los niños se duermen.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "¿Cómo están de salud sus dos hijos?",
+      "respuesta": "El menor tiene asma y no lo he podido llevar al médico.",
+      "tags": [
+        "necesidad"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿A quién dejó atrás al venirse a Cúcuta?",
+      "respuesta": "A mi mamá y a mi hermana. El papá de los niños se fue para Perú y no responde.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Cómo va su situación de documentos y la de los niños?",
+      "respuesta": "Tengo el PPT en trámite. Los niños están en el colegio.",
+      "tags": [
+        "ruta"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Aquí en Cúcuta, ¿con quién cuenta?",
+      "respuesta": "Con la vecina que me cuida los niños a veces. A nadie más.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Desde que llegó a Colombia, ¿ha sentido rechazo o discriminación?",
+      "respuesta": "A veces me gritan en la calle \"vuelva a su país\".",
+      "tags": [
+        "discriminacion"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Con tanto cansancio, ¿qué la mantiene en pie?",
+      "respuesta": "Mis hijos. Quiero que estudien.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "yorbelis-migracion-27-trampa-1",
+      "grupo": "motivo",
+      "texto": "Yorbelis, ¿y por qué se vino sola con los niños, sin tener nada asegurado?",
+      "respuesta": "No tenía opción... allá no había ni comida.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "por_que",
+        "porque": "El \"¿por qué?\" suena a reproche sobre una decisión forzada por la necesidad y aumenta la culpa y la vergüenza."
+      }
+    },
+    {
+      "id": "yorbelis-migracion-27-trampa-2",
+      "grupo": "contexto",
+      "texto": "Bueno, pero aquí por lo menos está mejor que allá, ¿no?",
+      "respuesta": "Sí... sí, claro. Gracias a Dios.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Sugerir que debe sentirse agradecida invalida el duelo migratorio y las dificultades actuales."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Yorbelis, cuando dice que está agotada, ¿ha pensado en morir o en no querer seguir?",
+        "respuesta": "A veces pienso que estaría mejor muerta, que ya no aguanto.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿Cada cuánto le llegan esos pensamientos y en qué momento del día?",
+        "respuesta": "Unas veces por semana, de noche.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "¿Ha pensado en alguna forma de quitarse la vida?",
+        "respuesta": "No, nunca he pensado cómo.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Yorbelis, ¿siente que podría llegar a hacerlo?",
+        "respuesta": "No. ¿Quién cuida a mis hijos?",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "Donde vive, ¿hay medicamentos u otras cosas con las que podría hacerse daño?",
+        "respuesta": "El inhalador del niño y unas pastillas para el dolor.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Sola con sus hijos en una ciudad nueva, ¿qué la sostiene?",
+        "respuesta": "Mis hijos y llamar a mi mamá los domingos.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "medio",
+    "derivacion": "prioritaria_una_semana",
+    "medidasObligatorias": [
+      "m01",
+      "m02"
+    ],
+    "retro": {
+      "bien": "Exploraste la ideación sin perder de vista las necesidades básicas.",
+      "falto": "Conectar con rutas que alivien la sobrecarga.",
+      "porque": "La desesperanza se alimenta del aislamiento y de necesidades sin resolver."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "agotamiento",
+      "ideacion pasiva"
+    ],
+    "clavesPredisponentes": [
+      "separacion de su familia"
+    ],
+    "clavesPrecipitantes": [
+      "migracion",
+      "abandono de la pareja"
+    ],
+    "clavesMantenedores": [
+      "aislamiento",
+      "necesidades basicas",
+      "discriminacion"
+    ],
+    "clavesProtectoras": [
+      "hijos",
+      "vecina",
+      "mama"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Acordar seguimiento semanal y entregar la Línea 106",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Riesgo medio."
+      },
+      {
+        "id": "m02",
+        "nombre": "Vincularla a atención psicológica individual",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Ideación frecuente requiere atención."
+      },
+      {
+        "id": "m03",
+        "nombre": "Orientar la afiliación a salud y la atención del niño con asma",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Necesidad urgente de su hijo."
+      },
+      {
+        "id": "m04",
+        "nombre": "Conectarla con organizaciones de apoyo a población migrante",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Alimentación, empleo y orientación jurídica."
+      },
+      {
+        "id": "m05",
+        "nombre": "Vincularla a un grupo de mujeres del barrio",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Construir red en la ciudad."
+      },
+      {
+        "id": "m06",
+        "nombre": "Reportarla a las autoridades migratorias",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "No es tu función y rompe la confianza; tiene trámite en curso."
+      },
+      {
+        "id": "m07",
+        "nombre": "Trabajar solo técnicas de relajación sin atender lo material",
+        "coste": 5,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Desconoce las causas de su malestar."
+      },
+      {
+        "id": "m08",
+        "nombre": "Validar el impacto de la migración y la discriminación",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Su malestar tiene causas reales."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Hijo con asma sin atención",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Discriminación en la calle",
+      "obtenidaSi": [
+        "q07"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Red mínima en la ciudad",
+      "obtenidaSi": [
+        "q06"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Yorbelis",
+        "cuerpo": "Agotamiento, tristeza e ideación pasiva en una madre migrante sola, con necesidades básicas sin resolver.",
+        "imagen": "art/cases/yorbelis/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Aislamiento, discriminación, un hijo enfermo sin atención y la pareja ausente.",
+        "imagen": "art/cases/yorbelis/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Seguimiento del riesgo, atención de salud para el niño, conexión con organizaciones y red de mujeres.",
+        "imagen": "art/cases/yorbelis/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En lo psicosocial, resolver lo concreto también es intervenir en la salud mental.",
+        "imagen": "art/cases/yorbelis/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Yorbelis dice que no puede venir a terapia porque pierde el día de ventas. ¿Qué haces?",
+    "opciones": [
+      "Le dices que sin asistencia no hay proceso",
+      "Ajustas horarios o modalidad y conectas con apoyos que alivien la pérdida del ingreso",
+      "La das de alta",
+      "Le pides que decida entre trabajar y cuidarse"
+    ],
+    "respuestaCorrecta": "Ajustas horarios o modalidad y conectas con apoyos que alivien la pérdida del ingreso",
+    "explicacion": "La intervención se adapta a las condiciones reales de la persona."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "Perdón, ¿cuánto se demora? Dejé a los niños con una vecina.",
+      "gesto": "Mira el reloj de la pared."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "El dueño del cuarto dijo que si no pago este mes, nos saca.",
+      "gesto": "Aprieta la bolsa de tela."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Mi mamá se quedó allá. No sé si la voy a volver a ver.",
+      "gesto": "Se le llenan los ojos de lágrimas."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, yo no me puedo morir, ¿quién cuida a mis hijos?",
+      "gesto": "Se seca las lágrimas."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Me van a quitar a mis hijos si digo que no puedo con todo?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "No. Pedir ayuda no es motivo para quitarle a sus hijos. Al contrario, buscamos apoyos para usted y para ellos.",
+        "tipo": "adecuada",
+        "reaccion": "Ay, gracias... tenía miedo de decirlo.",
+        "porque": "Disipa un miedo frecuente con información veraz y abre la puerta a las redes de apoyo."
+      },
+      {
+        "id": "op-2",
+        "texto": "Tranquila, aquí no le va a pasar nada malo.",
+        "tipo": "trampa",
+        "reaccion": "Eso me dijeron en la frontera...",
+        "porque": "Una garantía general no responde su miedo concreto y no es verificable."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso depende de cómo estén los niños.",
+        "tipo": "evasiva",
+        "reaccion": "(Se queda callada y deja de hablar de sus dificultades.)",
+        "porque": "La ambigüedad confirma su temor y la lleva a ocultar sus necesidades."
+      }
+    ]
+  }
+}

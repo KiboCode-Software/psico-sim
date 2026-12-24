@@ -1,0 +1,626 @@
+{
+  "app": {
+    "titulo": "Centro de Práctica Psicológica",
+    "subtitulo": "Consultorio de práctica supervisada · Estudiantes de psicología",
+    "tema": {
+      "claro": "Tema claro",
+      "oscuro": "Tema oscuro"
+    }
+  },
+  "fases": {
+    "inicio": "Inicio",
+    "llegada": "Llegada",
+    "entrevista": "Entrevista",
+    "riesgo": "Evaluación del riesgo",
+    "formulacion": "Formulación",
+    "plan": "Plan",
+    "revision": "Revisión"
+  },
+  "reloj": {
+    "etiqueta": "Sesión",
+    "restante": "Tiempo restante",
+    "minutos": "min",
+    "agotado": "Se agotó el tiempo de sesión. Se evalúa con lo disponible."
+  },
+  "inicio": {
+    "seleccionaCaso": "Expedientes de pacientes",
+    "continuar": "Continuar sesión guardada",
+    "nueva": "Abrir expediente",
+    "sesionGuardadaEn": "Hay una sesión guardada en la fase:",
+    "ir": "Panel docente",
+    "descartar": "Descartar y empezar de nuevo"
+  },
+  "llegada": {
+    "motivoConsulta": "Motivo de consulta",
+    "datos": "Datos del paciente",
+    "edad": "Edad",
+    "ocupacion": "Ocupación",
+    "horaLlegada": "Hora de llegada",
+    "iniciarEntrevista": "Iniciar entrevista",
+    "encuadreTitulo": "Antes de empezar",
+    "encuadreTexto": "Elige qué le dices a {nombre} antes de la primera pregunta."
+  },
+  "entrevista": {
+    "grupos": {
+      "motivo": "Motivo y síntomas",
+      "historia": "Historia",
+      "contexto": "Contexto y apoyo",
+      "bienestar": "Bienestar y seguridad"
+    },
+    "preguntar": "Preguntar",
+    "preguntasHechas": "Preguntas",
+    "continuar": "Continuar a evaluación del riesgo",
+    "coste": "1 min cada una",
+    "queDecir": "Qué decir",
+    "conTusPalabras": "Pregunta con tus palabras",
+    "verGuia": "Ver frases sugeridas",
+    "ocultarGuia": "Ocultar frases sugeridas",
+    "temaCompleto": "Ya hablaron de este tema.",
+    "aplazada": "Prefirió dejarlo para después. Dale tiempo.",
+    "retomar": "Lo dejó para después. Puedes volver a este tema.",
+    "avisoParecidas": "¿Cuál se acerca más a lo que quieres preguntar?",
+    "avisoNoEntiende": "{nombre} no entendió bien la pregunta. Intenta decirla de otra forma o usa una frase sugerida.",
+    "avisoRiesgo": "Es importante preguntarlo de forma directa. En la siguiente parte, la evaluación del riesgo, podrás hacerlo paso a paso."
+  },
+  "riesgo": {
+    "titulo": "Evaluación del riesgo",
+    "intro": "Pregunta de forma directa y con calma: hablar del suicidio no lo provoca y puede aliviar. Cada pregunta toma 2 minutos.",
+    "preguntar": "Preguntar (2 min)",
+    "hecha": "Registrada",
+    "nivel": "Clasifica el nivel de riesgo",
+    "niveles": {
+      "bajo": "Bajo",
+      "medio": "Medio",
+      "alto": "Alto"
+    },
+    "nivelesDesc": {
+      "bajo": "Ideación ausente o remota, apoyo efectivo, aceptación del tratamiento. Seguimiento regular.",
+      "medio": "Ideación frecuente o persistente sin plan, o factores de riesgo con apoyo parcial. Derivación prioritaria.",
+      "alto": "Plan elaborado, intención persistente o conducta autoagresiva reciente. Derivación urgente."
+    },
+    "continuar": "Continuar a formulación",
+    "faltaDominios": "Debes cubrir ideación, plan, intención y acceso a medios antes de continuar.",
+    "faltaNivel": "Debes clasificar el nivel de riesgo antes de continuar."
+  },
+  "formulacion": {
+    "titulo": "Formulación del caso",
+    "intro": "Escribe la formulación en cinco apartados. Al finalizar verás qué claves cubriste y cuáles faltaron.",
+    "problema": "Problema principal",
+    "predisponentes": "Factores predisponentes",
+    "precipitantes": "Factores precipitantes",
+    "mantenedores": "Factores mantenedores",
+    "protectores": "Factores protectores",
+    "ayuda": {
+      "problema": "¿Cuál es el problema central que trae el paciente?",
+      "predisponentes": "¿Qué factores previos lo hicieron vulnerable?",
+      "precipitantes": "¿Qué lo desencadenó en este momento?",
+      "mantenedores": "¿Qué lo sostiene en el presente?",
+      "protectores": "¿Qué recursos y apoyos protegen al paciente?"
+    },
+    "continuar": "Continuar al plan"
+  },
+  "plan": {
+    "titulo": "Plan de intervención",
+    "intro": "Elige lo que harías con este caso. El significado de cada medida lo verás en la revisión.",
+    "costeTotal": "Tiempo del plan",
+    "tiempoRestante": "Tiempo restante tras el plan",
+    "confirmar": "Confirmar plan",
+    "sinCoste": "Sin tiempo adicional",
+    "recordatorio": "Clasificaste el riesgo como {nivel}. ¿Tu plan responde a ese nivel y deja protegida a la persona?"
+  },
+  "revision": {
+    "titulo": "Revisión del caso",
+    "slides": "Explicación del caso",
+    "competencias": "Evaluación por competencias",
+    "pistas": "Pistas",
+    "pistasObtenidas": "Obtenidas",
+    "pistasNoObtenidas": "No obtenidas",
+    "reto": "Reto breve",
+    "retoNota": "Este reto no cambia tu nota.",
+    "responder": "Responder",
+    "correcto": "Correcto",
+    "incorrecto": "Revisa la respuesta",
+    "formulacionDetalle": "Detalle de la formulación",
+    "clavesEncontradas": "Claves cubiertas",
+    "clavesFaltantes": "Claves que faltaron",
+    "notaTotal": "Nota total",
+    "nivelElegido": "Nivel que elegiste",
+    "nivelEsperado": "Nivel esperado",
+    "topeTitulo": "Penalizaciones aplicadas",
+    "topes": {
+      "error_grave": "Se incluyó un error grave en el plan: la nota no supera 50.",
+      "riesgo_no_evaluado": "No se evaluó el riesgo o no se registró la intención: la nota no supera 40.",
+      "sin_medida_seguridad": "Faltó una medida de seguridad obligatoria: la nota no supera 60."
+    },
+    "competenciaNombres": {
+      "alianza": "Alianza y entrevista",
+      "riesgo": "Evaluación del riesgo",
+      "formulacion": "Formulación",
+      "plan": "Plan",
+      "tiempo": "Gestión del tiempo"
+    },
+    "reiniciar": "Terminar y guardar en panel docente"
+  },
+  "ayuda": {
+    "titulo": "Protocolo de riesgo y líneas de ayuda",
+    "linea106": "Línea 106: apoyo en salud mental, gratuita, 24 horas.",
+    "territoriales": "Directorio de líneas territoriales por departamento (Ministerio de Salud).",
+    "urgencias": "Si el caso requiere derivación urgente, activa el circuito de urgencias de la ciudad.",
+    "urlMinsalud": "https://minsalud.gov.co/salud/publica/salud-mental/Paginas/linea-106.aspx"
+  },
+  "docente": {
+    "titulo": "Panel de docente",
+    "intro": "Sesiones finalizadas guardadas en este navegador.",
+    "sesion": "Sesión",
+    "caso": "Caso",
+    "fecha": "Fecha",
+    "total": "Total",
+    "nivelElegido": "Nivel elegido",
+    "nivelEsperado": "Nivel esperado",
+    "exportar": "Exportar CSV",
+    "vacio": "Aún no hay sesiones finalizadas.",
+    "volver": "Volver al inicio",
+    "limpiar": "Borrar todo el historial"
+  },
+  "comun": {
+    "cerrar": "Cerrar",
+    "siguiente": "Siguiente",
+    "anterior": "Anterior",
+    "imagenFalta": "Imagen pendiente del diseñador:"
+  },
+  "centro": {
+    "nombre": "Centro de Práctica Psicológica",
+    "enConsulta": "En consulta",
+    "modoNoche": "Modo noche",
+    "modoDia": "Modo día",
+    "saltar": "Saltar al contenido",
+    "areas": {
+      "recepcion": {
+        "nombre": "Recepción",
+        "descripcion": "Tu turno de hoy"
+      },
+      "sala": {
+        "nombre": "Agenda de citas",
+        "descripcion": "Todos los expedientes"
+      },
+      "consultorio": {
+        "nombre": "Consultorio",
+        "descripcion": "Sesión en curso"
+      },
+      "archivo": {
+        "nombre": "Archivo clínico",
+        "descripcion": "Tus sesiones cerradas"
+      },
+      "biblioteca": {
+        "nombre": "Biblioteca",
+        "descripcion": "Protocolos y guías"
+      },
+      "supervision": {
+        "nombre": "Supervisión",
+        "descripcion": "Panel docente"
+      }
+    },
+    "saludo": {
+      "manana": "Buenos días",
+      "tarde": "Buenas tardes",
+      "noche": "Buenas noches"
+    },
+    "recepcion": {
+      "tuPractica": "Tu práctica",
+      "atendidos": "Sesiones cerradas",
+      "promedio": "Nota media",
+      "ultima": "Última sesión",
+      "protocoloIr": "Ver el protocolo de riesgo",
+      "agenda": "Agenda de hoy",
+      "verTodos": "Ver todos los expedientes",
+      "cerrarAgenda": "Cerrar la agenda",
+      "yaAtendido": "Ya atendido",
+      "llamar": "Llamar a {nombre}",
+      "ahoraNo": "Ahora no",
+      "siguiente": "Siguiente",
+      "pase": "Pase, por favor",
+      "llamando": "{nombre}, por favor pase al Consultorio 1.",
+      "puertaLibre": "El consultorio está libre. Toca a un paciente para leer su carpeta y llamarlo.",
+      "puertaOcupada": "En sesión con {nombre}",
+      "pista": "Mira alrededor. Toca a una persona, una puerta o un estante.",
+      "ayuda": "¿Necesitas hablar?",
+      "ayudaTexto": "Estas líneas son reales y atienden en Colombia. Úsalas si tú o alguien cercano lo necesita.",
+      "volver": "Volver a la recepción"
+    },
+    "turno": {
+      "titulo": "Turno actual",
+      "libre": "Consultorio libre",
+      "libreTexto": "No tienes pacientes en consulta. Llama a uno desde la recepción.",
+      "irSala": "Ir a la recepción",
+      "enCurso": "Paciente en consulta",
+      "pendiente": "Sesión sin terminar",
+      "fase": "Fase",
+      "volver": "Volver al consultorio"
+    },
+    "sala": {
+      "lead": "Elige un expediente para atender al paciente en el consultorio.",
+      "esperan": "pacientes esperan",
+      "espera1": "paciente espera",
+      "buscar": "Buscar por motivo, nombre o etiqueta",
+      "areaClinica": "Área clínica",
+      "todas": "Todas",
+      "nivel": "Nivel",
+      "todosNiveles": "Todos los niveles",
+      "vacio": "No hay expedientes con estos filtros.",
+      "limpiar": "Quitar filtros",
+      "vacioEsp": "Todavía no hay pacientes para esta especialidad."
+    },
+    "expediente": {
+      "paciente": "Paciente",
+      "ocupacion": "Ocupación",
+      "ciudad": "Ciudad",
+      "motivo": "Motivo",
+      "duracion": "min",
+      "nivel": "Nivel"
+    },
+    "areasClinicas": {
+      "adultos": "Adultos",
+      "infancia": "Infancia y adolescencia",
+      "pareja": "Pareja y familia",
+      "crisis": "Intervención en crisis",
+      "otros": "Otras áreas"
+    },
+    "niveles": {
+      "1": "Inicial",
+      "2": "Intermedio",
+      "3": "Avanzado"
+    },
+    "consulta": {
+      "ficha": "Ficha",
+      "notas": "Notas de sesión",
+      "notasVacio": "Lo que el paciente te cuente quedará anotado aquí.",
+      "registros": "registros",
+      "hojaRuta": "Recorrido de la sesión",
+      "minRestantes": "min restantes",
+      "riesgo": "Riesgo",
+      "notasPropias": "Mis observaciones",
+      "notasPropiasAyuda": "Hipótesis, dudas, lo que notaste sin que lo dijera…"
+    },
+    "dominios": {
+      "ideacion": "Ideación",
+      "frecuencia": "Frecuencia",
+      "plan": "Plan",
+      "intencion": "Intención",
+      "medios": "Medios",
+      "protectores": "Protectores"
+    },
+    "archivo": {
+      "lead": "Sesiones que cerraste en este navegador, de la más reciente a la más antigua.",
+      "vacio": "Todavía no has cerrado ninguna sesión.",
+      "nota": "Nota"
+    },
+    "biblioteca": {
+      "lead": "Protocolos, guías de referencia y conceptos que usarás en el consultorio.",
+      "lineas": "Líneas de atención",
+      "guias": "Guías de referencia",
+      "glosario": "Formulación del caso: conceptos",
+      "evaluacion": "Cómo se evalúa una sesión",
+      "abrir": "Abrir documento",
+      "puntos": "puntos",
+      "topes": "Topes de nota"
+    },
+    "remision": {
+      "titulo": "Hoja de remisión",
+      "hora": "Hora de llegada"
+    },
+    "especialidades": {
+      "general": {
+        "nombre": "Psicología general",
+        "descripcion": "Primer contacto: escuchar, evaluar el riesgo y orientar o remitir."
+      },
+      "clinica": {
+        "nombre": "Psicología clínica",
+        "descripcion": "Evaluación, diagnóstico e intervención del malestar y los trastornos psicológicos."
+      },
+      "neuropsicologia": {
+        "nombre": "Neuropsicología",
+        "descripcion": "Relación entre cerebro y conducta: memoria, atención y funciones ejecutivas."
+      },
+      "educativa": {
+        "nombre": "Psicología educativa",
+        "descripcion": "Aprendizaje, convivencia escolar y apoyo a estudiantes, familias y docentes."
+      },
+      "organizacional": {
+        "nombre": "Psicología organizacional",
+        "descripcion": "Bienestar laboral, riesgo psicosocial y desarrollo de equipos."
+      },
+      "juridica": {
+        "nombre": "Psicología jurídica y forense",
+        "descripcion": "Evaluación pericial para procesos judiciales y de familia."
+      },
+      "social": {
+        "nombre": "Psicología social comunitaria",
+        "descripcion": "Acompañamiento psicosocial a comunidades, víctimas y procesos colectivos."
+      }
+    },
+    "especialidad": {
+      "tuya": "Tu especialidad",
+      "cambiar": "Cambiar",
+      "elegir": "Elige tu especialidad",
+      "elegirLead": "En la recepción verás solo a los pacientes de la especialidad que elijas. Puedes cambiarla cuando quieras.",
+      "cerrar": "Cerrar",
+      "caso1": "caso",
+      "casos": "casos",
+      "actual": "Actual",
+      "servicio": "Hoy atiendes en el servicio de"
+    },
+    "sesionAbierta": {
+      "titulo": "Tienes una sesión sin terminar",
+      "texto": "Sigues en consulta con {abierta}. Si atiendes a {nuevo}, esa sesión se borra y no se califica.",
+      "retomar": "Seguir la sesión",
+      "descartar": "Borrarla y atender",
+      "cancelar": "Cancelar"
+    }
+  },
+  "cierre": {
+    "titulo": "Despedida",
+    "intro": "{nombre} acaba de contarte cosas difíciles. ¿Cómo terminas la sesión?",
+    "continuar": "Ir a la revisión"
+  },
+  "ajustes": {
+    "titulo": "Ajustes",
+    "letra": "Tamaño de letra",
+    "voz": "Voz del paciente",
+    "vozNota": "Usa las voces de tu equipo. El texto no sale de aquí.",
+    "vozFalta": "Este navegador no tiene voces en español instaladas.",
+    "ambiente": "Sonido ambiente",
+    "ambienteNota": "Murmullo del cuarto y lluvia.",
+    "recorrido": "Repetir el recorrido"
+  },
+  "cuidado": {
+    "pausaBoton": "Pausa",
+    "pausaTitulo": "Sesión en pausa",
+    "pausaTexto": "El paciente te espera y el reloj no corre. Todo lo que hiciste está guardado.",
+    "respiro": "Suelta el aire despacio mientras el círculo se encoge. Repite las veces que quieras.",
+    "ayudaTitulo": "Si algo de este caso te tocó de cerca",
+    "ayudaTexto": "Le puede pasar a cualquiera. Habla con tu docente o con alguien de confianza, o llama:",
+    "modoAyuda": "¿Cómo estás tú?",
+    "modoAyudaTexto": "Lo que escribiste parece hablar de ti y no del paciente. No lo guardamos. Si lo estás pasando mal, mereces hablar con una persona de verdad ahora mismo.",
+    "linea106": "Línea 106",
+    "linea106Detalle": "Apoyo en salud mental. Gratuita, confidencial, 24 horas.",
+    "linea123": "Línea 123",
+    "linea123Detalle": "Emergencias, si hay peligro inmediato.",
+    "volver": "Volver a la sesión",
+    "guardarSalir": "Guardar y salir a la sala",
+    "avisoContenido": "En todas las sesiones se pregunta por ideas de suicidio y pueden aparecer temas difíciles. Puedes hacer una pausa cuando quieras.",
+    "compromisoTitulo": "Antes de tu primera sesión",
+    "compromiso": [
+      {
+        "titulo": "Los pacientes son ficticios.",
+        "texto": "Trátalos como tratarías a una persona real: ese es el hábito que se practica aquí."
+      },
+      {
+        "titulo": "Es un complemento.",
+        "texto": "No reemplaza la práctica supervisada ni sirve para evaluar, diagnosticar o atender a personas reales."
+      },
+      {
+        "titulo": "No escribas datos de personas reales.",
+        "texto": "Lo que escribes se guarda solo en este navegador, y quien use este equipo podría verlo."
+      },
+      {
+        "titulo": "Hay temas difíciles.",
+        "texto": "Los casos hablan de suicidio, violencia, duelo y consumo. Puedes hacer una pausa o salir en cualquier momento, sin perder nada."
+      }
+    ],
+    "compromisoAceptar": "Entendido",
+    "revisionTab": "¿Cómo quedas tú?",
+    "revisionTitulo": "¿Cómo quedas tú después de esta sesión?",
+    "revisionTexto": "Escuchar historias como la de {nombre} también mueve cosas en quien escucha. Notarlo es parte del oficio.",
+    "comoQuedas": [
+      {
+        "opcion": "Bien",
+        "mensaje": "Date un par de minutos antes del siguiente caso. Pasar de una historia a otra sin pausa también cansa."
+      },
+      {
+        "opcion": "Con algo dando vueltas",
+        "mensaje": "Escribe en una frase qué fue lo que se te quedó y llévalo a tu próxima supervisión. Para eso existe."
+      },
+      {
+        "opcion": "Con malestar",
+        "mensaje": "Por hoy puede ser suficiente. No abras otro caso todavía y habla con tu docente o con alguien de confianza. También puedes llamar:"
+      }
+    ],
+    "revisionPrivado": "Tu respuesta no se guarda ni aparece en el panel docente."
+  },
+  "recorrido": {
+    "nombre": "Recorrido por el centro",
+    "empezar": "Empezar",
+    "rechazar": "Explorar por mi cuenta",
+    "siguiente": "Siguiente",
+    "atras": "Atrás",
+    "saltar": "Saltar",
+    "terminar": "Listo",
+    "de": "de",
+    "recepcion": {
+      "bienvenida": {
+        "titulo": "Este es tu centro de práctica",
+        "texto": "Aquí vas a atender. Te muestro lo básico en menos de un minuto."
+      },
+      "mostrador": {
+        "titulo": "El mostrador",
+        "texto": "La agenda tiene las citas de hoy y tu progreso. En el estante de atrás quedan las sesiones que cierras."
+      },
+      "afiche": {
+        "titulo": "Ayuda de verdad",
+        "texto": "Estas líneas son reales. Si algo de la práctica te toca de cerca, abre este afiche."
+      },
+      "letrero": {
+        "titulo": "Tu especialidad",
+        "texto": "Toca el letrero para cambiarla. Con ella cambian los pacientes que esperan y el consultorio."
+      },
+      "estudio": {
+        "titulo": "Estudiar y revisar",
+        "texto": "En la biblioteca están los protocolos y las guías. Tras el vidrio, tu docente ve las sesiones cerradas."
+      },
+      "carnet": {
+        "titulo": "Tu carnet",
+        "texto": "Muestra tu nivel y tus metas de la semana. Tócalo para abrir tu libreta. Equivocarte no te quita nada: solo cuenta tu mejor resultado."
+      },
+      "pacientes": {
+        "titulo": "Te están esperando",
+        "texto": "Ya puedes mirar alrededor y tocar lo que quieras. Empieza por una persona: lee su carpeta y, si vas a atenderla, llámala."
+      }
+    },
+    "consulta": {
+      "paciente": {
+        "titulo": "Observa a {nombre}",
+        "texto": "Su cara y su postura cambian según lo que dices. Míralas antes de cada pregunta."
+      },
+      "cuidado": {
+        "titulo": "Gestos que cuidan",
+        "texto": "Ofrece agua o pañuelos, o deja un silencio. A veces ayudan más que otra pregunta."
+      },
+      "libreta": {
+        "titulo": "Expediente y notas",
+        "texto": "Aquí está la ficha y lo que {nombre} te ha contado. También puedes escribir tus propias notas."
+      },
+      "tiempo": {
+        "titulo": "El tiempo y la pausa",
+        "texto": "Cada pregunta gasta minutos de la sesión. Con Pausa todo se detiene, y ahí también hay ayuda para ti."
+      },
+      "mesa": {
+        "titulo": "Aquí hablas tú",
+        "texto": "Antes de preguntar, preséntate, explica la confidencialidad y pide su consentimiento. Tómate tu tiempo."
+      },
+      "mesaDespues": {
+        "titulo": "Tu mesa de trabajo",
+        "texto": "Aquí avanzas por la sesión: la entrevista, el riesgo, la formulación y el plan."
+      }
+    }
+  },
+  "progreso": {
+    "libreta": "Tu libreta de práctica",
+    "abrir": "Ver tu libreta",
+    "cerrar": "Cerrar la libreta",
+    "carnet": "Tu carnet",
+    "de": "de",
+    "nivel": "Tu nivel",
+    "falta": "Para llegar a «{nivel}»",
+    "cumbre": "Llegaste al último nivel. Sigue practicando los casos que más te cuestan.",
+    "metasTitulo": "Metas de esta semana",
+    "metasCarnet": "Metas: {n} de {total}",
+    "metaLista": "Lograda",
+    "ritmo": "Sesiones por semana",
+    "menos": "Una menos",
+    "mas": "Una más",
+    "ritmoNota": "Tú decides el ritmo. Si una semana no puedes, no pierdes nada.",
+    "semanas1": "{n} semana con práctica",
+    "semanas": "{n} semanas con práctica",
+    "reconocimientosTitulo": "Reconocimientos",
+    "reconocimientosCuenta": "{n} de {total}",
+    "sugerencia": "Siguiente paso",
+    "sugerirNuevo": "Conocer a {nombre}",
+    "sugerirRepetir": "Volver a ver a {nombre}",
+    "mejor": "Tu mejor resultado con {nombre}: {nota} de 100. Si repites el caso, solo cuenta el mejor.",
+    "descansar": "Ya atendiste a varias personas hoy. Descansar también es parte del oficio: esto te espera mañana.",
+    "aviso": "Los niveles son de este simulador. No certifican competencias para atender a personas reales.",
+    "logroTitulo": "Lo que lograste",
+    "logroNivel": "Llegaste a un nuevo nivel",
+    "logroMeta": "Meta de la semana",
+    "logroReconocimiento": "Reconocimiento",
+    "descansoTitulo": "Por hoy, buen trabajo",
+    "seguir": "Seguir",
+    "requisitos": {
+      "pacientes": "Pacientes distintos atendidos",
+      "logrados": "Casos con 70 o más",
+      "riesgo": "Casos con el riesgo bien evaluado",
+      "especialidades": "Especialidades distintas"
+    },
+    "niveles": {
+      "ingreso": {
+        "nombre": "Ingreso",
+        "texto": "Acabas de llegar. Tu primera sesión abre el camino."
+      },
+      "escucha": {
+        "nombre": "Primera escucha",
+        "texto": "Ya te sentaste frente a alguien y lo acompañaste hasta el final."
+      },
+      "guiada": {
+        "nombre": "Práctica guiada",
+        "texto": "Empiezas a sostener una sesión completa con apoyo de las guías."
+      },
+      "constante": {
+        "nombre": "Práctica constante",
+        "texto": "Preguntas por el riesgo con método y tus casos llegan a buen cierre."
+      },
+      "avanzada": {
+        "nombre": "Práctica avanzada",
+        "texto": "Te mueves entre especialidades y formulas con cuidado."
+      },
+      "referente": {
+        "nombre": "Referente del centro",
+        "texto": "Conoces a casi todos los pacientes del centro y los atiendes con criterio."
+      }
+    },
+    "metas": {
+      "ritmo": "Cerrar {meta} sesiones",
+      "encuadre": "Hacer el encuadre completo antes de preguntar",
+      "alianza": "Llegar a 16 de 20 en alianza",
+      "riesgo": "Llegar a 20 de 25 en evaluación del riesgo",
+      "formulacion": "Llegar a 16 de 20 en formulación",
+      "plan": "Llegar a 16 de 20 en el plan",
+      "tiempo": "Llegar a 12 de 15 en manejo del tiempo",
+      "nuevo": "Atender a alguien que no conocías",
+      "cierre": "Despedirte con cuidado",
+      "gesto": "Tener un gesto de cuidado en el momento justo",
+      "notas": "Escribir tus propias notas en una sesión",
+      "mejorar": "Repetir un caso y superar tu resultado"
+    },
+    "ritmoUna": "Cerrar 1 sesión",
+    "reconocimientos": {
+      "primera": {
+        "nombre": "Primera sesión",
+        "texto": "Cierra tu primera sesión."
+      },
+      "encuadre": {
+        "nombre": "Reglas claras",
+        "texto": "Haz el encuadre completo con 3 pacientes."
+      },
+      "riesgo": {
+        "nombre": "Mirada atenta",
+        "texto": "Evalúa bien el riesgo y acierta el nivel en 3 casos."
+      },
+      "escucha": {
+        "nombre": "Escucha limpia",
+        "texto": "Logra una buena alianza sin caer en preguntas trampa."
+      },
+      "cuidado": {
+        "nombre": "El momento justo",
+        "texto": "Ten un gesto de cuidado oportuno con 3 pacientes."
+      },
+      "cierre": {
+        "nombre": "Buen cierre",
+        "texto": "Despídete con cuidado de 3 pacientes."
+      },
+      "mejora": {
+        "nombre": "Segunda mirada",
+        "texto": "Repite un caso y sube 10 puntos."
+      },
+      "mapa": {
+        "nombre": "Mapa completo",
+        "texto": "Logra 18 de 20 en una formulación."
+      },
+      "red": {
+        "nombre": "Red de apoyo",
+        "texto": "Logra 18 de 20 en el plan de 3 casos."
+      },
+      "bitacora": {
+        "nombre": "Bitácora",
+        "texto": "Escribe tus propias notas en 5 casos."
+      },
+      "sala": {
+        "nombre": "Sala completa",
+        "texto": "Atiende a todos los pacientes de una especialidad."
+      },
+      "puertas": {
+        "nombre": "Siete puertas",
+        "texto": "Atiende a alguien de cada especialidad."
+      }
+    }
+  }
+}

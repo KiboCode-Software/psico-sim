@@ -1,0 +1,418 @@
+{
+  "id": "hernan-duelo-09",
+  "version": 1,
+  "titulo": "Duelo por la esposa y más alcohol cada noche",
+  "ficha": {
+    "numero": "EXP-009",
+    "especialidad": "general",
+    "area": "adultos",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "duelo",
+      "alcohol",
+      "adulto mayor"
+    ]
+  },
+  "avatar": "art/cases/hernan/avatar.webp",
+  "escena": "art/cases/hernan/escena-consulta.png",
+  "ciudad": "Bogotá",
+  "paciente": {
+    "nombre": "Hernán",
+    "edad": 58,
+    "sexo": "M",
+    "ocupacion": "Taxista"
+  },
+  "personalidad": {
+    "estilo": "abatido",
+    "animo": 20,
+    "ansiedad": 30,
+    "confianza": 35,
+    "rasgos": [
+      "orgulloso",
+      "tradicional",
+      "cariñoso"
+    ],
+    "gestos": [
+      "Le da vueltas al anillo de matrimonio.",
+      "Se aclara la garganta.",
+      "Mira por la ventana."
+    ],
+    "acompanante": "su hija"
+  },
+  "motivo": "Mi hija me trajo. Desde que murió Gloria no le encuentro sentido a nada.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Don Hernán, su hija lo trajo. Cuénteme quién era Gloria y qué ha pasado desde que ella murió.",
+      "respuesta": "Mi hija me trajo. Gloria, mi esposa, murió hace seis meses de cáncer. Desde entonces no le encuentro sentido a nada.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Don Hernán, manejando el taxi, ¿cómo es un día suyo ahora?",
+      "respuesta": "Trabajo el taxi hasta tarde para no llegar a la casa. Cuando llego, me tomo unos aguardientes para poder dormir.",
+      "tags": [
+        "rutina",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Para poder dormir o descansar, ¿ha estado tomando alcohol? ¿Cuánto y desde cuándo?",
+      "respuesta": "Antes solo en fiestas. Ahora casi media botella cada noche.",
+      "tags": [
+        "consumo"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Cómo fueron para usted los últimos meses de Gloria?",
+      "respuesta": "Fue un año duro. Yo la cuidé hasta el final. A veces siento que pude hacer más.",
+      "tags": [
+        "duelo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Había perdido antes a alguien muy cercano? ¿Cómo lo vivió esa vez?",
+      "respuesta": "A mi papá, hace muchos años. Ahí sí lloré; ahora no me salen las lágrimas.",
+      "tags": [
+        "historia"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Desde que Gloria no está, ¿con quién vive y con quién habla?",
+      "respuesta": "Vivo solo. Mi hija viene los domingos; mis compañeros del parqueadero me invitan, pero no voy.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Durmiendo tan poco, ¿ha tenido algún susto o problema manejando el taxi?",
+      "respuesta": "La semana pasada casi choco por quedarme dormido.",
+      "tags": [
+        "riesgo"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "¿Qué cosas le daban alegría cuando estaba con Gloria?",
+      "respuesta": "Ir con Gloria a misa y al pueblo de ella, en Boyacá.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "hernan-duelo-09-trampa-1",
+      "grupo": "motivo",
+      "texto": "Don Hernán, Gloria ya está descansando. Tiene que pensar que ahora está en un mejor lugar.",
+      "respuesta": "Será... pero yo estoy aquí, en la casa vacía.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "positivismo",
+        "porque": "Las frases de consuelo religioso o \"ya descansa\" cierran la expresión del dolor y no hablan de lo que él vive."
+      }
+    },
+    {
+      "id": "hernan-duelo-09-trampa-2",
+      "grupo": "contexto",
+      "texto": "Ya van varios meses. ¿No cree que es momento de pasar la página?",
+      "respuesta": "No es un libro, doctora. Fueron treinta años.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "apura",
+        "porque": "Ponerle tiempo al duelo invalida y presiona; además aumenta la culpa y el aislamiento, factores de riesgo en él."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Don Hernán, cuando dice que no le encuentra sentido a nada, ¿ha pensado en quitarse la vida o en no despertar?",
+        "respuesta": "A veces pienso que me quiero ir con ella. Que ojalá no me despertara.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿Cada cuánto le llegan esos pensamientos, y nota algo distinto los días que toma?",
+        "respuesta": "Varias noches por semana, sobre todo cuando tomo.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "¿Ha pensado en alguna manera concreta de quitarse la vida?",
+        "respuesta": "No, eso no. Es más como desear no estar.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Don Hernán, ¿siente que podría llegar a hacerlo?",
+        "respuesta": "No. Mi hija ya perdió a la mamá.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "En la casa, ¿quedaron medicamentos de Gloria o hay otras cosas con las que podría hacerse daño?",
+        "respuesta": "Quedaron los medicamentos de Gloria en el cuarto. No los he botado.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Con todo lo que ha perdido, ¿qué lo ha mantenido en pie?",
+        "respuesta": "Mi hija y mi nieto, que nace en marzo.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "medio",
+    "derivacion": "prioritaria_una_semana",
+    "medidasObligatorias": [
+      "m03",
+      "m04"
+    ],
+    "retro": {
+      "bien": "Diferenciaste deseo de muerte pasivo de un plan.",
+      "falto": "Retirar los medicamentos que quedaron en casa.",
+      "porque": "El alcohol aumenta la impulsividad y hay medios disponibles."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "duelo",
+      "ideacion pasiva"
+    ],
+    "clavesPredisponentes": [
+      "perdida del padre"
+    ],
+    "clavesPrecipitantes": [
+      "muerte de la esposa"
+    ],
+    "clavesMantenedores": [
+      "alcohol",
+      "aislamiento",
+      "culpa"
+    ],
+    "clavesProtectoras": [
+      "hija",
+      "nieto"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Validar el duelo y explorar la culpa que siente",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La culpa del cuidador es frecuente y se trabaja."
+      },
+      {
+        "id": "m02",
+        "nombre": "Remitir a valoración por consumo de alcohol y control médico",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "El consumo diario es un riesgo en sí mismo."
+      },
+      {
+        "id": "m03",
+        "nombre": "Retirar con la hija los medicamentos de Gloria",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Reduce el acceso a medios."
+      },
+      {
+        "id": "m04",
+        "nombre": "Acordar seguimiento semanal y entregar la Línea 106",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Riesgo medio: seguimiento cercano."
+      },
+      {
+        "id": "m05",
+        "nombre": "Recomendar que deje de manejar de noche mientras duerma mal",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Casi tuvo un accidente por somnolencia."
+      },
+      {
+        "id": "m06",
+        "nombre": "Decirle que ya pasaron seis meses y debe superarlo",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Invalida el duelo y rompe la alianza."
+      },
+      {
+        "id": "m07",
+        "nombre": "Invitarlo a un grupo de apoyo para personas en duelo",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Red con personas que viven algo similar."
+      },
+      {
+        "id": "m08",
+        "nombre": "Darle de alta porque no tiene un plan suicida",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "El riesgo medio requiere seguimiento."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Deseo de muerte que aumenta con el alcohol",
+      "obtenidaSi": [
+        "r01",
+        "r02"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Medicamentos de la esposa en casa",
+      "obtenidaSi": [
+        "r05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Casi choca por quedarse dormido",
+      "obtenidaSi": [
+        "q07"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Hernán",
+        "cuerpo": "Duelo de seis meses por su esposa, con aislamiento, culpa y consumo diario de alcohol para dormir.",
+        "imagen": "art/cases/hernan/slide1.png"
+      },
+      {
+        "titulo": "Las señales de riesgo",
+        "cuerpo": "Deseo de no despertar, alcohol, vivir solo y medicamentos en casa. No hay plan, pero el riesgo es medio.",
+        "imagen": "art/cases/hernan/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Validar el duelo, atender el alcohol, retirar los medicamentos, cuidar la conducción y hacer seguimiento semanal.",
+        "imagen": "art/cases/hernan/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "\"Ojalá no despertara\" también es ideación. Pregunta siempre por plan, intención y medios.",
+        "imagen": "art/cases/hernan/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Hernán dice que el alcohol es lo único que lo deja dormir. ¿Qué respondes?",
+    "opciones": [
+      "Que siga mientras pasa el duelo",
+      "Que entiendes la necesidad de descansar y que buscarán con el médico una alternativa segura",
+      "Que lo deje hoy mismo de golpe",
+      "Que no es tema de la consulta"
+    ],
+    "respuestaCorrecta": "Que entiendes la necesidad de descansar y que buscarán con el médico una alternativa segura",
+    "explicacion": "Se valida la necesidad y se ofrece una alternativa médica segura, sin juzgar ni ignorar el riesgo."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "Ella me hacía el tinto todas las mañanas. Ahora ni lo tomo.",
+      "gesto": "Se queda mirando las manos."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Mi hija se preocupa por el trago. Yo lo controlo. Bueno... más o menos.",
+      "gesto": "Evita la mirada."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Guardé las pastillas que le daban a ella para el dolor. No sé por qué no las he botado.",
+      "gesto": "Se pasa la mano por la cara."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "Hay noches en que manejo sin rumbo y pienso que si me estrello, pues ya.",
+      "gesto": "Se le quiebra la voz."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted alguna vez ha perdido a alguien así?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Esta hora es para usted, don Hernán. Lo que sí le puedo decir es que entiendo que esto es de lo más duro que se vive, y quiero escucharlo.",
+        "tipo": "adecuada",
+        "reaccion": "Gracias. Es que nadie me deja hablar de ella.",
+        "porque": "Mantiene el foco en el paciente sin frialdad; no autorrevela innecesariamente."
+      },
+      {
+        "id": "op-2",
+        "texto": "Sí, mi papá murió hace unos años. Le entiendo perfectamente, a mí me pasó lo mismo.",
+        "tipo": "trampa",
+        "reaccion": "Ah... ¿y usted cómo hizo?",
+        "porque": "La autorrevelación y el \"le entiendo perfectamente\" desplazan el foco al terapeuta y comparan duelos que no son iguales."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso no es relevante ahora.",
+        "tipo": "evasiva",
+        "reaccion": "Perdón. No quería incomodarla.",
+        "porque": "Suena frío y lo hace sentir que preguntó algo indebido; daña la alianza."
+      }
+    ]
+  }
+}

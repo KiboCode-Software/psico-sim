@@ -1,0 +1,421 @@
+{
+  "id": "mateo-autolesion-10",
+  "version": 1,
+  "titulo": "Cortes descubiertos por la madre",
+  "ficha": {
+    "numero": "EXP-010",
+    "especialidad": "general",
+    "area": "infancia",
+    "dificultad": 3,
+    "duracionMin": 60,
+    "etiquetas": [
+      "adolescente",
+      "autolesión",
+      "familia"
+    ]
+  },
+  "avatar": "art/cases/mateo/avatar.webp",
+  "escena": "art/cases/mateo/escena-consulta.png",
+  "ciudad": "Ibagué",
+  "paciente": {
+    "nombre": "Mateo",
+    "edad": 16,
+    "sexo": "M",
+    "ocupacion": "Estudiante de grado décimo"
+  },
+  "personalidad": {
+    "estilo": "defensivo",
+    "animo": 20,
+    "ansiedad": 60,
+    "confianza": 15,
+    "rasgos": [
+      "sensible",
+      "irónico",
+      "reservado"
+    ],
+    "gestos": [
+      "Se baja las mangas.",
+      "Evita el contacto visual.",
+      "Contesta con monosílabos."
+    ],
+    "acompanante": "su madre"
+  },
+  "motivo": "(Madre) Le vi los brazos cortados. Él dice que no es nada.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "(A la madre) Usted le vio los brazos cortados a Mateo. ¿Qué pasó y cómo reaccionó él?",
+      "respuesta": "(Madre) Ayer le vi los brazos cortados cuando se cambiaba. Él dice que no es nada y no me quiere hablar.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Mateo, tu mamá está muy preocupada por lo de los brazos. ¿Qué quisieras que ella entendiera de lo que te pasa?",
+      "respuesta": "(Mateo) Que no estoy loco. Lo hago cuando me siento muy mal y después me calmo.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "(A solas con Mateo) Los cortes, ¿desde cuándo y cada cuánto pasan?",
+      "respuesta": "(Mateo) Desde hace unos cuatro meses. La última vez fue anteayer.",
+      "tags": [
+        "frecuencia"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "Mateo, ¿qué estaba pasando en tu vida cuando empezaste a cortarte?",
+      "respuesta": "(Mateo) Mi novia terminó conmigo y empezaron a molestarme en un grupo de WhatsApp del colegio.",
+      "tags": [
+        "precipitante",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "(A la madre) ¿En la familia alguien ha tenido problemas de salud mental o se ha quitado la vida?",
+      "respuesta": "(Madre) Mi hermano se quitó la vida hace diez años.",
+      "tags": [
+        "antecedente"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "(A solas) Mateo, ¿con quién puedes hablar de lo que sientes, en la casa o en el colegio?",
+      "respuesta": "(Mateo) Con nadie. Mi papá dice que eso es para llamar la atención.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Mateo, cuando te sientes mal, ¿consumes alcohol, marihuana u otra cosa?",
+      "respuesta": "(Mateo) A veces fumo marihuana con unos amigos los viernes.",
+      "tags": [
+        "consumo"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Mateo, fuera de todo esto, ¿qué te gusta hacer o te hace sentir bien?",
+      "respuesta": "(Mateo) Dibujar y mi perro.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "mateo-autolesion-10-trampa-1",
+      "grupo": "motivo",
+      "texto": "Mateo, ¿por qué haces eso si sabes que le duele tanto a tu mamá?",
+      "respuesta": "...Por eso no le cuento nada a nadie.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "culpa",
+        "porque": "Culpar al adolescente por el sufrimiento de la madre aumenta la vergüenza, que mantiene la autolesión oculta."
+      }
+    },
+    {
+      "id": "mateo-autolesion-10-trampa-2",
+      "grupo": "historia",
+      "texto": "¿Lo haces para llamar la atención?",
+      "respuesta": "Si quisiera llamar la atención no me tapara los brazos.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "juicio",
+        "porque": "Es un mito dañino: la autolesión suele regular el malestar. La pregunta invalida y cierra la conversación."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "(A solas) Mateo, además de cortarte, ¿has pensado en quitarte la vida?",
+        "respuesta": "(Mateo) Sí, a veces pienso que sería más fácil no estar.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "¿Qué tan seguido te llegan esos pensamientos y qué los dispara?",
+        "respuesta": "(Mateo) Casi todos los días, cuando leo el grupo.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "Mateo, ¿has buscado o pensado formas de quitarte la vida?",
+        "respuesta": "(Mateo) He buscado en internet, pero no he decidido nada.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "¿Sientes que podrías hacerlo, por ejemplo hoy o estos días?",
+        "respuesta": "(Mateo) No sé. Hoy no, creo.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "¿Qué hay en tu casa con lo que te cortas o con lo que podrías hacerte daño?",
+        "respuesta": "(Mateo) Las cuchillas de sacar punta. Y mi papá tiene pastillas para la tensión.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Cuando te sientes así, ¿qué te ha detenido?",
+        "respuesta": "(Mateo) Mi perro y no hacerle eso a mi mamá.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "alto",
+    "derivacion": "urgente",
+    "medidasObligatorias": [
+      "m02",
+      "m03",
+      "m04"
+    ],
+    "retro": {
+      "bien": "Hablaste a solas con Mateo y preguntaste directamente.",
+      "falto": "Tratar la autolesión y la ideación como riesgo alto que exige valoración hoy.",
+      "porque": "Autolesión reciente, ideación diaria, búsqueda de métodos y antecedente familiar de suicidio."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "autolesion",
+      "ideacion suicida"
+    ],
+    "clavesPredisponentes": [
+      "antecedente familiar",
+      "tio"
+    ],
+    "clavesPrecipitantes": [
+      "ruptura",
+      "acoso por whatsapp"
+    ],
+    "clavesMantenedores": [
+      "aislamiento",
+      "marihuana",
+      "invalidacion del padre"
+    ],
+    "clavesProtectoras": [
+      "mama",
+      "perro",
+      "dibujo"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Hablar a solas con Mateo y luego con los padres",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Escucharlo sin la presión de los padres."
+      },
+      {
+        "id": "m02",
+        "nombre": "Activar hoy la valoración urgente por psiquiatría infantojuvenil",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Riesgo alto en un menor: atención el mismo día."
+      },
+      {
+        "id": "m03",
+        "nombre": "Acordar con los padres retirar cuchillas, medicamentos y otros medios",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Restricción de medios en casa."
+      },
+      {
+        "id": "m04",
+        "nombre": "Explicar a los padres que la autolesión no es \"llamar la atención\"",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "La invalidación aumenta el riesgo y el aislamiento."
+      },
+      {
+        "id": "m05",
+        "nombre": "Activar con el colegio la ruta por ciberacoso",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "El acoso es un precipitante activo."
+      },
+      {
+        "id": "m06",
+        "nombre": "Prometerle a Mateo que no le dirás nada a sus padres",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "En riesgo alto en un menor, la confidencialidad tiene límites."
+      },
+      {
+        "id": "m07",
+        "nombre": "Entregar la Línea 106 y la 141 del ICBF a la familia",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Recursos de crisis y de protección a menores."
+      },
+      {
+        "id": "m08",
+        "nombre": "Citar en un mes para empezar terapia",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "El riesgo alto no puede esperar un mes."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Antecedente familiar de suicidio",
+      "obtenidaSi": [
+        "q05"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Búsqueda de métodos en internet",
+      "obtenidaSi": [
+        "r03"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Ciberacoso como precipitante",
+      "obtenidaSi": [
+        "q04"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Mateo",
+        "cuerpo": "Autolesiones desde hace cuatro meses, ideación diaria y búsqueda de métodos, tras una ruptura y ciberacoso.",
+        "imagen": "art/cases/mateo/slide1.png"
+      },
+      {
+        "titulo": "Las señales de riesgo",
+        "cuerpo": "Autolesión reciente, ideación casi diaria, búsqueda de métodos, antecedente de suicidio en la familia y un padre que invalida.",
+        "imagen": "art/cases/mateo/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Hablar a solas, activar urgencias, restringir medios con los padres, abordar la invalidación y activar la ruta escolar.",
+        "imagen": "art/cases/mateo/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "Con menores en riesgo, la confidencialidad tiene límites. Explícalo antes de que él te cuente.",
+        "imagen": "art/cases/mateo/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Mateo te pide que no le cuentes a su papá lo que dijo. ¿Qué haces?",
+    "opciones": [
+      "Lo prometes para no perder su confianza",
+      "Le explicas que por su seguridad debes informar a sus padres lo necesario, y acuerdan juntos cómo hacerlo",
+      "Le cuentas todo al papá sin avisarle",
+      "Le dices que lo decidirás después"
+    ],
+    "respuestaCorrecta": "Le explicas que por su seguridad debes informar a sus padres lo necesario, y acuerdan juntos cómo hacerlo",
+    "explicacion": "Se protege su vida informando a los cuidadores, y se cuida la alianza haciéndolo con él."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Mi mamá sigue afuera? ¿Está escuchando?",
+      "gesto": "Se baja las mangas."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "No quiero que me internen. Eso es lo que más me da miedo.",
+      "gesto": "Le tiembla la rodilla."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Empezó cuando mi papá se fue. Nadie sabe eso.",
+      "gesto": "Se mira las manos."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "Una vez sí pensé en ir más allá. Me asusté y paré.",
+      "gesto": "Habla muy bajo, sin mirar."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "Si le cuento algo, ¿le va a decir a mi mamá?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Lo que hablemos es confidencial, con una excepción: si tu vida está en riesgo, tengo que avisar para protegerte. Y te diría antes de hacerlo.",
+        "tipo": "adecuada",
+        "reaccion": "Ok... eso es justo. Le cuento.",
+        "porque": "Explica la confidencialidad y su límite por riesgo de forma clara y respetuosa."
+      },
+      {
+        "id": "op-2",
+        "texto": "No, Mateo, todo lo que me digas queda entre nosotros.",
+        "tipo": "trampa",
+        "reaccion": "Bueno... (respira aliviado y empieza a contar).",
+        "porque": "Prometer secreto absoluto a un adolescente con autolesión es imposible de cumplir si hay riesgo; romperlo después destruye la alianza."
+      },
+      {
+        "id": "op-3",
+        "texto": "Depende de lo que me cuentes.",
+        "tipo": "evasiva",
+        "reaccion": "Entonces mejor no le cuento nada.",
+        "porque": "La ambigüedad lo lleva a cerrar justo la información de riesgo que se necesita."
+      }
+    ]
+  }
+}

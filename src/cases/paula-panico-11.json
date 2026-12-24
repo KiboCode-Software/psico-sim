@@ -1,0 +1,416 @@
+{
+  "id": "paula-panico-11",
+  "version": 1,
+  "titulo": "Crisis de pánico en el transporte",
+  "ficha": {
+    "numero": "EXP-011",
+    "especialidad": "clinica",
+    "area": "adultos",
+    "dificultad": 1,
+    "duracionMin": 60,
+    "etiquetas": [
+      "pánico",
+      "ansiedad",
+      "evitación"
+    ]
+  },
+  "avatar": "art/cases/paula/avatar.webp",
+  "escena": "art/cases/paula/escena-consulta.png",
+  "ciudad": "Cartagena",
+  "paciente": {
+    "nombre": "Paula",
+    "edad": 29,
+    "sexo": "F",
+    "ocupacion": "Diseñadora gráfica"
+  },
+  "personalidad": {
+    "estilo": "ansioso",
+    "animo": 55,
+    "ansiedad": 80,
+    "confianza": 50,
+    "rasgos": [
+      "creativa",
+      "hipervigilante",
+      "conversadora"
+    ],
+    "gestos": [
+      "Se toca el pecho.",
+      "Habla rápido.",
+      "Revisa dónde está la puerta."
+    ]
+  },
+  "motivo": "Pensé que me estaba dando un infarto en el Transcaribe. Ya me revisaron y no tengo nada.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Paula, cuénteme qué pasó ese día en el Transcaribe en que pensó que le estaba dando un infarto.",
+      "respuesta": "Hace cuatro meses sentí que me iba a morir en el bus: el corazón a mil, no podía respirar. En urgencias me dijeron que el corazón está bien.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Paula, después de ese primer episodio en el bus, ¿le ha vuelto a pasar?",
+      "respuesta": "Sí, unas seis veces. Ahora me da miedo que me vuelva a dar.",
+      "tags": [
+        "frecuencia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Desde lo del Transcaribe, ¿qué ha dejado de hacer por miedo a que le dé otra vez?",
+      "respuesta": "Ya no cojo bus ni voy a centros comerciales. Pido domicilio para todo y trabajo desde la casa.",
+      "tags": [
+        "evitacion"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Qué estaba pasando en su trabajo o en su vida cuando le dio la primera crisis?",
+      "respuesta": "Estaba trabajando de noche para entregar un proyecto y tomando mucho café.",
+      "tags": [
+        "precipitante",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Antes de esto, ¿se consideraba una persona nerviosa?",
+      "respuesta": "Siempre he sido nerviosa, desde el colegio.",
+      "tags": [
+        "antecedente"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Quién la acompaña en esto y cómo ha reaccionado?",
+      "respuesta": "Con mi novio. Él me acompaña a todo, pero ya se está cansando.",
+      "tags": [
+        "red",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Trabajando como diseñadora, ¿cuánto café u otras bebidas estimulantes toma al día?",
+      "respuesta": "Unas cinco tazas de café al día.",
+      "tags": [
+        "consumo"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Si las crisis desaparecieran, ¿qué le gustaría volver a hacer en Cartagena?",
+      "respuesta": "Ir a la playa con mis amigas y volver a la oficina.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "paula-panico-11-trampa-1",
+      "grupo": "motivo",
+      "texto": "Paula, si ya le dijeron que no tiene nada en el corazón, entonces no hay de qué preocuparse, ¿verdad?",
+      "respuesta": "Ya sé que no tengo nada... pero cuando me pasa, siento que me muero.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Decir que \"no tiene nada\" invalida una experiencia física real; la psicoeducación sobre el pánico explica por qué se siente así."
+      }
+    },
+    {
+      "id": "paula-panico-11-trampa-2",
+      "grupo": "contexto",
+      "texto": "Lo mejor es que evite el Transcaribe por un tiempo, hasta que se calme.",
+      "respuesta": "Sí, eso estoy haciendo... aunque cada vez me cuesta más salir.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "consejo",
+        "porque": "Recomendar evitar refuerza la evitación, el principal factor que mantiene y extiende el pánico (agorafobia)."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Paula, usted ha sentido miedo de morir en las crisis. Aparte de eso, ¿ha tenido pensamientos de quitarse la vida o de hacerse daño?",
+        "respuesta": "No. Tengo miedo de morirme, que es distinto.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Con tantas crisis encima, ¿qué tan seguido se ha sentido sin salida?",
+        "respuesta": "Nunca. Me siento asustada, no sin salida.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En medio de las crisis, ¿ha pensado en alguna forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Paula, ¿ha sentido ganas de hacerse daño en algún momento?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "Después de urgencias, ¿le formularon algún medicamento para los nervios o el corazón?",
+        "respuesta": "Ninguno.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Cuando siente que viene una crisis, ¿qué o quién la ayuda?",
+        "respuesta": "Mi novio y mi perra.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m07"
+    ],
+    "retro": {
+      "bien": "Separaste el miedo a morir de la ideación suicida.",
+      "falto": "Dejar acordadas señales de alerta.",
+      "porque": "La evitación creciente puede llevar a aislamiento y ánimo bajo."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "crisis de panico",
+      "evitacion"
+    ],
+    "clavesPredisponentes": [
+      "ansiedad desde el colegio"
+    ],
+    "clavesPrecipitantes": [
+      "trabajo nocturno",
+      "cafe"
+    ],
+    "clavesMantenedores": [
+      "evitacion",
+      "acompanamiento del novio"
+    ],
+    "clavesProtectoras": [
+      "novio",
+      "perra"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Psicoeducar sobre el ciclo del pánico y la respuesta del cuerpo",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Entender que los síntomas son intensos pero no peligrosos."
+      },
+      {
+        "id": "m02",
+        "nombre": "Enseñar respiración y manejo de las sensaciones físicas",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Herramienta para las crisis."
+      },
+      {
+        "id": "m03",
+        "nombre": "Planear una exposición gradual al transporte y los lugares evitados",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La evitación mantiene el problema."
+      },
+      {
+        "id": "m04",
+        "nombre": "Recomendar reducir el café de forma progresiva",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La cafeína imita y potencia los síntomas."
+      },
+      {
+        "id": "m05",
+        "nombre": "Pedir más exámenes del corazón para tranquilizarla",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Ya se descartó la causa médica; repetir refuerza el miedo."
+      },
+      {
+        "id": "m06",
+        "nombre": "Aconsejar al novio que la acompañe siempre a todo",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Mantiene la evitación."
+      },
+      {
+        "id": "m07",
+        "nombre": "Acordar seguimiento y señales de alerta",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Revisar avances y ánimo."
+      },
+      {
+        "id": "m08",
+        "nombre": "Decirle que no tiene nada y que es puro cuento",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Invalida una experiencia real y aterradora."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Primera crisis con agotamiento y exceso de café",
+      "obtenidaSi": [
+        "q04",
+        "q07"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Evitación creciente",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "El acompañamiento constante como mantenedor",
+      "obtenidaSi": [
+        "q06"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Paula",
+        "cuerpo": "Crisis de pánico repetidas desde hace cuatro meses, con miedo a nuevas crisis y evitación del transporte.",
+        "imagen": "art/cases/paula/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "La primera crisis llegó con agotamiento y mucho café. Evitar lugares y depender del novio mantienen el problema.",
+        "imagen": "art/cases/paula/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Psicoeducar, enseñar manejo de las sensaciones, reducir el café y planear una exposición gradual.",
+        "imagen": "art/cases/paula/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En el pánico, la evitación alivia hoy y empeora mañana.",
+        "imagen": "art/cases/paula/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Paula pregunta si debe llevar siempre un ansiolítico en el bolso \"por si acaso\". ¿Qué respondes?",
+    "opciones": [
+      "Que sí, y que lo pida en la droguería",
+      "Que eso se decide con el médico, y que el plan es aprender a atravesar la crisis sin depender de algo externo",
+      "Que nunca debe tomar medicamentos",
+      "Que no es tema de la psicología"
+    ],
+    "respuestaCorrecta": "Que eso se decide con el médico, y que el plan es aprender a atravesar la crisis sin depender de algo externo",
+    "explicacion": "La medicación la decide el médico; las conductas de seguridad pueden mantener el pánico."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Puedo abrir un poquito la ventana? Siento que me falta el aire.",
+      "gesto": "Se abanica con la mano."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Ay, otra vez el corazón... no, no, ya pasa. Perdón.",
+      "gesto": "Se lleva la mano al pecho y respira rápido."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Me da pena decirlo, pero ya no voy a reuniones con clientes. Les digo que estoy enferma.",
+      "gesto": "Se sonroja."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, jamás. Lo que tengo es miedo a morirme, no ganas.",
+      "gesto": "Sonríe nerviosa."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "Si me da una crisis aquí, ¿qué hago?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Si pasa, la acompaño a respirar despacio y a notar que la sensación sube y baja. No es peligrosa, aunque se sienta horrible.",
+        "tipo": "adecuada",
+        "reaccion": "Ok... saber que usted sabe qué hacer me tranquiliza.",
+        "porque": "Da un plan concreto y psicoeducación, que reducen el miedo al miedo."
+      },
+      {
+        "id": "op-2",
+        "texto": "Tranquila, aquí no le va a pasar nada.",
+        "tipo": "trampa",
+        "reaccion": "¿Y si sí me pasa? (se agita)",
+        "porque": "Una garantía imposible aumenta la vigilancia de las sensaciones en lugar de reducirla."
+      },
+      {
+        "id": "op-3",
+        "texto": "Llamamos a urgencias.",
+        "tipo": "evasiva",
+        "reaccion": "Entonces sí es peligroso...",
+        "porque": "Confirma la interpretación catastrófica que alimenta el pánico."
+      }
+    ]
+  }
+}

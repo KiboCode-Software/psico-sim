@@ -1,0 +1,415 @@
+{
+  "id": "diana-agotamiento-05",
+  "version": 1,
+  "titulo": "Agotamiento después de un ascenso",
+  "ficha": {
+    "numero": "EXP-005",
+    "especialidad": "organizacional",
+    "area": "adultos",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "estrés laboral",
+      "liderazgo",
+      "riesgo psicosocial"
+    ]
+  },
+  "avatar": "art/cases/diana/avatar.webp",
+  "escena": "art/cases/diana/escena-consulta.png",
+  "ciudad": "Barranquilla",
+  "paciente": {
+    "nombre": "Diana",
+    "edad": 41,
+    "sexo": "F",
+    "ocupacion": "Coordinadora de un centro de contacto"
+  },
+  "personalidad": {
+    "estilo": "ansioso",
+    "animo": 40,
+    "ansiedad": 60,
+    "confianza": 40,
+    "rasgos": [
+      "responsable",
+      "controladora",
+      "agotada"
+    ],
+    "gestos": [
+      "Revisa el celular.",
+      "Se masajea las sienes.",
+      "Suspira largo."
+    ]
+  },
+  "motivo": "Llego a la casa sin ganas de nada. Siento que el trabajo me está acabando.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Diana, dice que el trabajo la está acabando. ¿Cómo llegó a bienestar laboral y qué ha pasado en el trabajo?",
+      "respuesta": "Gestión humana me sugirió venir. Hace seis meses me ascendieron a coordinadora y desde entonces no doy abasto.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Diana, ¿Cómo es una jornada suya como coordinadora, desde que entra hasta que sale?",
+      "respuesta": "Entro a las siete y salgo después de las nueve. Atiendo quejas de clientes, de mi jefe y del equipo. Almuerzo frente al computador.",
+      "tags": [
+        "carga",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Cuando llega a la casa sin ganas de nada, ¿qué nota en su cuerpo y en su genio?",
+      "respuesta": "Dolor de cabeza casi diario, me irrito con todos y el domingo en la tarde ya estoy angustiada.",
+      "tags": [
+        "sintoma"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "Antes de ser coordinadora, ¿cómo era su trabajo en el centro de contacto?",
+      "respuesta": "Era asesora, la mejor del equipo. Me gustaba. Nadie me explicó cómo ser jefe.",
+      "tags": [
+        "precipitante",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Con este desgaste, ¿ha tenido que incapacitarse o faltar al trabajo?",
+      "respuesta": "Dos este trimestre, por migraña.",
+      "tags": [
+        "ausentismo"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "En el centro de contacto, ¿cómo es la relación con su equipo y con su jefe?",
+      "respuesta": "Dos antiguos compañeros no me aceptan como jefe. Mi jefe solo me escribe para cobrar metas.",
+      "tags": [
+        "clima",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Si llega a la casa sin ganas de nada, ¿quién la apoya allá?",
+      "respuesta": "Mi esposo me ayuda con los niños, pero ya casi no hablamos.",
+      "tags": [
+        "red"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Si pudiera cambiar algo de su cargo mañana mismo, ¿qué sería?",
+      "respuesta": "Tener horarios claros y que alguien me enseñe a manejar el equipo.",
+      "tags": [
+        "recursos"
+      ]
+    },
+    {
+      "id": "diana-agotamiento-05-trampa-1",
+      "grupo": "motivo",
+      "texto": "Diana, pero usted pidió el ascenso, ¿no? ¿Por qué lo aceptó si iba a ser tanto?",
+      "respuesta": "Porque lo necesitaba... no pensé que iba a ser así.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "por_que",
+        "porque": "El \"¿por qué aceptó?\" suena a reproche y pone la responsabilidad del desgaste en ella, no en las condiciones del cargo."
+      }
+    },
+    {
+      "id": "diana-agotamiento-05-trampa-2",
+      "grupo": "bienestar",
+      "texto": "¿Ha probado meditar o hacer ejercicio? A mí me sirve mucho.",
+      "respuesta": "No tengo tiempo ni para almorzar, imagínese.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "consejo",
+        "porque": "El consejo prematuro y personal desconoce la carga real y la hace sentir que falla también en cuidarse."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Diana, cuando siente que el trabajo la está acabando, ¿ha pensado en morir o en hacerse daño?",
+        "respuesta": "No. Pienso en renunciar, no en eso.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "Esa sensación de no tener salida, ¿en qué momentos y cada cuánto le aparece?",
+        "respuesta": "Los domingos en la tarde, pero se me pasa cuando estoy con mis hijos.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En los peores días en el centro de contacto, ¿se le ha pasado por la mente alguna forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Diana, ¿ha sentido en algún momento ganas de hacerse daño?",
+        "respuesta": "No, tengo dos hijos.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "Para el dolor o el estrés del trabajo, ¿qué toma y con qué frecuencia?",
+        "respuesta": "Analgésicos casi todos los días; a veces más de lo que dice la caja.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Cuando el trabajo la deja sin energía, ¿qué la sostiene?",
+        "respuesta": "Mis hijos y mi mamá.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m07"
+    ],
+    "retro": {
+      "bien": "Separaste el desgaste laboral de un riesgo suicida.",
+      "falto": "Atender el uso de analgésicos por encima de lo indicado.",
+      "porque": "El abuso de analgésicos empeora la migraña y es un riesgo para la salud."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "agotamiento",
+      "estres laboral"
+    ],
+    "clavesPredisponentes": [
+      "sin formacion en liderazgo"
+    ],
+    "clavesPrecipitantes": [
+      "ascenso"
+    ],
+    "clavesMantenedores": [
+      "jornadas largas",
+      "conflicto con el equipo"
+    ],
+    "clavesProtectoras": [
+      "esposo",
+      "hijos"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Aplicar en el área la batería de riesgo psicosocial del Ministerio del Trabajo",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Evalúa condiciones del cargo, no solo a la persona."
+      },
+      {
+        "id": "m02",
+        "nombre": "Proponer a gestión humana inducción en liderazgo para nuevos coordinadores",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Ataca una causa organizacional del problema."
+      },
+      {
+        "id": "m03",
+        "nombre": "Revisar con la jefatura cargas, horarios y pausas",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Las jornadas de catorce horas son un factor de riesgo."
+      },
+      {
+        "id": "m04",
+        "nombre": "Remitir a la EPS por la migraña y el uso frecuente de analgésicos",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Valoración médica del dolor y del consumo de analgésicos."
+      },
+      {
+        "id": "m05",
+        "nombre": "Acordar sesiones de afrontamiento del estrés",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Herramientas individuales mientras cambian las condiciones."
+      },
+      {
+        "id": "m06",
+        "nombre": "Contarle al jefe los detalles personales que Diana compartió",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Rompe la confidencialidad y la confianza en el área."
+      },
+      {
+        "id": "m07",
+        "nombre": "Acordar seguimiento y señales de alerta, con la Línea 106 como recurso",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Seguimiento mínimo del bienestar emocional."
+      },
+      {
+        "id": "m08",
+        "nombre": "Recomendarle que renuncie para proteger su salud",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "No es el rol del psicólogo y no aborda las causas."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Ascenso sin formación ni acompañamiento",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Uso de analgésicos por encima de lo indicado",
+      "obtenidaSi": [
+        "r05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Condiciones del cargo: jornadas y clima",
+      "obtenidaSi": [
+        "q02",
+        "q06"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Diana",
+        "cuerpo": "Agotamiento, cefalea e irritabilidad desde un ascenso sin formación, con jornadas largas y conflicto con el equipo.",
+        "imagen": "art/cases/diana/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "El problema no es solo individual: el cargo, la jornada y la falta de apoyo del jefe son factores de riesgo psicosocial.",
+        "imagen": "art/cases/diana/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Intervenir a la persona y a la organización: evaluación psicosocial, formación en liderazgo, revisión de cargas y remisión médica.",
+        "imagen": "art/cases/diana/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "En lo organizacional, la confidencialidad sostiene la confianza. Los resultados se comparten sin identificar personas.",
+        "imagen": "art/cases/diana/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Tras la batería, el gerente pide la lista de empleados \"con problemas emocionales\". ¿Qué haces?",
+    "opciones": [
+      "Entregas la lista para que tomen medidas",
+      "Entregas resultados agrupados por área, sin identificar personas",
+      "Te niegas a entregar cualquier resultado",
+      "Entregas solo los casos más graves"
+    ],
+    "respuestaCorrecta": "Entregas resultados agrupados por área, sin identificar personas",
+    "explicacion": "Los resultados se reportan de forma agregada; la información individual es confidencial."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "Perdón, me vibró el celular. Es del trabajo. No lo voy a contestar.",
+      "gesto": "Mira la pantalla y la voltea."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Tengo una reunión a las cuatro. ¿Esto alcanza a terminar antes?",
+      "gesto": "Mira el reloj de la pared."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Le grito a mis hijos por cualquier cosa. Me siento horrible después.",
+      "gesto": "Se tapa la boca con la mano."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "Pienso en desaparecer de todo, irme lejos. Pero no en matarme, eso no.",
+      "gesto": "Respira hondo."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Esto que le cuento lo va a saber la empresa?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "No sin su autorización. Lo que la empresa recibe es general y lo acordamos antes; la excepción sería un riesgo grave para usted o para otros.",
+        "tipo": "adecuada",
+        "reaccion": "Bueno, así sí me puedo soltar un poco más.",
+        "porque": "Explica la confidencialidad y sus límites reales en un contexto organizacional."
+      },
+      {
+        "id": "op-2",
+        "texto": "Tranquila, aquí nada sale de esta oficina.",
+        "tipo": "trampa",
+        "reaccion": "Ojalá... la otra vez alguien se enteró de lo de una compañera.",
+        "porque": "Promete una confidencialidad absoluta que no existe (hay límites por riesgo) y no aclara el rol del psicólogo frente a la empresa."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso lo maneja recursos humanos.",
+        "tipo": "evasiva",
+        "reaccion": "O sea que sí. Mejor no digo tanto.",
+        "porque": "Una respuesta evasiva confirma su temor y frena la apertura."
+      }
+    ]
+  }
+}

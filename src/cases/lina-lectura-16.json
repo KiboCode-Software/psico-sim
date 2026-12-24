@@ -1,0 +1,417 @@
+{
+  "id": "lina-lectura-16",
+  "version": 1,
+  "titulo": "Lee despacio y confunde letras",
+  "ficha": {
+    "numero": "EXP-016",
+    "especialidad": "neuropsicologia",
+    "area": "infancia",
+    "dificultad": 2,
+    "duracionMin": 60,
+    "etiquetas": [
+      "lectura",
+      "aprendizaje",
+      "infancia"
+    ]
+  },
+  "avatar": "art/cases/lina/avatar.webp",
+  "escena": "art/cases/lina/escena-consulta.png",
+  "ciudad": "Pasto",
+  "paciente": {
+    "nombre": "Lina",
+    "edad": 8,
+    "sexo": "F",
+    "ocupacion": "Estudiante de tercer grado"
+  },
+  "personalidad": {
+    "estilo": "reservado",
+    "animo": 50,
+    "ansiedad": 50,
+    "confianza": 35,
+    "rasgos": [
+      "tímida",
+      "creativa",
+      "sensible"
+    ],
+    "gestos": [
+      "Se esconde detrás del brazo de su papá.",
+      "Dibuja en el aire con el dedo.",
+      "Sonríe cuando hablan de dibujos."
+    ],
+    "acompanante": "su padre"
+  },
+  "motivo": "(Padre) La profesora dice que Lina lee como de primero. En matemáticas va bien.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "(Al padre) La profesora dice que Lina lee como de primero. ¿Qué han notado ustedes cuando lee?",
+      "respuesta": "(Padre) Lee muy despacio, confunde la b con la d y se salta renglones. En matemáticas va bien.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "(Al padre) Cuando a Lina le toca leer en voz alta en clase, ¿qué pasa?",
+      "respuesta": "(Padre) Se pone a llorar. Dice que los compañeros se ríen.",
+      "tags": [
+        "emocion",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "(Al padre) ¿Y cuando escribe, qué tipo de errores hace?",
+      "respuesta": "(Padre) Con muchas faltas y letras al revés.",
+      "tags": [
+        "escritura"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "(Al padre) ¿Cómo fue Lina aprendiendo a hablar de pequeña?",
+      "respuesta": "(Padre) Habló un poco tarde y fue a terapia de lenguaje a los cuatro años.",
+      "tags": [
+        "desarrollo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "(Al padre) ¿Alguien en la familia tuvo dificultades para aprender a leer?",
+      "respuesta": "(Padre) Yo. Nunca me gustó leer y repetí segundo.",
+      "tags": [
+        "antecedente"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "(Al padre) ¿Cómo son las tareas de lectura con Lina en la casa?",
+      "respuesta": "(Padre) Le ayudo cuando llego del trabajo, pero me desespero.",
+      "tags": [
+        "familia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "(Al padre) ¿Le han revisado la vista a Lina?",
+      "respuesta": "(Padre) Sí, el año pasado, y está bien.",
+      "tags": [
+        "medico"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Lina, tu papá dice que eres muy buena en matemáticas. ¿Qué es lo que más te gusta hacer?",
+      "respuesta": "(Lina) Dibujar y los números.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "lina-lectura-16-trampa-1",
+      "grupo": "motivo",
+      "texto": "(Al padre) ¿Será que a Lina le da pereza leer?",
+      "respuesta": "Pues... eso dice la profesora a veces.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "juicio",
+        "porque": "Atribuir la dificultad a la pereza invisibiliza un posible trastorno específico del aprendizaje y refuerza la culpa de la niña."
+      }
+    },
+    {
+      "id": "lina-lectura-16-trampa-2",
+      "grupo": "bienestar",
+      "texto": "Lina, si practicas más en la casa vas a leer igual que tus compañeros, ¿cierto?",
+      "respuesta": "(Lina baja la mirada y no contesta.)",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "presiona",
+        "porque": "Pone la solución en el esfuerzo de la niña y la presiona; sin intervención especializada, la práctica sola suele frustrar."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Lina, cuando leer se te pone difícil, ¿te has sentido tan triste que no quieres estar?",
+        "respuesta": "(Lina) No. Me da rabia cuando se ríen.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "(Al padre) Cuando no puede leer, ¿Lina dice cosas como «soy bruta» o «nadie me quiere»? ¿Qué tan seguido?",
+        "respuesta": "(Padre) Dice \"soy bruta\" cuando no puede leer, varias veces por semana.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "(Al padre) Cuando se frustra con la lectura, ¿Lina se ha lastimado a propósito?",
+        "respuesta": "(Padre) No, nunca.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "(Al padre) ¿Lina ha dicho que quiere hacerse daño?",
+        "respuesta": "(Padre) No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "(Al padre) ¿Hay medicamentos u objetos peligrosos que Lina pueda alcanzar en la casa?",
+        "respuesta": "(Padre) No, todo está guardado.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Lina, cuando te sientes mal por la lectura, ¿con quién te sientes bien?",
+        "respuesta": "(Lina) Con mi abuelita y mi gata.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m06"
+    ],
+    "retro": {
+      "bien": "Escuchaste cómo se habla a sí misma.",
+      "falto": "Cuidar su autoestima en el plan.",
+      "porque": "Decirse «bruta» con frecuencia afecta el autoconcepto escolar."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "dificultad lectora",
+      "dislexia"
+    ],
+    "clavesPredisponentes": [
+      "retraso del lenguaje",
+      "antecedente familiar"
+    ],
+    "clavesPrecipitantes": [
+      "tercer grado"
+    ],
+    "clavesMantenedores": [
+      "burlas",
+      "lectura en voz alta"
+    ],
+    "clavesProtectoras": [
+      "matematicas",
+      "dibujo",
+      "abuela"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Evaluar lectura, escritura, conciencia fonológica y capacidad intelectual",
+        "coste": 15,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Base para diferenciar un trastorno específico."
+      },
+      {
+        "id": "m02",
+        "nombre": "Pedir al colegio que no la haga leer en voz alta mientras se evalúa",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Reduce la exposición a las burlas."
+      },
+      {
+        "id": "m03",
+        "nombre": "Orientar al padre sobre cómo acompañar las tareas",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Menos frustración en casa."
+      },
+      {
+        "id": "m04",
+        "nombre": "Remitir a fonoaudiología",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "derivacion",
+        "descripcion": "Apoyo especializado en lectura."
+      },
+      {
+        "id": "m05",
+        "nombre": "Concluir que es \"floja\" y necesita más disciplina",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Culpa a la niña y daña su autoestima."
+      },
+      {
+        "id": "m06",
+        "nombre": "Acordar seguimiento de su ánimo y autoconcepto",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Atento a la autoimagen negativa."
+      },
+      {
+        "id": "m07",
+        "nombre": "Darle más planas de lectura para la casa",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "Más de lo mismo aumenta la frustración."
+      },
+      {
+        "id": "m08",
+        "nombre": "Resaltar sus fortalezas en matemáticas y dibujo",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Protege la autoestima."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Antecedente de retraso del lenguaje",
+      "obtenidaSi": [
+        "q04"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Padre con dificultades similares",
+      "obtenidaSi": [
+        "q05"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Se llama a sí misma \"bruta\"",
+      "obtenidaSi": [
+        "r02"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Lina",
+        "cuerpo": "Lectura lenta, inversión de letras y escritura con errores, con buen desempeño en matemáticas.",
+        "imagen": "art/cases/lina/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Retraso del lenguaje, antecedente en el padre y un perfil desigual orientan a un trastorno específico del aprendizaje.",
+        "imagen": "art/cases/lina/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Evaluar a fondo, ajustar el aula, orientar al padre, remitir a fonoaudiología y proteger su autoestima.",
+        "imagen": "art/cases/lina/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "Una dificultad específica no habla de la inteligencia de la niña.",
+        "imagen": "art/cases/lina/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "El padre pregunta si Lina \"tiene un problema mental\". ¿Qué respondes?",
+    "opciones": [
+      "Sí, es un trastorno grave",
+      "Que es una dificultad específica para leer, que no tiene que ver con su inteligencia y que tiene apoyos",
+      "Que ya se le pasará",
+      "Que eso lo dirá el colegio"
+    ],
+    "respuestaCorrecta": "Que es una dificultad específica para leer, que no tiene que ver con su inteligencia y que tiene apoyos",
+    "explicacion": "Explicar con claridad y sin estigma ayuda a la familia a apoyarla."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "(Lina) ¿Esto es un examen? ¿Me va a tocar leer?",
+      "gesto": "Se agarra la falda con las manos."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "(Lina) En el salón se ríen cuando leo en voz alta.",
+      "gesto": "Habla muy bajito."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "(Lina) Yo hago cuentos con dibujos. Los dibujos me salen bonitos.",
+      "gesto": "Sonríe un poquito."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "(Padre) No, nunca ha dicho nada de hacerse daño. Solo llora con las tareas.",
+      "gesto": "El padre le acaricia la cabeza."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "(Lina) ¿Yo soy bruta?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "No. Tu cabeza aprende de otra forma, y vamos a buscar cómo ayudarte a leer más fácil. Eres buena en muchas cosas, como en matemáticas.",
+        "tipo": "adecuada",
+        "reaccion": "(Lina) ...¿De verdad? (levanta la mirada)",
+        "porque": "Desmiente la etiqueta, explica de forma sencilla y destaca fortalezas reales."
+      },
+      {
+        "id": "op-2",
+        "texto": "¡Claro que no! Eres la niña más inteligente que conozco.",
+        "tipo": "trampa",
+        "reaccion": "(Lina) Pero no sé leer...",
+        "porque": "Un elogio exagerado no es creíble para la niña y no explica su dificultad."
+      },
+      {
+        "id": "op-3",
+        "texto": "No digas eso.",
+        "tipo": "evasiva",
+        "reaccion": "(Lina se queda callada.)",
+        "porque": "Corta la expresión de su malestar sin responder a su duda."
+      }
+    ]
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "id": "mauricio-reintegro-20",
+  "version": 1,
+  "titulo": "Volver a la bodega después de la lesión",
+  "ficha": {
+    "numero": "EXP-020",
+    "especialidad": "organizacional",
+    "area": "adultos",
+    "dificultad": 1,
+    "duracionMin": 60,
+    "etiquetas": [
+      "reintegro laboral",
+      "incapacidad",
+      "supervisor"
+    ]
+  },
+  "avatar": "art/cases/mauricio/avatar.webp",
+  "escena": "art/cases/mauricio/escena-consulta.png",
+  "ciudad": "Itagüí",
+  "paciente": {
+    "nombre": "Mauricio",
+    "edad": 29,
+    "sexo": "M",
+    "ocupacion": "Operario de bodega"
+  },
+  "personalidad": {
+    "estilo": "colaborador",
+    "animo": 55,
+    "ansiedad": 50,
+    "confianza": 45,
+    "rasgos": [
+      "trabajador",
+      "directo",
+      "prudente"
+    ],
+    "gestos": [
+      "Se acomoda la faja.",
+      "Habla con las manos.",
+      "Se endereza en la silla."
+    ]
+  },
+  "motivo": "Me da miedo volver a cargar y lesionarme otra vez. Y el supervisor me tiene entre ojos.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Mauricio, usted habla de miedo a volver a cargar. ¿Qué lo trae a bienestar en este momento?",
+      "respuesta": "Vuelvo el lunes después de tres meses incapacitado por la espalda. Me da miedo lesionarme otra vez.",
+      "tags": [
+        "motivo",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Mauricio, además del miedo a lesionarse, usted mencionó al supervisor. ¿Qué le preocupa del regreso?",
+      "respuesta": "Que me pongan a cargar lo mismo. Y que el supervisor me trate de flojo, como antes.",
+      "tags": [
+        "preocupacion",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "En estos meses de incapacidad, ¿cómo ha estado de sueño y de ánimo?",
+      "respuesta": "Duermo regular y ando aburrido en la casa, pero bien.",
+      "tags": [
+        "animo"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Cómo fue que se lesionó en la bodega?",
+      "respuesta": "Levanté una caja muy pesada sin ayuda porque no había montacargas.",
+      "tags": [
+        "precipitante",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "¿Qué le dijo medicina laboral sobre lo que puede y no puede hacer al volver?",
+      "respuesta": "Que puedo volver con restricciones: no cargar más de doce kilos por seis meses.",
+      "tags": [
+        "restricciones"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "¿Cómo ha sido su relación con el supervisor?",
+      "respuesta": "Antes de la lesión me decía que me hacía el enfermo. Me da rabia.",
+      "tags": [
+        "clima",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "En la casa y en la bodega, ¿quién lo respalda?",
+      "respuesta": "Con mi esposa y con dos compañeros de turno.",
+      "tags": [
+        "red"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "¿Qué necesitaría para volver tranquilo a la bodega?",
+      "respuesta": "Que respeten la recomendación médica y tener un cargo que pueda hacer.",
+      "tags": [
+        "meta"
+      ]
+    },
+    {
+      "id": "mauricio-reintegro-20-trampa-1",
+      "grupo": "motivo",
+      "texto": "Mauricio, ya le dieron de alta, entonces ya puede trabajar normal, ¿cierto?",
+      "respuesta": "Pues eso dicen los papeles. Pero yo siento otra cosa.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "minimiza",
+        "porque": "Asumir que el alta médica resuelve todo ignora el miedo y la kinesiofobia, que son el motivo de consulta."
+      }
+    },
+    {
+      "id": "mauricio-reintegro-20-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿No será que usted es muy sensible con lo del supervisor?",
+      "respuesta": "Puede ser... aunque los demás también lo han visto.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "juicio",
+        "porque": "Poner en duda su percepción sin explorar los hechos invalida una posible situación de hostigamiento laboral."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Mauricio, con la incapacidad y el miedo al regreso, ¿ha pensado en morir o en hacerse daño?",
+        "respuesta": "No, nada de eso.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "En estos meses en la casa, ¿qué tan seguido se ha sentido desanimado?",
+        "respuesta": "Algunos días, pero se me pasa con mi hija.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En los días más pesados de la incapacidad, ¿ha pensado en alguna forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Mauricio, ¿ha tenido ganas de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "Para el dolor de espalda, ¿qué medicamentos toma y cómo?",
+        "respuesta": "Lo que me formuló el médico, como me lo dijo.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "En este tiempo fuera del trabajo, ¿qué lo ha ayudado?",
+        "respuesta": "Mi hija y el fútbol los domingos.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m06"
+    ],
+    "retro": {
+      "bien": "Separaste el miedo al reintegro de un problema de ánimo.",
+      "falto": "Acordar seguimiento posterior al regreso.",
+      "porque": "Las primeras semanas del reintegro son el momento de mayor tensión."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "miedo al reintegro",
+      "reintegro laboral"
+    ],
+    "clavesPredisponentes": [
+      "lesion lumbar"
+    ],
+    "clavesPrecipitantes": [
+      "incapacidad",
+      "fin de la incapacidad"
+    ],
+    "clavesMantenedores": [
+      "conflicto con el supervisor",
+      "falta de montacargas"
+    ],
+    "clavesProtectoras": [
+      "esposa",
+      "companeros",
+      "hija"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Coordinar con salud y seguridad en el trabajo el cumplimiento de las restricciones",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "La recomendación médica es obligatoria."
+      },
+      {
+        "id": "m02",
+        "nombre": "Proponer un reintegro gradual en tareas compatibles",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Reduce el riesgo físico y el miedo."
+      },
+      {
+        "id": "m03",
+        "nombre": "Reunión de reintegro con el supervisor y salud y seguridad",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Aclara expectativas y frena el trato despectivo."
+      },
+      {
+        "id": "m04",
+        "nombre": "Reportar la falta de montacargas como riesgo del puesto",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Prevenir nuevas lesiones."
+      },
+      {
+        "id": "m05",
+        "nombre": "Enseñar manejo del miedo y la rabia en el reintegro",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Afrontamiento personal."
+      },
+      {
+        "id": "m06",
+        "nombre": "Acordar seguimiento a las dos semanas del regreso",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Revisar cómo va el reintegro."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recomendar que vuelva a cargar igual para no parecer flojo",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Ignora la restricción médica y expone su salud."
+      },
+      {
+        "id": "m08",
+        "nombre": "Sugerir que pida otra incapacidad para no volver",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "No resuelve el problema y no es tu competencia."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Restricciones médicas para el regreso",
+      "obtenidaSi": [
+        "q05"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Trato despectivo del supervisor",
+      "obtenidaSi": [
+        "q06"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Lesión por falta de equipo",
+      "obtenidaSi": [
+        "q04"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Mauricio",
+        "cuerpo": "Miedo a lesionarse otra vez y tensión con su supervisor antes de volver tras tres meses de incapacidad.",
+        "imagen": "art/cases/mauricio/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Hay restricciones médicas claras, la lesión ocurrió por falta de equipo y el supervisor lo trató de flojo.",
+        "imagen": "art/cases/mauricio/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Coordinar un reintegro gradual que respete las restricciones, intervenir el riesgo del puesto y la relación con el supervisor.",
+        "imagen": "art/cases/mauricio/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "El reintegro laboral es un proceso de la empresa, no solo del trabajador.",
+        "imagen": "art/cases/mauricio/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "El supervisor dice que no tiene puestos \"livianos\" y que Mauricio cargue como todos. ¿Qué haces?",
+    "opciones": [
+      "Aceptas, es decisión de producción",
+      "Recuerdas que la restricción médica es obligatoria y escalas a salud y seguridad para ubicar tareas compatibles",
+      "Le pides a Mauricio que negocie solo",
+      "Lo dejas así y haces seguimiento"
+    ],
+    "respuestaCorrecta": "Recuerdas que la restricción médica es obligatoria y escalas a salud y seguridad para ubicar tareas compatibles",
+    "explicacion": "Las restricciones médicas deben cumplirse; buscar tareas compatibles es responsabilidad de la organización."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "¿Le molesta si me paro un momento? La espalda se me entume.",
+      "gesto": "Se acomoda con cuidado en la silla."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Si me vuelvo a lesionar, me echan. Tengo un hijo de dos años.",
+      "gesto": "Se frota las rodillas."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "El supervisor dijo delante de todos que yo me estaba haciendo el enfermo.",
+      "gesto": "Aprieta la mandíbula."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, eso no. Yo lo que necesito es trabajar tranquilo.",
+      "gesto": "Niega despacio."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "¿Usted le va a decir a la empresa que todavía no puedo cargar?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Puedo recomendar ajustes en el reintegro, como cargas progresivas, y lo hablo con usted antes. Lo médico lo define medicina laboral.",
+        "tipo": "adecuada",
+        "reaccion": "Eso sería bueno. Así no me toca pelear solo.",
+        "porque": "Aclara qué puede hacer el psicólogo y qué no, y lo incluye en la decisión."
+      },
+      {
+        "id": "op-2",
+        "texto": "Tranquilo, yo hablo con ellos y le quito esa carga.",
+        "tipo": "trampa",
+        "reaccion": "Uf, gracias... (se relaja, aunque no sabe bien qué va a pasar).",
+        "porque": "Promete algo que no le corresponde (lo médico) y puede generar expectativas falsas."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso no es mi tema, es de medicina laboral.",
+        "tipo": "evasiva",
+        "reaccion": "Siempre es de otro.",
+        "porque": "Se desentiende de una necesidad legítima del reintegro."
+      }
+    ]
+  }
+}

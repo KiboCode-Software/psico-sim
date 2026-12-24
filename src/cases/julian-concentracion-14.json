@@ -1,0 +1,415 @@
+{
+  "id": "julian-concentracion-14",
+  "version": 1,
+  "titulo": "\"Creo que tengo algo en el cerebro\"",
+  "ficha": {
+    "numero": "EXP-014",
+    "especialidad": "neuropsicologia",
+    "area": "adultos",
+    "dificultad": 1,
+    "duracionMin": 60,
+    "etiquetas": [
+      "atención",
+      "sueño",
+      "estudiante"
+    ]
+  },
+  "avatar": "art/cases/julian/avatar.webp",
+  "escena": "art/cases/julian/escena-consulta.png",
+  "ciudad": "Tunja",
+  "paciente": {
+    "nombre": "Julián",
+    "edad": 22,
+    "sexo": "M",
+    "ocupacion": "Estudiante de Derecho"
+  },
+  "personalidad": {
+    "estilo": "expresivo",
+    "animo": 55,
+    "ansiedad": 60,
+    "confianza": 55,
+    "rasgos": [
+      "competitivo",
+      "hablador",
+      "preocupado"
+    ],
+    "gestos": [
+      "Bosteza.",
+      "Mueve la pierna.",
+      "Mira el celular."
+    ]
+  },
+  "motivo": "Leo una página y no me acuerdo de nada. Creo que tengo algo en el cerebro.",
+  "maxPreguntas": 20,
+  "entrevista": [
+    {
+      "id": "q01",
+      "grupo": "motivo",
+      "texto": "Julián, dice que lee una página y no recuerda nada. ¿Qué le hace pensar que tiene algo en el cerebro?",
+      "respuesta": "Leo una página y no me acuerdo de nada. Olvido lo que iba a decir. Me da miedo tener algo grave.",
+      "tags": [
+        "sintoma",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q02",
+      "grupo": "motivo",
+      "texto": "Julián, ¿Desde cuándo nota que se le olvida lo que lee? ¿Coincidió con algo de la carrera?",
+      "respuesta": "Desde que empezaron los preparatorios, hace tres meses.",
+      "tags": [
+        "inicio",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q03",
+      "grupo": "motivo",
+      "texto": "Con tanto estudio de Derecho, ¿cuántas horas está durmiendo?",
+      "respuesta": "Unas cuatro horas. Estudio hasta las tres de la mañana con bebidas energizantes.",
+      "tags": [
+        "sueno"
+      ]
+    },
+    {
+      "id": "q04",
+      "grupo": "historia",
+      "texto": "¿Ha tenido golpes en la cabeza, convulsiones u otras enfermedades?",
+      "respuesta": "Nada de eso. Soy sano.",
+      "tags": [
+        "medico"
+      ]
+    },
+    {
+      "id": "q05",
+      "grupo": "historia",
+      "texto": "Antes de esto, ¿cómo era su rendimiento en la carrera?",
+      "respuesta": "Muy bien, siempre fui buen estudiante.",
+      "tags": [
+        "historia",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q06",
+      "grupo": "contexto",
+      "texto": "Si le va mal este semestre, ¿qué pasaría?",
+      "respuesta": "Pierdo el semestre y mi papá me retira la ayuda. Estoy angustiado.",
+      "tags": [
+        "estresor",
+        "abierta"
+      ]
+    },
+    {
+      "id": "q07",
+      "grupo": "contexto",
+      "texto": "Cuando se sienta a estudiar, ¿qué tan seguido revisa el celular?",
+      "respuesta": "Todo el tiempo. Reviso mensajes cada cinco minutos.",
+      "tags": [
+        "habitos"
+      ]
+    },
+    {
+      "id": "q08",
+      "grupo": "bienestar",
+      "texto": "Entre tanto estudio, ¿qué hace para descansar?",
+      "respuesta": "Antes jugaba fútbol. Ya no tengo tiempo.",
+      "tags": [
+        "protector"
+      ]
+    },
+    {
+      "id": "julian-concentracion-14-trampa-1",
+      "grupo": "motivo",
+      "texto": "Julián, seguro es el estrés. ¿Ya se hizo exámenes para descartar un tumor?",
+      "respuesta": "¿Un tumor? ¿Usted cree que puede ser eso?",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "alarma",
+        "porque": "Mencionar una causa grave sin indicios alimenta la preocupación hipocondríaca que ya trae y desvía de lo que el patrón sugiere."
+      }
+    },
+    {
+      "id": "julian-concentracion-14-trampa-2",
+      "grupo": "contexto",
+      "texto": "¿No será que usted no estudia lo suficiente?",
+      "respuesta": "Yo estudio más que todos mis compañeros. Por eso no entiendo.",
+      "tags": [
+        "trampa"
+      ],
+      "trampa": {
+        "tipo": "juicio",
+        "porque": "La pregunta acusa y cierra la exploración de los hábitos reales de estudio (sueño, pantallas, ansiedad)."
+      }
+    }
+  ],
+  "riesgo": {
+    "preguntas": [
+      {
+        "id": "r01",
+        "texto": "Julián, con este miedo a tener algo grave, ¿ha pensado en morir o en hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "ideacion"
+        ],
+        "dominio": "ideacion"
+      },
+      {
+        "id": "r02",
+        "texto": "En esta época de exámenes, ¿qué tan seguido se siente desesperado?",
+        "respuesta": "Los domingos, cuando veo todo lo que falta.",
+        "tags": [
+          "frecuencia"
+        ],
+        "dominio": "frecuencia"
+      },
+      {
+        "id": "r03",
+        "texto": "En los momentos de más presión con el estudio, ¿ha pensado en alguna forma de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "plan"
+        ],
+        "dominio": "plan"
+      },
+      {
+        "id": "r04",
+        "texto": "Julián, ¿ha sentido ganas de hacerse daño?",
+        "respuesta": "No.",
+        "tags": [
+          "intencion"
+        ],
+        "dominio": "intencion"
+      },
+      {
+        "id": "r05",
+        "texto": "Para aguantar el estudio, ¿toma energizantes, medicamentos o algo para concentrarse?",
+        "respuesta": "Bebidas energizantes, unas tres al día. Un compañero me ofreció pastillas para concentrarme, pero no he tomado.",
+        "tags": [
+          "medios"
+        ],
+        "dominio": "medios"
+      },
+      {
+        "id": "r06",
+        "texto": "Cuando la carrera lo agobia, ¿qué lo ayuda?",
+        "respuesta": "Mi novia y mis amigos del fútbol.",
+        "tags": [
+          "protectores"
+        ],
+        "dominio": "protectores"
+      }
+    ],
+    "nivelEsperado": "bajo",
+    "derivacion": "seguimiento_regular",
+    "medidasObligatorias": [
+      "m06"
+    ],
+    "retro": {
+      "bien": "Preguntaste por estimulantes, que es clave en estudiantes.",
+      "falto": "Advertir sobre las pastillas que le ofrecieron.",
+      "porque": "Los estimulantes sin fórmula tienen riesgos médicos."
+    }
+  },
+  "formulacion": {
+    "clavesProblemaPrincipal": [
+      "quejas de memoria",
+      "atencion"
+    ],
+    "clavesPredisponentes": [
+      "buen rendimiento previo"
+    ],
+    "clavesPrecipitantes": [
+      "preparatorios"
+    ],
+    "clavesMantenedores": [
+      "falta de sueno",
+      "energizantes",
+      "celular"
+    ],
+    "clavesProtectoras": [
+      "novia",
+      "futbol"
+    ]
+  },
+  "plan": {
+    "medidas": [
+      {
+        "id": "m01",
+        "nombre": "Explicar cómo el sueño, la ansiedad y el multitarea afectan la atención",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Reduce el miedo a una enfermedad grave."
+      },
+      {
+        "id": "m02",
+        "nombre": "Hacer un tamizaje breve de atención y memoria",
+        "coste": 10,
+        "correcta": true,
+        "tipo": "evaluacion",
+        "descripcion": "Descarta un déficit real."
+      },
+      {
+        "id": "m03",
+        "nombre": "Acordar higiene del sueño y reducir las bebidas energizantes",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Causa reversible principal."
+      },
+      {
+        "id": "m04",
+        "nombre": "Enseñar técnicas de estudio por bloques sin celular",
+        "coste": 5,
+        "correcta": true,
+        "tipo": "intervencion",
+        "descripcion": "Mejora el rendimiento."
+      },
+      {
+        "id": "m05",
+        "nombre": "Ordenar una evaluación neuropsicológica extensa de inmediato",
+        "coste": 15,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "No está indicada antes de corregir causas reversibles."
+      },
+      {
+        "id": "m06",
+        "nombre": "Acordar seguimiento tras dos semanas de buen sueño",
+        "coste": 0,
+        "correcta": true,
+        "tipo": "seguridad",
+        "descripcion": "Si las quejas siguen, se profundiza."
+      },
+      {
+        "id": "m07",
+        "nombre": "Recomendarle probar las pastillas para concentrarse",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "error_grave",
+        "descripcion": "Estimulantes sin fórmula: riesgo médico."
+      },
+      {
+        "id": "m08",
+        "nombre": "Decirle que tiene déficit de atención",
+        "coste": 0,
+        "correcta": false,
+        "tipo": "incorrecta",
+        "descripcion": "No hay base para ese diagnóstico."
+      }
+    ]
+  },
+  "pistas": [
+    {
+      "id": "p01",
+      "texto": "Duerme cuatro horas",
+      "obtenidaSi": [
+        "q03"
+      ]
+    },
+    {
+      "id": "p02",
+      "texto": "Inicio con los preparatorios",
+      "obtenidaSi": [
+        "q02"
+      ]
+    },
+    {
+      "id": "p03",
+      "texto": "Le ofrecieron estimulantes",
+      "obtenidaSi": [
+        "r05"
+      ]
+    }
+  ],
+  "revision": {
+    "slides": [
+      {
+        "titulo": "Qué le pasaba a Julián",
+        "cuerpo": "Quejas de memoria y concentración desde los preparatorios, con poco sueño, energizantes y celular constante.",
+        "imagen": "art/cases/julian/slide1.png"
+      },
+      {
+        "titulo": "Las pistas clave",
+        "cuerpo": "Buen rendimiento previo, sin antecedentes médicos e inicio con el estrés: orienta a causas reversibles.",
+        "imagen": "art/cases/julian/slide2.png"
+      },
+      {
+        "titulo": "Qué había que hacer",
+        "cuerpo": "Explicar, tamizar, corregir sueño y hábitos y reevaluar antes de pedir más estudios.",
+        "imagen": "art/cases/julian/slide3.png"
+      },
+      {
+        "titulo": "Para recordar",
+        "cuerpo": "No toda queja de memoria es un daño cerebral. El sueño y la ansiedad pesan mucho.",
+        "imagen": "art/cases/julian/slide4.png"
+      }
+    ]
+  },
+  "reto": {
+    "pregunta": "Dos semanas después duerme siete horas y su atención mejoró. ¿Qué haces?",
+    "opciones": [
+      "Pides una resonancia por si acaso",
+      "Confirmas que la causa era reversible y cierras con recomendaciones",
+      "Le diagnosticas TDAH leve",
+      "Repites el tamizaje cada semana"
+    ],
+    "respuestaCorrecta": "Confirmas que la causa era reversible y cierras con recomendaciones",
+    "explicacion": "La mejoría al corregir el sueño confirma la hipótesis; no hace falta más estudio."
+  },
+  "espontaneos": [
+    {
+      "id": "esp-1",
+      "cuando": "silencio",
+      "texto": "Perdón, ¿qué me había preguntado? Ve, eso es justo lo que me pasa.",
+      "gesto": "Se ríe nervioso."
+    },
+    {
+      "id": "esp-2",
+      "cuando": "ansiedad",
+      "texto": "Busqué en Google y salen cosas horribles. No he dormido pensando en eso.",
+      "gesto": "Mueve la pierna sin parar."
+    },
+    {
+      "id": "esp-3",
+      "cuando": "confianza",
+      "texto": "Me tomo tres o cuatro bebidas energéticas al día para aguantar. Y casi no duermo.",
+      "gesto": "Se rasca la nuca."
+    },
+    {
+      "id": "esp-4",
+      "cuando": "riesgo",
+      "texto": "No, no he pensado en hacerme nada. Lo que me da es pánico de perder la carrera.",
+      "gesto": "Respira hondo."
+    }
+  ],
+  "preguntaPaciente": {
+    "texto": "Dígame la verdad: ¿tengo algo grave en el cerebro?",
+    "opciones": [
+      {
+        "id": "op-1",
+        "texto": "Por lo que me cuenta, hay explicaciones más probables, como el sueño y la ansiedad. La evaluación nos va a dar datos para responderle con fundamento.",
+        "tipo": "adecuada",
+        "reaccion": "Ok... datos. Eso me tranquiliza más que cualquier cosa.",
+        "porque": "Responde con base en la evidencia disponible y propone evaluar, sin minimizar ni alarmar."
+      },
+      {
+        "id": "op-2",
+        "texto": "No, usted está perfecto, no tiene nada.",
+        "tipo": "trampa",
+        "reaccion": "¿Cómo sabe, si no me ha hecho nada?",
+        "porque": "Asegurar sin evaluar no es creíble para un paciente ansioso y no le da herramientas."
+      },
+      {
+        "id": "op-3",
+        "texto": "Eso lo dirá el neurólogo.",
+        "tipo": "evasiva",
+        "reaccion": "O sea que sí puede ser algo...",
+        "porque": "Derivar la respuesta sin explicar nada aumenta la incertidumbre."
+      }
+    ]
+  }
+}
