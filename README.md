@@ -225,7 +225,7 @@ Permite preguntar cualquier cosa. La persona contesta según su carácter, su es
 - La transcripción de la revisión marca con «IA» lo que redactó.
 
 **Privacidad**
-- Está apagada hasta que cada estudiante la activa, con un aviso que nombra el servicio.
+- Está apagada hasta que cada estudiante la activa, con un aviso que nombra el servicio y el de respaldo, si lo hay. Si cambian, se le vuelve a preguntar.
 - Al activarla, lo que se escribe en la consulta y la conversación reciente se envían a ese servicio. Al pasar de la formulación al plan también se envía lo escrito en la formulación, para reconocer ideas dichas con otras palabras. No se envían nombre, notas ni resultados.
 - Si el texto parece hablar del propio estudiante, no se envía.
 
@@ -236,10 +236,15 @@ Permite preguntar cualquier cosa. La persona contesta según su carácter, su es
 | `IA_CLAVE` | sí | Clave de [Groq](https://console.groq.com/keys). Nunca llega al navegador. |
 | `IA_URL` | no | Dirección del servicio. Por defecto, Groq: `https://api.groq.com/openai/v1`. Sirve otro compatible con `chat/completions`. |
 | `IA_MODELO` | no | Por defecto `openai/gpt-oss-120b`. Si se cambia, debe admitir `response_format` con `json_schema` y `strict`. |
+| `IA_RESPALDO_CLAVE` | no | Clave de [xAI](https://console.x.ai). Con ella, xAI contesta cuando el servicio principal agota su cuota. Necesita que `IA_CLAVE` esté definida. |
+| `IA_RESPALDO_URL` | no | Por defecto, xAI: `https://api.x.ai/v1`. |
+| `IA_RESPALDO_MODELO` | no | Por defecto `grok-4.3`, sin razonamiento. |
 
-La función solo atiende peticiones de la propia página y arma ella misma las instrucciones, pero no exige inicio de sesión: quien conozca el enlace puede consumir la cuota. Pon un límite de gasto en la cuenta de Groq (solo existe en planes de pago).
+**Respaldo.** Solo se usa cuando el servicio principal responde que se agotó el límite (error 429). Si pide esperar seis segundos o menos, primero se espera y se reintenta. Los demás fallos no pasan al respaldo. xAI cobra por uso y necesita créditos en la cuenta: sin ellos rechaza las peticiones y la sesión sigue con las respuestas del caso.
 
-Groq limita cuántas peticiones y tokens acepta por minuto y por día según el plan. Cada intervención usa una o dos peticiones, y cada formulación, una. Si se llega al límite, la sesión sigue con las respuestas del caso y se avisa en pantalla. Antes de usarlo con un grupo, revisa los límites de tu cuenta.
+La función solo atiende peticiones de la propia página y arma ella misma las instrucciones, pero no exige inicio de sesión: quien conozca el enlace puede consumir la cuota. Pon un límite de gasto en la cuenta de Groq (solo existe en planes de pago). En la de xAI, usa créditos prepagados sin recarga automática.
+
+Groq limita cuántas peticiones y tokens acepta por minuto y por día según el plan. Cada intervención usa una o dos peticiones, y cada formulación, una. Si se llega al límite y no hay respaldo, la sesión sigue con las respuestas del caso y se avisa en pantalla. Antes de usarlo con un grupo, revisa los límites de tu cuenta.
 
 ### Cuidado de quien practica
 - Aviso inicial, botón de pausa con respiración guiada, y Línea 106 y 123 siempre a mano (`src/centro/Dialogos.tsx`).

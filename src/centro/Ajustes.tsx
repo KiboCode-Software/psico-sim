@@ -84,7 +84,7 @@ export function Ajustes({ className }: { className: string }) {
               type="checkbox"
               checked={ia === true && servicio !== null}
               disabled={servicio === null}
-              onChange={(e) => cambiar({ ia: e.target.checked })}
+              onChange={(e) => cambiar({ ia: e.target.checked, iaServicio: servicio })}
             />
             <span>
               {t.ajustes.ia}

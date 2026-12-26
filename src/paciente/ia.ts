@@ -28,7 +28,13 @@ export const useIA = create<IAState>((set) => ({
   consultar: () =>
     (consulta ??= fetch(RUTA)
       .then((r) => r.json())
-      .then((x: { servicio?: unknown }) => set({ servicio: typeof x.servicio === 'string' ? x.servicio : null }))
+      .then((x: { servicio?: unknown }) => {
+        const servicio = typeof x.servicio === 'string' ? x.servicio : null;
+        // Aceptó enviar lo que escribe a otro destino: hay que volver a preguntarle.
+        const { ia, iaServicio, cambiar } = useAjustes.getState();
+        if (servicio && ia && iaServicio !== servicio) cambiar({ ia: null });
+        set({ servicio });
+      })
       .catch(() => {
         // Sin función de servidor: la aplicación funciona igual, con las respuestas del caso.
         consulta = undefined;

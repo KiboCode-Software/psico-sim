@@ -167,6 +167,60 @@ describe('función de servidor', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('no', { status: 401 })));
     expect((await atender(pedir(peticion()), servicio, leer)).status).toBe(502);
   });
+
+  describe('con un servicio de respaldo', () => {
+    const conRespaldo = { ...servicio, respaldo: { clave: 'otra', url: 'https://api.x.ai/v1', modelo: 'grok-4.3' } };
+    const bien = () => new Response(JSON.stringify({ choices: [{ message: { content: '{"guion":"ninguno","dice":"Milo."}' } }] }));
+    const sinCuota = (espera: string) => new Response('', { status: 429, headers: { 'retry-after': espera } });
+    const conectar = (principal: () => Response, respaldo = bien) => {
+      const red = vi.fn(async (url: string, _x: RequestInit) => (url.startsWith('https://api.x.ai/') ? respaldo() : principal()));
+      vi.stubGlobal('fetch', red);
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      return red;
+    };
+    const destinos = (red: ReturnType<typeof conectar>) => red.mock.calls.map(([url]) => new URL(url).host);
+
+    it('nombra a los dos antes de enviar nada, y solo si el respaldo tiene clave', async () => {
+      expect(await estadoServicio(conRespaldo).json()).toEqual({ servicio: 'Groq y, si se agota su cuota, a xAI' });
+      expect(await estadoServicio({ ...servicio, respaldo: { url: 'https://api.x.ai/v1' } }).json()).toEqual({ servicio: 'Groq' });
+    });
+
+    it('no lo usa mientras el principal conteste', async () => {
+      const red = conectar(bien);
+      expect((await atender(pedir(peticion()), conRespaldo, leer)).status).toBe(200);
+      expect(destinos(red)).toEqual(['api.groq.com']);
+    });
+
+    it('contesta cuando el principal agota su cuota, cada uno con su clave y su modelo', async () => {
+      const red = conectar(() => sinCuota('864'));
+      expect(await (await atender(pedir(peticion()), conRespaldo, leer)).json()).toEqual({ guion: null, dice: 'Milo.' });
+      expect(destinos(red)).toEqual(['api.groq.com', 'api.x.ai']);
+      const [antes, despues] = red.mock.calls.map(([, x]) => ({ clave: (x.headers as Record<string, string>).authorization, ...JSON.parse(x.body as string) }));
+      expect(antes).toMatchObject({ clave: 'Bearer secreta', model: 'openai/gpt-oss-120b' });
+      expect(despues).toMatchObject({ clave: 'Bearer otra', model: 'grok-4.3', reasoning_effort: 'none' });
+      expect(despues).not.toHaveProperty('include_reasoning');
+      expect(despues.messages).toEqual(antes.messages);
+    });
+
+    it('si el límite es corto espera, y solo después lo usa', async () => {
+      let veces = 0;
+      const seRecupera = conectar(() => (veces++ ? bien() : sinCuota('0.01')));
+      expect((await atender(pedir(peticion()), conRespaldo, leer)).status).toBe(200);
+      expect(destinos(seRecupera)).toEqual(['api.groq.com', 'api.groq.com']);
+      const sigueLleno = conectar(() => sinCuota('0.01'));
+      expect((await atender(pedir(peticion()), conRespaldo, leer)).status).toBe(200);
+      expect(destinos(sigueLleno)).toEqual(['api.groq.com', 'api.groq.com', 'api.x.ai']);
+    });
+
+    it('otros fallos no gastan el respaldo, y si también falla sigue el caso', async () => {
+      const red = conectar(() => new Response('no', { status: 401 }));
+      expect((await atender(pedir(peticion()), conRespaldo, leer)).status).toBe(502);
+      expect(destinos(red)).toEqual(['api.groq.com']);
+      conectar(() => sinCuota('864'), () => new Response('sin créditos', { status: 403 }));
+      expect((await atender(pedir(peticion()), conRespaldo, leer)).status).toBe(502);
+      expect(console.error).toHaveBeenLastCalledWith('IA: xAI respondió 403');
+    });
+  });
 });
 
 describe('formulación y seguimiento en el servidor', () => {
@@ -206,6 +260,27 @@ describe('formulación y seguimiento en el servidor', () => {
     // Lo que contó la primera vez sigue siendo parte de su historia.
     expect(sistema).toContain(lucia.entrevista[0].respuesta);
     expect((await pedir(peticion({ seguimiento: { ...s.seguimiento!, rumbo: 'otro' as never } }))).status).toBe(400);
+  });
+});
+
+describe('permiso para enviar lo que escribe', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    localStorage.clear();
+  });
+  const alConsultar = async (servicio: string) => {
+    localStorage.setItem('psico-sim:ajustes', JSON.stringify({ ia: true, iaServicio: 'Groq' }));
+    vi.resetModules();
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ servicio }))));
+    const { iaActiva, useIA } = await import('@/paciente/ia');
+    const { useAjustes } = await import('@/app/ajustes');
+    await useIA.getState().consultar();
+    return { activa: iaActiva(), ia: useAjustes.getState().ia };
+  };
+
+  it('vale para el destino que se le dijo; si cambia, se le vuelve a preguntar', async () => {
+    expect(await alConsultar('Groq')).toEqual({ activa: true, ia: true });
+    expect(await alConsultar('Groq y, si se agota su cuota, a xAI')).toEqual({ activa: false, ia: null });
   });
 });
 

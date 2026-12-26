@@ -160,12 +160,19 @@ export interface Servicio {
   clave?: string;
   url?: string;
   modelo?: string;
+  /** Contesta solo cuando este agota su cuota. */
+  respaldo?: Servicio;
 }
 
 /** Groq (groq.com) por defecto. Sirve cualquier servicio compatible con «chat/completions». */
 const URL_GROQ = 'https://api.groq.com/openai/v1';
 const MODELO_GROQ = 'openai/gpt-oss-120b';
-const NOMBRES: Record<string, string> = { 'api.groq.com': 'Groq' };
+const NOMBRES: Record<string, string> = { 'api.groq.com': 'Groq', 'api.x.ai': 'xAI' };
+
+const nombreDe = (s: Servicio) => {
+  const { host } = new URL(s.url || URL_GROQ);
+  return NOMBRES[host] ?? host;
+};
 
 const ESPERA_MAX = 12_000;
 const REINTENTO_MAX = 6_000;
@@ -179,8 +186,7 @@ const json = (cuerpo: unknown, status = 200) =>
 /** Dice si hay IA configurada y a quién se le envía lo que se escribe. */
 export function estadoServicio(s: Servicio): Response {
   if (!s.clave) return json({ servicio: null });
-  const { host } = new URL(s.url || URL_GROQ);
-  return json({ servicio: NOMBRES[host] ?? host });
+  return json({ servicio: s.respaldo?.clave ? `${nombreDe(s)} y, si se agota su cuota, a ${nombreDe(s.respaldo)}` : nombreDe(s) });
 }
 
 export async function atender(
@@ -218,9 +224,8 @@ interface Pedido {
 }
 
 /** Le pide al modelo un JSON con esas propiedades, todas obligatorias. */
-async function consultar(s: Servicio, x: Pedido): Promise<unknown> {
+async function consultar(s: Servicio, x: Pedido, signal = AbortSignal.timeout(ESPERA_MAX)): Promise<unknown> {
   const modelo = s.modelo || MODELO_GROQ;
-  const signal = AbortSignal.timeout(ESPERA_MAX);
   const pedir = () =>
     fetch(`${s.url || URL_GROQ}/chat/completions`, {
       method: 'POST',
@@ -230,8 +235,9 @@ async function consultar(s: Servicio, x: Pedido): Promise<unknown> {
         model: modelo,
         temperature: x.temperatura,
         max_completion_tokens: x.tokens,
-        // Estos modelos siempre razonan: con poco basta para conversar, y contestan antes.
+        // Para conversar basta con razonar poco o nada, y contestan antes. Los de Groq siempre razonan.
         ...(modelo.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low', include_reasoning: false } : {}),
+        ...(modelo === 'grok-4.3' ? { reasoning_effort: 'none' } : {}),
         messages: [
           { role: 'system', content: x.sistema },
           { role: 'user', content: x.usuario },
@@ -253,7 +259,9 @@ async function consultar(s: Servicio, x: Pedido): Promise<unknown> {
     await new Promise((f) => setTimeout(f, espera));
     r = await pedir();
   }
-  if (!r.ok) throw new FalloServicio(`el servicio respondió ${r.status}`);
+  // Cuota agotada: contesta el respaldo, en el tiempo que quede.
+  if (r.status === 429 && s.respaldo?.clave) return consultar(s.respaldo, x, signal);
+  if (!r.ok) throw new FalloServicio(`${nombreDe(s)} respondió ${r.status}`);
   const dato = (await r.json()) as { choices?: Array<{ message?: { content?: string } }> };
   return JSON.parse(dato.choices?.[0]?.message?.content ?? '');
 }

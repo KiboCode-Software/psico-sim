@@ -386,7 +386,7 @@ test('la IA reconoce ideas de la formulación dichas con otras palabras', async 
   await page.addInitScript((x) => {
     localStorage.setItem('psico-sim:compromiso', '1');
     localStorage.setItem('psico-sim:recorrido', 'recepcion,consulta');
-    localStorage.setItem('psico-sim:ajustes', JSON.stringify({ ia: true }));
+    localStorage.setItem('psico-sim:ajustes', JSON.stringify({ ia: true, iaServicio: 'Servicio de prueba' }));
     if (!localStorage.getItem('psico-sim:v1')) localStorage.setItem('psico-sim:v1', JSON.stringify({ sesionActiva: x, historial: [] }));
   }, abierta);
   await page.goto('/#/consultorio');

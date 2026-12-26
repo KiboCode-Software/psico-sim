@@ -115,7 +115,7 @@ export function Decir({ caso, sesion, children }: { caso: Caso; sesion: SesionEs
             <strong>{t.entrevista.iaEnvia.replace('{servicio}', servicio)}</strong>
           </p>
           <div>
-            <button type="button" className="btn" onClick={() => cambiar({ ia: true })}>
+            <button type="button" className="btn" onClick={() => cambiar({ ia: true, iaServicio: servicio })}>
               {t.entrevista.iaActivar}
             </button>
             <button type="button" className="enlace" onClick={() => cambiar({ ia: false })}>
