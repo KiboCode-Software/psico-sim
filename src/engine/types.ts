@@ -1,4 +1,5 @@
 import type { NivelRiesgo } from '@/cases/schema';
+import type { Seguimiento } from '@/cases/seguimiento';
 
 export const FASES = [
   'inicio',
@@ -34,11 +35,46 @@ export interface FormulacionEstudiante {
 
 export interface Evento {
   t: number; // minuto del reloj en que ocurrió
-  tipo: 'pregunta' | 'riesgo' | 'medida' | 'fase' | 'nivel' | 'cuidado' | 'espontaneo' | 'respuesta' | 'encuadre' | 'reserva' | 'cierre';
+  tipo:
+    | 'pregunta'
+    | 'riesgo'
+    | 'medida'
+    | 'fase'
+    | 'nivel'
+    | 'cuidado'
+    | 'espontaneo'
+    | 'respuesta'
+    | 'encuadre'
+    | 'reserva'
+    | 'cierre'
+    | 'escucha' // devolver lo que se oyó, pedir que amplíe, resumir... (id: ClaseEscucha)
+    | 'tema' // pregunta fuera del guion del caso (id: tema de la biografía)
+    | 'repite'; // volvió a preguntar algo ya contestado (id: la pregunta original)
   id: string;
   /** Palabras propias del estudiante, si no usó la frase sugerida. */
   texto?: string;
+  /** Lo que contestó de verdad, cuando no es la respuesta completa del caso. */
+  dicho?: string;
+  /** Gesto con que lo dijo. Se guarda para que la transcripción sea fiel al recargar. */
+  gesto?: string;
+  /** Lo redactó la IA a partir del caso, no es el texto escrito en él. */
+  ia?: boolean;
+  /** Se dijo en la misma frase que la intervención siguiente: no tiene turno propio. */
+  unida?: boolean;
 }
+
+/** Lo que el terapeuta hace entre pregunta y pregunta. Las cinco últimas cierran a la persona. */
+export type ClaseEscucha =
+  | 'saludo'
+  | 'empatia'
+  | 'validacion'
+  | 'ampliar'
+  | 'resumen'
+  | 'minimiza'
+  | 'consejo'
+  | 'promesa'
+  | 'juicio'
+  | 'diagnostico';
 
 /** Gestos de cuidado que el terapeuta puede tener con el paciente. */
 export type Cuidado = 'agua' | 'panuelo' | 'silencio';
@@ -80,6 +116,21 @@ export interface SesionEstado {
   cierre?: 'cuidado' | 'promesa' | 'brusco' | null;
   /** Observaciones que el estudiante escribe en su libreta. */
   notasPropias?: string;
+  /**
+   * Cuánto ha contado de cada asunto: 0 contestó corto, 1 contestó completo, 2 contó el
+   * detalle que solo aparece si se siente escuchado. Ausente equivale a 1.
+   */
+  profundidad?: Record<string, number>;
+  /** Solo en las sesiones 2 y 3 de un proceso: de dónde viene y cómo llega la persona. */
+  seguimiento?: Seguimiento;
+  /** Ideas de la formulación que la IA reconoció dichas con otras palabras, con la cita que lo prueba. */
+  ideas?: Idea[];
+}
+
+export interface Idea {
+  categoria: keyof FormulacionEstudiante;
+  clave: string;
+  cita: string;
 }
 
 export function formulacionVacia(): FormulacionEstudiante {

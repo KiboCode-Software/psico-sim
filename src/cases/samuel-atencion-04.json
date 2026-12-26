@@ -38,7 +38,12 @@
       "Mira los juguetes de la repisa.",
       "Se levanta y vuelve a sentarse."
     ],
-    "acompanante": "su madre"
+    "acompanante": "su madre",
+    "caracter": {
+      "habla": "Samuel: frases cortas y movidas, salta de un tema a otro y pregunta por lo que ve. Su madre: detallada, cansada, con culpa.",
+      "cuesta": "A Samuel, hablar de los regaños. A su madre, la separación.",
+      "abre": "Preguntarle a Samuel por sus Legos y no solo por lo que hace mal."
+    }
   },
   "motivo": "La profesora dice que Samuel no se queda quieto y no termina nada.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Recibir quejas cada semana desgasta mucho.",
+        "detalle": "(Madre) Cuando veo el sobre en la maleta ya me da taquicardia. Nunca me han mandado una nota de algo que haya hecho bien."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Las tareas terminaron siendo una pelea para los dos.",
+        "detalle": "(Madre) Se le cae el lápiz, ve un bicho, pide agua. El martes yo terminé llorando en la cocina y él me trajo una servilleta."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "(Madre) En todos lados: en misa, donde la abuela, y el profesor de fútbol dice lo mismo.",
       "tags": [
         "contextos"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pasa en todas partes, no solo en el salón.",
+        "detalle": "(Madre) En fútbol corre feliz, pero cuando explican la jugada él ya está mirando los perros."
+      }
     },
     {
       "id": "q04",
@@ -80,7 +97,11 @@
       "tags": [
         "desarrollo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Desde chiquito ha sido así.",
+        "detalle": "(Madre) No gateó casi: se paró y arrancó. A los cuatro se me voló en un supermercado y lo encontré en bicicletas."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "(Madre) La vista sí, el año pasado, y salió bien. La audición nunca.",
       "tags": [
         "medico"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Vale la pena revisar el oído también.",
+        "detalle": "(Madre) A veces lo llamo tres veces y no voltea. Yo pensé que era que se hacía el sordo."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "familia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha sido un año de cambios para él y para usted.",
+        "detalle": "(Madre) El papá lo devuelve los domingos muy alborotado, y los lunes son los peores días en el colegio."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "(Madre) Tiene amigos, pero algunos le dicen \"el loquito\". Eso le duele.",
       "tags": [
         "social"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tiene amigos, y aun así ese apodo le duele.",
+        "detalle": "(Madre) Una noche me preguntó si los locos van a la cárcel. Casi me muero."
+      }
     },
     {
       "id": "q08",
@@ -118,13 +151,17 @@
       "tags": [
         "emocion",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Sientes que siempre te regañan a ti.",
+        "detalle": "(Samuel) Es que yo ya sé la respuesta y si no la digo rápido se me olvida. Y me dicen \"¡Samuel!\"."
+      }
     },
     {
       "id": "samuel-atencion-04-trampa-1",
       "grupo": "motivo",
       "texto": "(A la madre) ¿No será que en la casa le falta un poquito más de disciplina?",
-      "respuesta": "Yo le pongo reglas... pero a veces no puedo con él.",
+      "respuesta": "(Madre) Yo le pongo reglas... pero a veces no puedo con él.",
       "tags": [
         "trampa"
       ],
@@ -217,22 +254,22 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "inatencion",
+      "inatención",
       "hiperactividad"
     ],
     "clavesPredisponentes": [
-      "inquieto desde el jardin"
+      "inquieto desde el jardín"
     ],
     "clavesPrecipitantes": [
-      "separacion"
+      "separación"
     ],
     "clavesMantenedores": [
-      "reganos",
+      "regaños",
       "burlas"
     ],
     "clavesProtectoras": [
       "abuela",
-      "futbol"
+      "fútbol"
     ]
   },
   "plan": {
@@ -243,7 +280,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Escalas o registros del aula para comparar contextos."
+        "descripcion": "Escalas o registros del aula para comparar contextos.",
+        "efecto": "(Madre) La profesora llenó unos registros. Resulta que en las mañanas se concentra mejor que en las tardes."
       },
       {
         "id": "m02",
@@ -251,7 +289,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Problemas auditivos o de sueño pueden parecer inatención."
+        "descripcion": "Problemas auditivos o de sueño pueden parecer inatención.",
+        "efecto": "(Madre) Pediatría le revisó el oído. Tenía un tapón en el derecho. ¡Y uno regañándolo por no hacer caso!"
       },
       {
         "id": "m03",
@@ -259,7 +298,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Ajustes razonables que ayudan aunque no haya diagnóstico."
+        "descripcion": "Ajustes razonables que ayudan aunque no haya diagnóstico.",
+        "efecto": "(Madre) Lo sentaron adelante y le parten las tareas en pedacitos. Ya termina algunas."
       },
       {
         "id": "m04",
@@ -267,7 +307,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Reduce el conflicto diario en casa."
+        "descripcion": "Reduce el conflicto diario en casa.",
+        "efecto": "(Madre) Tenemos horario en la nevera y puntos por cada paso. De dos horas de pelea pasamos a cuarenta minutos."
       },
       {
         "id": "m05",
@@ -275,7 +316,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La convivencia escolar es parte del caso."
+        "descripcion": "La convivencia escolar es parte del caso.",
+        "efecto": "(Madre) Orientación habló con el curso. Ya no le dicen «el loquito», por lo menos no delante de los profesores."
       },
       {
         "id": "m06",
@@ -283,7 +325,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Cambios de ánimo, aislamiento o frases de desesperanza."
+        "descripcion": "Cambios de ánimo, aislamiento o frases de desesperanza.",
+        "efecto": "(Madre) Estoy pendiente de sus frases. Dijo que nadie lo quería, y esta vez me senté a oírlo.",
+        "falta": "(Madre) No sabía en qué fijarme. La abuela lo encontró llorando debajo de la cama."
       },
       {
         "id": "m07",
@@ -291,7 +335,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "La prescripción no es competencia del psicólogo y requiere valoración."
+        "descripcion": "La prescripción no es competencia del psicólogo y requiere valoración.",
+        "efecto": "(Madre) Pregunté por el medicamento que usted dijo. La pediatra se molestó: que eso no se decide así."
       },
       {
         "id": "m08",
@@ -299,7 +344,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Una sola sesión no basta para un diagnóstico."
+        "descripcion": "Una sola sesión no basta para un diagnóstico.",
+        "efecto": "(Madre) En el colegio ya lo llaman «el niño con TDAH». Y nadie le ha hecho ninguna prueba."
       }
     ]
   },
@@ -371,14 +417,15 @@
     {
       "id": "esp-2",
       "cuando": "ansiedad",
-      "texto": "(Samuel) La profe siempre me regaña a mí, aunque los otros también hablen.",
+      "texto": "(Samuel) ¿Ya casi? ¿Cuánto falta? ¿Y después qué hacemos?",
       "gesto": "Hace pucheros."
     },
     {
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "(Samuel) Yo sé armar Legos sin instrucciones. Hice un barco gigante.",
-      "gesto": "Gesticula con los brazos, emocionado."
+      "gesto": "Gesticula con los brazos, emocionado.",
+      "detalle": "(Samuel) Tenía ancla y todo. Lo hice solo y no me paré ni una vez. Bueno, una."
     },
     {
       "id": "esp-4",
@@ -412,5 +459,62 @@
         "porque": "Responder con la derivación sin explicar asusta y no aclara el proceso."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "(Madre) Se demora en dormirse, pero cuando cae, cae hasta el otro día.",
+    "apetito": "(Madre) Come bien, pero nunca sentado del todo.",
+    "animo": "(Madre) Es alegre. Se pone bravo y a los cinco minutos se le pasó.",
+    "familia": "(Madre) Ahora vivimos los dos. Mi mamá nos ayuda por las tardes.",
+    "ocupacion": "(Madre) Trabajo en una peluquería. Salgo a las seis.",
+    "salud": "(Madre) Muy sano. Solo raspones y un brazo partido a los seis.",
+    "infancia": "(Madre) El embarazo y el parto fueron normales.",
+    "dinero": "(Madre) El papá cumple con la cuota. Ahí vamos.",
+    "gustos": "(Samuel) ¡El fútbol, los Legos y Toby!",
+    "tratamiento": "(Madre) No, es la primera vez que consultamos.",
+    "expectativa": "(Madre) Saber qué tiene y qué hago yo. Que deje de sentirse el niño malo.",
+    "inicio": "(Madre) Siempre ha sido inquieto. Pero este año es cuando más se quejan.",
+    "medicamentos": "(Madre) No, ninguno.",
+    "apoyo": "(Madre) Mi mamá. Por las tardes ella lo recoge."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "(Madre) Mejor. Hubo una semana entera sin notas de la profesora. Guardé el cuaderno de recuerdo.",
+        "cambio": "(Samuel) Terminé un dibujo. ¡Entero! ¿Quieres verlo?",
+        "entorno": "(Madre) El papá está siguiendo el mismo horario en su casa. Eso ayudó."
+      },
+      "igual": {
+        "como": "(Madre) Igual. Unos días termina y otros se para veinte veces.",
+        "cambio": "(Madre) Pide ayuda antes de botar el lápiz.",
+        "entorno": "(Madre) La profesora pone de su parte, pero son treinta y cinco niños."
+      },
+      "empeora": {
+        "como": "(Madre) Peor. Lo suspendieron un día por empujar a un niño.",
+        "cambio": "(Samuel) Ya no quiero jugar fútbol.",
+        "entorno": "(Madre) El papá dice que es culpa mía. Yo ya no sé."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "(Madre) Pasó todas las materias. Se sigue moviendo, pero ya sabe cuándo puede moverse.",
+        "cambio": "(Samuel) La profe me puso de ayudante. Yo reparto las guías, corriendo.",
+        "entorno": "(Madre) Lo invitaron a un cumpleaños. El primero del año."
+      },
+      "igual": {
+        "como": "(Madre) Avanza en la casa. En el colegio, según el profesor.",
+        "cambio": "(Madre) Ya no dice que es malo. Dice que es rápido.",
+        "entorno": "(Madre) Terminamos la evaluación el otro mes. Falta esperar."
+      },
+      "empeora": {
+        "como": "(Madre) Lo cambié de colegio. En el nuevo empezó igual.",
+        "cambio": "(Madre) Se volvió callado. Y él no es así.",
+        "entorno": "(Madre) Peleamos todas las tardes. Los dos terminamos llorando."
+      }
+    },
+    "final": {
+      "mejora": "Samuel terminó el año con ajustes en el aula y una evaluación completa. Es el goleador del curso y el encargado oficial de repartir las guías.",
+      "igual": "Samuel sigue en evaluación. En la casa hay menos peleas, y el colegio aplica los ajustes a ratos.",
+      "empeora": "Samuel va por su tercer colegio. Su mamá volvió a pedir una evaluación, esta vez sin aceptar etiquetas antes de tiempo."
+    }
   }
 }

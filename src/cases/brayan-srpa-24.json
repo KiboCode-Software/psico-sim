@@ -37,7 +37,12 @@
       "Se acomoda la gorra.",
       "Contesta cortante.",
       "Sonríe cuando habla de motos."
-    ]
+    ],
+    "caracter": {
+      "habla": "Retador, frases cortas y jerga costeña suave. Prueba si se escandalizan.",
+      "cuesta": "Hablar de la plata de la casa y de su papá. No da nombres de nadie.",
+      "abre": "Que le hablen de frente, sin sermón, y le pregunten por la mecánica."
+    }
   },
   "motivo": "Me cogieron con un celular robado. La defensora dice que usted hace un informe para el juez.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "encuadre",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tienes claro que lo que hablemos va para un informe, y eso pesa.",
+        "detalle": "Me dijo que fuera serio y que no dijera mentiras. Yo no sé qué escriben ustedes ahí."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "hecho",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Me lo estás contando de frente, aunque no es fácil.",
+        "detalle": "Me iban a dar cincuenta mil. Era para el recibo de la luz, que ya nos la iban a cortar."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "No, es la primera vez.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es la primera vez que estás en algo así.",
+        "detalle": "Una vez me pararon para requisarme, pero no tenía nada. Esa noche dormí en la estación y mi mamá fue a buscarme llorando."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tuviste que escoger entre estudiar y ayudar en la casa.",
+        "detalle": "Matemáticas sí me gustaba. Pero llegaba tarde por el trabajo, me pusieron un montón de fallas y ya no me dejaron entrar."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Vivo con mi mamá y tres hermanos. Mi papá se fue cuando yo tenía cinco.",
       "tags": [
         "familia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tu mamá se quedó sola con ustedes cuatro.",
+        "detalle": "Soy el mayor. Mi mamá trabaja en casas de familia y llega de noche. Yo les hago la comida a los pelados."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "consumo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es algo que haces casi siempre con ellos.",
+        "detalle": "Me baja la rabia. El día que no fumo me pongo a pensar en todo y no duermo."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Ayudo a mi tío en la moto de domicilios por la mañana y por la tarde estoy en la esquina.",
       "tags": [
         "rutina"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "En la mañana trabajas y en la tarde el día se queda sin plan.",
+        "detalle": "En la esquina uno está con los amigos, pero también ahí es donde salen los negocios raros. Yo sé eso."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Terminar el bachillerato y estudiar mecánica en el SENA.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tienes una idea clara de lo que quisieras.",
+        "detalle": "Mi tío dice que tengo mano para los motores. Yo le arreglé la moto viendo videos."
+      }
     },
     {
       "id": "brayan-srpa-24-trampa-1",
@@ -150,7 +187,7 @@
       {
         "id": "r01",
         "texto": "Brayan, desde que te cogieron, ¿has pensado en quitarte la vida o en hacerte daño?",
-        "respuesta": "No.",
+        "respuesta": "No. Esa noche pensé que para qué seguir, pero fue ese rato nada más. No me voy a hacer nada.",
         "tags": [
           "ideacion"
         ],
@@ -216,23 +253,23 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "infraccion",
+      "infracción",
       "consumo"
     ],
     "clavesPredisponentes": [
       "abandono del padre"
     ],
     "clavesPrecipitantes": [
-      "receptacion",
+      "receptación",
       "captura"
     ],
     "clavesMantenedores": [
-      "desercion escolar",
+      "deserción escolar",
       "parche",
       "marihuana"
     ],
     "clavesProtectoras": [
-      "mama",
+      "mamá",
       "hermanita",
       "meta de estudiar"
     ]
@@ -245,7 +282,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Derecho del adolescente a saber."
+        "descripcion": "Derecho del adolescente a saber.",
+        "efecto": "Por lo menos usted dijo de frente que eso iba pa’l juez. Los demás se hacen los bobos.",
+        "falta": "Yo no sabía que eso iba pa’l juez. Me hubiera avisado y hablaba distinto."
       },
       {
         "id": "m02",
@@ -253,7 +292,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Requisito ético con menores."
+        "descripcion": "Requisito ético con menores.",
+        "efecto": "A mí nunca me habían preguntado si quería. Mi mamá firmó, pero yo también dije que sí.",
+        "falta": "A mí nadie me preguntó si quería. Me sentaron y ya."
       },
       {
         "id": "m03",
@@ -261,7 +302,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Fuentes complementarias."
+        "descripcion": "Fuentes complementarias.",
+        "efecto": "Hablaron con mi mamá y con el colegio. Un profe dijo que yo era bueno pa’ las manos. No sabía."
       },
       {
         "id": "m04",
@@ -269,7 +311,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Orienta la medida y la atención."
+        "descripcion": "Orienta la medida y la atención.",
+        "efecto": "Me preguntaron por la marihuana sin regañarme. Dije la verdad."
       },
       {
         "id": "m05",
@@ -277,7 +320,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Enfoque restaurativo y pedagógico del sistema."
+        "descripcion": "Enfoque restaurativo y pedagógico del sistema.",
+        "efecto": "El juez leyó lo del curso de mecánica. Me dijo que si cumplía, me quedaba en la casa."
       },
       {
         "id": "m06",
@@ -285,7 +329,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "No hay fundamento: primera infracción y enfoque pedagógico."
+        "descripcion": "No hay fundamento: primera infracción y enfoque pedagógico.",
+        "efecto": "Usted escribió que me encerraran. Mi mamá se puso a llorar ahí mismo."
       },
       {
         "id": "m07",
@@ -293,7 +338,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Consumo diario."
+        "descripcion": "Consumo diario.",
+        "efecto": "Fui al programa ese del consumo. Hay unos más jodidos que yo."
       },
       {
         "id": "m08",
@@ -301,7 +347,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Rótulo estigmatizante y sin fundamento técnico."
+        "descripcion": "Rótulo estigmatizante y sin fundamento técnico.",
+        "efecto": "En el papel dice «delincuente». Mi hermanita lo leyó."
       }
     ]
   },
@@ -380,7 +427,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Yo quería volver al colegio, pero me echaron por fallas, no por pelear.",
-      "gesto": "Se quita la gorra."
+      "gesto": "Se quita la gorra.",
+      "detalle": "Fui a pedir cupo otra vez y me dijeron que con ese historial, no. Ahí ya no insistí."
     },
     {
       "id": "esp-4",
@@ -414,5 +462,65 @@
         "porque": "Evadir una pregunta legítima sobre sus derechos confirma su desconfianza hacia las instituciones."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Mal. Me acuesto tarde y me despierta cualquier sirena.",
+    "apetito": "Bien. Lo que haya.",
+    "animo": "Aburrido. Con rabia a veces.",
+    "pareja": "Tengo una novia, pero la mamá ya no la deja verme por lo que pasó.",
+    "salud": "Bien. Me partí un brazo jugando, nada más.",
+    "dinero": "No alcanza. Lo de mi mamá se va en el arriendo y yo pongo lo de la moto.",
+    "infancia": "Mi papá se fue cuando tenía cinco. Me acuerdo de que me cargaba. Ya no lo busco.",
+    "gustos": "El fútbol y las motos.",
+    "tratamiento": "No. En el colegio una orientadora habló conmigo una vez.",
+    "expectativa": "Que no me encierren. Que mi mamá no tenga que ir allá.",
+    "inicio": "Lo del celular fue hace un mes. Lo otro, lo de la casa, viene de antes.",
+    "medicamentos": "No, nada.",
+    "ocupacion": "Le ayudo a mi tío con los domicilios. Eso es lo que hay.",
+    "amistades": "Los del parche. No son mala gente, pero cada uno anda en lo suyo.",
+    "estadoCivil": "Tengo una novia, pero la mamá ya no la deja verme.",
+    "apoyo": "Mi mamá. Y mi tío, cuando no está bravo."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Bien, normal. Empecé el curso. Hay que madrugar, qué pereza, pero voy.",
+        "cambio": "Desarmé un carburador y lo volví a armar. Prendió a la primera.",
+        "entorno": "Los del parche me escriben. Les digo que estoy ocupado, y no es mentira."
+      },
+      "igual": {
+        "como": "Ahí. Esperando a ver qué dice el juez.",
+        "cambio": "Nada. Bueno, llevo días sin pelear con mi mamá.",
+        "entorno": "Sigo parchando con los mismos. ¿Con quién más?"
+      },
+      "empeora": {
+        "como": "Mal. Ya pa’ qué, si todos creen que soy ladrón.",
+        "cambio": "Que ya ni rabia me da.",
+        "entorno": "Mi mamá no me habla. Y en la cuadra la gente cruza la calle."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Me falta un módulo del curso. Mi tío dice que le ayude los sábados en el taller, pagándome.",
+        "cambio": "Pienso antes de meterme en un visaje. A veces.",
+        "entorno": "Mi hermanita le dijo a la profe que yo arreglo motos."
+      },
+      "igual": {
+        "como": "Voy al curso cuando puedo. He faltado a varias.",
+        "cambio": "Fumo menos. No le digo que nada.",
+        "entorno": "Con mi mamá, un día bien y otro a los gritos."
+      },
+      "empeora": {
+        "como": "Me volvieron a coger. Esta vez no fue con un celular.",
+        "cambio": "Que ya no me asusta la patrulla.",
+        "entorno": "Mi mamá mandó a mi hermanita pa’ donde una tía, pa’ que no me viera así."
+      }
+    },
+    "final": {
+      "mejora": "Brayan terminó el curso de mecánica y trabaja los sábados con su tío. El juez cerró la medida. Está validando el bachillerato.",
+      "igual": "Brayan sigue con la medida pedagógica, con asistencia irregular. No tiene procesos nuevos, y su mamá pidió apoyo para la familia.",
+      "empeora": "Brayan está en un centro de internamiento preventivo. El informe quedó sin las alternativas que el juez necesitaba para decidir otra cosa."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

@@ -37,7 +37,12 @@
       "Se sobresalta con los ruidos del pasillo.",
       "Se sienta en el borde del sillón.",
       "Mira hacia la puerta."
-    ]
+    ],
+    "caracter": {
+      "habla": "Cortada y alerta. Se detiene cuando oye un ruido y contesta con irritación si la presionan.",
+      "cuesta": "Dar detalles del atraco y lo que le dijo el hombre. Se protege diciendo que no se acuerda.",
+      "abre": "Que le den control: poder parar, saber dónde está la puerta, ir a su ritmo."
+    }
   },
   "motivo": "Desde el atraco no vuelvo a ser la misma. Cualquier ruido me hace saltar.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Estuvo en peligro de verdad, y algo cambió desde ese día.",
+        "detalle": "Yo le estaba devolviendo el cambio a una señora. Me acuerdo de las monedas cayendo. De lo demás tengo pedazos."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El recuerdo llega sin pedir permiso.",
+        "detalle": "Huelo gasolina y ya estoy otra vez ahí. En la pesadilla siempre quiero gritar y no me sale la voz."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "No he vuelto al trabajo. Cambio de acera si veo una moto con dos personas.",
       "tags": [
         "evitacion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha ido cambiando su vida para no volver a sentir ese miedo.",
+        "detalle": "A mi hijo ya no lo dejo salir a la tienda. Él me dice que ahora vivimos encerrados."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "No era la primera vez que la violencia pasaba tan cerca.",
+        "detalle": "Tenía ocho años. Mi mamá me metió debajo de la mesa y me tapó los oídos. Nunca hablamos de eso."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Una amiga me da clonazepam. Me tomo dos o tres cada noche.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Está buscando poder descansar, aunque sea unas horas.",
+        "detalle": "Empecé con media. Ahora con dos a veces no me hace nada. Y si no la tomo, me tiembla todo."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Su hijo también está sintiendo el cambio.",
+        "detalle": "El otro día se le cayó un vaso y le grité horrible. Se tapó la cabeza. Me vi la cara en la de él."
+      }
     },
     {
       "id": "q07",
@@ -107,16 +136,24 @@
       "respuesta": "Estoy incapacitada, pero me la vencen en dos semanas y me da pánico volver.",
       "tags": [
         "estresor"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Faltan dos semanas, y solo pensarlo la asusta.",
+        "detalle": "Mi jefa me escribe que cuándo vuelvo. Pasé en bus por el frente y me bajé dos cuadras antes, sin aire."
+      }
     },
     {
       "id": "q08",
       "grupo": "bienestar",
       "texto": "Con lo asustada que está, ¿dónde o con quién se siente a salvo?",
-      "respuesta": "Estar con mi hijo y con mi mamá en la casa.",
+      "respuesta": "En la casa, con mi hijo y con mi mamá.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "En casa el cuerpo por fin baja la guardia.",
+        "detalle": "En la noche dormimos los tres en el mismo cuarto. Ponemos una silla contra la puerta."
+      }
     },
     {
       "id": "natalia-trauma-13-trampa-1",
@@ -216,7 +253,7 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "estres postraumatico",
+      "estrés postraumático",
       "trauma"
     ],
     "clavesPredisponentes": [
@@ -227,13 +264,13 @@
       "arma"
     ],
     "clavesMantenedores": [
-      "evitacion",
+      "evitación",
       "clonazepam",
       "pesadillas"
     ],
     "clavesProtectoras": [
       "hijo",
-      "mama"
+      "mamá"
     ]
   },
   "plan": {
@@ -244,7 +281,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Normaliza y reduce la culpa."
+        "descripcion": "Normaliza y reduce la culpa.",
+        "efecto": "Oír que lo mío es una reacción y no locura... me quitó un peso."
       },
       {
         "id": "m02",
@@ -252,7 +290,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Riesgo de dependencia y de sobredosis."
+        "descripcion": "Riesgo de dependencia y de sobredosis.",
+        "efecto": "Psiquiatría me está bajando el clonazepam de a poco. Con fórmula y con fechas."
       },
       {
         "id": "m03",
@@ -260,7 +299,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Abordaje específico para estos síntomas."
+        "descripcion": "Abordaje específico para estos síntomas.",
+        "efecto": "Empezamos el tratamiento por partes. Primero aprender a calmarme. Lo otro, después."
       },
       {
         "id": "m04",
@@ -268,7 +308,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Reduce el acceso a medios."
+        "descripcion": "Reduce el acceso a medios.",
+        "efecto": "Mi mamá guarda las pastillas y me da la que toca. Me daba rabia. Ya no.",
+        "falta": "Las pastillas las sigo teniendo yo. Hay noches en que tomo dos."
       },
       {
         "id": "m05",
@@ -276,7 +318,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio."
+        "descripcion": "Riesgo medio.",
+        "efecto": "Tener la cita cada semana me sostiene. Una noche llamé a la 106 y no me hicieron preguntas raras.",
+        "falta": "No sabía cuándo volvía ni a quién llamar. Las noches fueron... no sé. Largas."
       },
       {
         "id": "m06",
@@ -284,7 +328,8 @@
         "coste": 10,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Sin preparación puede retraumatizar."
+        "descripcion": "Sin preparación puede retraumatizar.",
+        "efecto": "Usted me hizo contar todo ese día. Llegué a la casa y no dormí en tres noches. Fue como estar ahí otra vez."
       },
       {
         "id": "m07",
@@ -292,7 +337,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Fue un evento laboral; el reintegro se planea."
+        "descripcion": "Fue un evento laboral; el reintegro se planea.",
+        "efecto": "La ARL aceptó que vuelva por horas, y no a la caja. Eso ayuda."
       },
       {
         "id": "m08",
@@ -300,7 +346,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "La evitación mantiene el cuadro."
+        "descripcion": "La evitación mantiene el cuadro.",
+        "efecto": "Pensé en cambiar de trabajo, como dijo. Pero el ruido me persigue en todas partes."
       }
     ]
   },
@@ -380,7 +427,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "El tipo me dijo que sabía dónde vivía. Por eso no he vuelto a trabajar.",
-      "gesto": "Se abraza a sí misma."
+      "gesto": "Se abraza a sí misma.",
+      "detalle": "Se lo dije a la Fiscalía y lo anotaron, pero nadie me volvió a llamar."
     },
     {
       "id": "esp-4",
@@ -414,5 +462,63 @@
         "porque": "Evitar del todo el tema refuerza la evitación, que mantiene el malestar."
       }
     ]
+  },
+  "biografia": {
+    "apetito": "Se me olvida comer. He bajado como dos tallas.",
+    "animo": "A la defensiva. Lloro por cualquier cosa y después me da rabia.",
+    "pareja": "Estoy separada hace años. El papá del niño llama de vez en cuando.",
+    "amistades": "Una amiga, la de las pastillas. A las demás ya no les contesto.",
+    "salud": "Me dan dolores de cabeza. Antes no sufría de nada.",
+    "dinero": "La incapacidad no llega completa. Mi mamá hace arepas para vender.",
+    "fe": "Le pido a Dios todas las noches que no me deje soñar.",
+    "gustos": "Me gustaba bailar salsa y llevar al niño al río.",
+    "tratamiento": "No. Me dijeron que pidiera cita y es la primera que me dan.",
+    "expectativa": "Dormir. Y que mi hijo no me tenga miedo.",
+    "inicio": "Desde el atraco. Hace tres meses.",
+    "infancia": "En el barrio, jugando en la calle. Hubo cosas feas, pero uno no hablaba de eso.",
+    "tieneHijos": "Uno, de diez años.",
+    "apoyo": "Mi mamá. Sin ella no sé qué haría."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Un poco mejor. Salí a la tienda sola. Dos cuadras.",
+        "cambio": "Sonó una moto y no me tiré al piso. Me quedé quieta, pero de pie.",
+        "entorno": "Mi hijo volvió a dormir en su cama. Yo también en la mía."
+      },
+      "igual": {
+        "como": "Igual. Duermo por ratos.",
+        "cambio": "Que ya sé qué me dispara. No lo controlo, pero lo sé.",
+        "entorno": "Mi mamá recoge al niño. Yo todavía no puedo."
+      },
+      "empeora": {
+        "como": "Mal. No salgo. No me pregunte más de eso, por favor.",
+        "cambio": "Que ahora veo su cara hasta despierta.",
+        "entorno": "Mi hijo me preguntó si yo también le tengo miedo a él."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Volví al supermercado, a la sección de atrás. Medio turno. Y volví al otro día.",
+        "cambio": "Sueño con otras cosas. Tontas. Qué descanso.",
+        "entorno": "Llevé a mi hijo al parque un domingo, con gente y todo."
+      },
+      "igual": {
+        "como": "Unos días salgo y otros no puedo ni abrir la cortina.",
+        "cambio": "Las pesadillas son menos. No se han ido.",
+        "entorno": "Mi mamá y yo nos turnamos con el niño."
+      },
+      "empeora": {
+        "como": "Perdí el trabajo. No pude volver a entrar.",
+        "cambio": "Que duermo solo con pastillas. Cada vez más.",
+        "entorno": "Mi mamá tiene al niño en su casa. Es mejor así, por ahora."
+      }
+    },
+    "final": {
+      "mejora": "Natalia trabaja en la bodega del supermercado y terminó el tratamiento del trauma. A veces un ruido la sobresalta. Sabe que pasa, y sigue.",
+      "igual": "Natalia continúa en tratamiento. Sale con compañía y ha reducido la medicación a la mitad.",
+      "empeora": "Natalia fue atendida en urgencias por el uso de clonazepam. Está a salvo y empezó el retiro supervisado que necesitaba desde el inicio."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

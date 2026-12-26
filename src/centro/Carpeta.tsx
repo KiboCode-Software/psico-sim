@@ -1,12 +1,25 @@
 import type { Caso } from '@/cases/schema';
 import { motivoCita } from '@/paciente/encuadre';
 import { fotosPaciente } from '@/paciente/fotos';
+import type { SesionEstado } from '@/engine/types';
 import { t } from '@/i18n';
+import { numeroDe } from '@/scoring/proceso';
 import { Nivel } from './ExpedienteCard';
 import { Modal } from './Dialogos';
 
 /** La carpeta del paciente, abierta en las manos: se lee antes de llamarlo. */
-export function Carpeta({ caso, mejor, alCerrar, alLlamar }: { caso: Caso; /** Tu mejor nota con este paciente. */ mejor?: number; alCerrar: () => void; alLlamar: () => void }) {
+interface Props {
+  caso: Caso;
+  /** Tu mejor nota con este paciente. */
+  mejor?: number;
+  /** Última sesión de un proceso que no ha terminado. */
+  previa: SesionEstado | null;
+  alCerrar: () => void;
+  /** Con `previa`, sigue el proceso; sin ella, empieza de cero. */
+  alLlamar: (previa?: string) => void;
+}
+
+export function Carpeta({ caso, mejor, previa, alCerrar, alLlamar }: Props) {
   const { ficha, paciente } = caso;
   const foto = fotosPaciente(caso).neutral;
   return (
@@ -40,8 +53,13 @@ export function Carpeta({ caso, mejor, alCerrar, alLlamar }: { caso: Caso; /** T
         </p>
       )}
       <div className="btn-row">
-        <button type="button" className="btn primary" onClick={alLlamar}>
-          {t.centro.recepcion.llamar.replace('{nombre}', paciente.nombre)}
+        {previa && (
+          <button type="button" className="btn primary" onClick={() => alLlamar(previa.sesionId)}>
+            {t.proceso.continuar.replace('{n}', String(numeroDe(previa) + 1))}
+          </button>
+        )}
+        <button type="button" className={`btn${previa ? '' : ' primary'}`} onClick={() => alLlamar()}>
+          {previa ? t.proceso.deNuevo : t.centro.recepcion.llamar.replace('{nombre}', paciente.nombre)}
         </button>
         <button type="button" className="btn" onClick={alCerrar}>
           {t.centro.recepcion.ahoraNo}

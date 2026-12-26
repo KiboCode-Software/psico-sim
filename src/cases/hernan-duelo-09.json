@@ -38,7 +38,12 @@
       "Se aclara la garganta.",
       "Mira por la ventana."
     ],
-    "acompanante": "su hija"
+    "acompanante": "su hija",
+    "caracter": {
+      "habla": "Pocas palabras, tono seco, dichos de taxista. Nombra a Gloria en presente y se corrige.",
+      "cuesta": "Hablar del trago y de la culpa. Dice que los hombres se aguantan.",
+      "abre": "Preguntarle por Gloria: cómo era, qué hacían juntos."
+    }
   },
   "motivo": "Mi hija me trajo. Desde que murió Gloria no le encuentro sentido a nada.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Con Gloria se fue lo que le daba sentido a sus días.",
+        "detalle": "Nos conocimos en un bus a Tunja. Yo le cedí el puesto. Todavía pongo dos platos en la mesa y me toca guardar uno."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "rutina",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Mientras maneja no tiene que llegar a la casa vacía.",
+        "detalle": "A veces parqueo a dos cuadras y me quedo en el carro. Una hora, dos. Mirando la ventana apagada."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "Antes solo en fiestas. Ahora casi media botella cada noche.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El trago se volvió la forma de poder dormir.",
+        "detalle": "Una noche se me acabó y salí a buscar a las dos de la mañana. Ahí me dije que algo no andaba bien."
+      }
     },
     {
       "id": "q04",
@@ -80,7 +97,11 @@
       "tags": [
         "duelo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La cuidó hasta el final, y aun así se pregunta si pudo hacer más.",
+        "detalle": "La última noche me dijo que me acostara un rato. Me dormí. Cuando desperté, ya se había ido. No me lo perdono."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "A mi papá, hace muchos años. Ahí sí lloré; ahora no me salen las lágrimas.",
       "tags": [
         "historia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Esta vez el dolor se quedó por dentro.",
+        "detalle": "En el entierro todos lloraban y yo mirando el piso. Mi cuñada me dijo que parecía que no me importara."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Lo buscan, pero hoy la compañía también cansa.",
+        "detalle": "Los muchachos del parqueadero hablan de sus señoras. Yo me quedo sin saber dónde poner los ojos."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "La semana pasada casi choco por quedarme dormido.",
       "tags": [
         "riesgo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ese susto pudo haber sido muy grave.",
+        "detalle": "Llevaba una señora con un bebé. Ella gritó y yo frené. Le devolví la plata y me temblaban las piernas."
+      }
     },
     {
       "id": "q08",
@@ -117,7 +150,11 @@
       "respuesta": "Ir con Gloria a misa y al pueblo de ella, en Boyacá.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Había una vida entera compartida en esos paseos.",
+        "detalle": "Ella cantaba en el carro todo el camino, desafinada. Desde que murió no prendo el radio."
+      }
     },
     {
       "id": "hernan-duelo-09-trampa-1",
@@ -136,7 +173,7 @@
       "id": "hernan-duelo-09-trampa-2",
       "grupo": "contexto",
       "texto": "Ya van varios meses. ¿No cree que es momento de pasar la página?",
-      "respuesta": "No es un libro, doctora. Fueron treinta años.",
+      "respuesta": "No es un libro. Fueron treinta años.",
       "tags": [
         "trampa"
       ],
@@ -196,7 +233,7 @@
       {
         "id": "r06",
         "texto": "Con todo lo que ha perdido, ¿qué lo ha mantenido en pie?",
-        "respuesta": "Mi hija y mi nieto, que nace en marzo.",
+        "respuesta": "Mi hija y mi nieto, que está por nacer.",
         "tags": [
           "protectores"
         ],
@@ -218,10 +255,10 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "duelo",
-      "ideacion pasiva"
+      "ideación pasiva"
     ],
     "clavesPredisponentes": [
-      "perdida del padre"
+      "pérdida del padre"
     ],
     "clavesPrecipitantes": [
       "muerte de la esposa"
@@ -244,7 +281,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La culpa del cuidador es frecuente y se trabaja."
+        "descripcion": "La culpa del cuidador es frecuente y se trabaja.",
+        "efecto": "Hablar de la culpa me aflojó algo. No se la quita uno, pero pesa distinto."
       },
       {
         "id": "m02",
@@ -252,7 +290,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "El consumo diario es un riesgo en sí mismo."
+        "descripcion": "El consumo diario es un riesgo en sí mismo.",
+        "efecto": "El médico me dijo cómo tengo el hígado. Me asusté. Estoy tomando menos."
       },
       {
         "id": "m03",
@@ -260,7 +299,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Reduce el acceso a medios."
+        "descripcion": "Reduce el acceso a medios.",
+        "efecto": "Mi hija y yo sacamos los remedios de Gloria. Lloramos los dos. Ya no están en el cuarto.",
+        "falta": "Los remedios de Gloria siguen en el cuarto. No soy capaz de sacarlos."
       },
       {
         "id": "m04",
@@ -268,7 +309,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio: seguimiento cercano."
+        "descripcion": "Riesgo medio: seguimiento cercano.",
+        "efecto": "Tenía la cita cada semana y el número ese en la guantera. Eso amarra.",
+        "falta": "Quedé suelto, sin cita ni número. Las noches se hicieron largas."
       },
       {
         "id": "m05",
@@ -276,7 +319,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Casi tuvo un accidente por somnolencia."
+        "descripcion": "Casi tuvo un accidente por somnolencia.",
+        "efecto": "Dejé el turno de la noche. Gano menos, pero no me duermo en el semáforo."
       },
       {
         "id": "m06",
@@ -284,7 +328,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Invalida el duelo y rompe la alianza."
+        "descripcion": "Invalida el duelo y rompe la alianza.",
+        "efecto": "Usted dijo que ya eran seis meses. No le conté más a nadie. Para qué."
       },
       {
         "id": "m07",
@@ -292,7 +337,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Red con personas que viven algo similar."
+        "descripcion": "Red con personas que viven algo similar.",
+        "efecto": "Fui al grupo. Hay un señor que también perdió a la señora. No hablamos mucho; con saber basta."
       },
       {
         "id": "m08",
@@ -300,7 +346,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "El riesgo medio requiere seguimiento."
+        "descripcion": "El riesgo medio requiere seguimiento.",
+        "efecto": "Como me dieron de alta, pensé que ya no tenía derecho a sentirme así."
       }
     ]
   },
@@ -380,7 +427,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Guardé las pastillas que le daban a ella para el dolor. No sé por qué no las he botado.",
-      "gesto": "Se pasa la mano por la cara."
+      "gesto": "Se pasa la mano por la cara.",
+      "detalle": "Están en la mesita de ella, tal como las dejó. Mi hija me ofreció botarlas y le dije que después."
     },
     {
       "id": "esp-4",
@@ -410,9 +458,68 @@
         "id": "op-3",
         "texto": "Eso no es relevante ahora.",
         "tipo": "evasiva",
-        "reaccion": "Perdón. No quería incomodarla.",
+        "reaccion": "Perdón. No quería incomodar.",
         "porque": "Suena frío y lo hace sentir que preguntó algo indebido; daña la alianza."
       }
     ]
+  },
+  "biografia": {
+    "apetito": "Un pan, un caldo por ahí en la calle. En la casa no cocino.",
+    "animo": "Apagado. Como si estuviera viendo la vida por una ventana.",
+    "pareja": "Gloria fue la única. Treinta años de casados.",
+    "hijos": "Una sola, Carolina. Está esperando bebé.",
+    "salud": "El azúcar un poco alta. Hace rato no voy a control.",
+    "infancia": "De campo, en Boyacá. Mi papá era de pocas palabras. Yo salí igual.",
+    "dinero": "Con el taxi me sostengo. El trago ya me está saliendo caro.",
+    "fe": "Íbamos a misa los dos. No he vuelto. Estoy bravo con Dios, creo.",
+    "amistades": "Los del parqueadero son buena gente. Yo soy el que no contesta.",
+    "tratamiento": "No. Eso yo lo veía como para otra gente.",
+    "expectativa": "No sé qué se puede hacer con esto. Mi hija dice que hablar ayuda.",
+    "inicio": "Desde que ella murió. Hace seis meses.",
+    "medicamentos": "Yo, ninguno. Me mandaron algo para el azúcar y no lo reclamé.",
+    "convive": "Solo. Desde que ella murió.",
+    "gustos": "Me gustaba salir con Gloria en el carro. Yo solo no sé qué hacer."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Ahí. Dormí tres noches sin tomarme nada. Tres.",
+        "cambio": "Le hablo a la foto de Gloria y ya no me da rabia.",
+        "entorno": "Mi hija me lleva al control del embarazo. Oí el corazón del niño."
+      },
+      "igual": {
+        "como": "Lo mismo. Taxi, casa, trago.",
+        "cambio": "Nada. Bueno, lavé las cortinas. Eso lo hacía ella.",
+        "entorno": "Mi hija llama. Le digo que bien."
+      },
+      "empeora": {
+        "como": "Peor. Las noches no se acaban. Tomo para que se acaben.",
+        "cambio": "Que la casa ya ni huele a ella.",
+        "entorno": "Choqué el taxi. Nada grave. Mi hija no lo sabe."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Nació el nieto. Se llama Germán, por Gloria: la misma inicial. Ideas de mi hija.",
+        "cambio": "Que me río y no pido perdón por reírme.",
+        "entorno": "Los domingos cocino yo. Me queda salado, pero comen."
+      },
+      "igual": {
+        "como": "Voy y vengo. Hay semanas sin trago y semanas que no.",
+        "cambio": "Que ya digo «murió». Antes decía «se fue».",
+        "entorno": "Mi hija está con el bebé. Yo no quiero estorbar."
+      },
+      "empeora": {
+        "como": "Vendí el taxi. No tenía cabeza para manejar.",
+        "cambio": "No sé. Todo se siente lejos.",
+        "entorno": "Conozco poco al niño. No me gusta que me vea tomado."
+      }
+    },
+    "final": {
+      "mejora": "Hernán maneja de día y cuida a su nieto los miércoles. Sigue yendo al grupo de duelo; ahora recibe él a los que llegan nuevos.",
+      "igual": "Hernán bebe menos y sigue en control. Extraña a Gloria todos los días y tiene a quién decírselo.",
+      "empeora": "Hernán estuvo hospitalizado por el alcohol. Su hija lo encontró a tiempo. Está en tratamiento, y esta vez hay un plan de seguridad con la familia."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

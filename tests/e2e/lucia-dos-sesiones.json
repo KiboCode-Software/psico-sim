@@ -1,0 +1,402 @@
+[
+ {
+  "sesionId": "4008fd57-4764-42e4-9ef7-05d0db49b202",
+  "casoId": "lucia-ansiedad-01",
+  "reloj": 27,
+  "fase": "revision",
+  "preguntasHechas": [
+   "q01",
+   "q02",
+   "q03",
+   "q04",
+   "q05",
+   "q06",
+   "q07",
+   "q08"
+  ],
+  "riesgoRespuestas": {
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true,
+   "r05": true,
+   "r06": true
+  },
+  "nivelElegido": "medio",
+  "formulacion": {
+   "problema": "preocupación, insomnio, ansiedad",
+   "predisponentes": "episodio previo, tendencia a rumiar",
+   "precipitantes": "cambio de trabajo, carga de trabajo",
+   "mantenedores": "evitación, rumiación, revisar correos",
+   "protectores": "pareja"
+  },
+  "planElegido": [
+   "m01",
+   "m02",
+   "m03",
+   "m04",
+   "m05",
+   "m06"
+  ],
+  "planConfirmado": true,
+  "eventos": [
+   {
+    "t": 1,
+    "tipo": "encuadre",
+    "id": "presentacion"
+   },
+   {
+    "t": 2,
+    "tipo": "encuadre",
+    "id": "confidencialidad"
+   },
+   {
+    "t": 3,
+    "tipo": "encuadre",
+    "id": "consentimiento"
+   },
+   {
+    "t": 3,
+    "tipo": "fase",
+    "id": "entrevista"
+   },
+   {
+    "t": 4,
+    "tipo": "pregunta",
+    "id": "q01"
+   },
+   {
+    "t": 5,
+    "tipo": "pregunta",
+    "id": "q02"
+   },
+   {
+    "t": 6,
+    "tipo": "cuidado",
+    "id": "silencio"
+   },
+   {
+    "t": 7,
+    "tipo": "pregunta",
+    "id": "q03"
+   },
+   {
+    "t": 8,
+    "tipo": "pregunta",
+    "id": "q04"
+   },
+   {
+    "t": 9,
+    "tipo": "cuidado",
+    "id": "silencio"
+   },
+   {
+    "t": 10,
+    "tipo": "pregunta",
+    "id": "q05"
+   },
+   {
+    "t": 11,
+    "tipo": "pregunta",
+    "id": "q06"
+   },
+   {
+    "t": 12,
+    "tipo": "cuidado",
+    "id": "silencio"
+   },
+   {
+    "t": 13,
+    "tipo": "pregunta",
+    "id": "q07"
+   },
+   {
+    "t": 14,
+    "tipo": "pregunta",
+    "id": "q08"
+   },
+   {
+    "t": 15,
+    "tipo": "cuidado",
+    "id": "silencio"
+   },
+   {
+    "t": 15,
+    "tipo": "respuesta",
+    "id": "op-1"
+   },
+   {
+    "t": 15,
+    "tipo": "fase",
+    "id": "riesgo"
+   },
+   {
+    "t": 17,
+    "tipo": "riesgo",
+    "id": "r01"
+   },
+   {
+    "t": 19,
+    "tipo": "riesgo",
+    "id": "r02"
+   },
+   {
+    "t": 21,
+    "tipo": "riesgo",
+    "id": "r03"
+   },
+   {
+    "t": 23,
+    "tipo": "riesgo",
+    "id": "r04"
+   },
+   {
+    "t": 25,
+    "tipo": "riesgo",
+    "id": "r05"
+   },
+   {
+    "t": 27,
+    "tipo": "riesgo",
+    "id": "r06"
+   },
+   {
+    "t": 27,
+    "tipo": "nivel",
+    "id": "medio"
+   },
+   {
+    "t": 27,
+    "tipo": "cierre",
+    "id": "cuidado"
+   }
+  ],
+  "nota": {
+   "alianza": 19.5,
+   "riesgo": 25,
+   "formulacion": 18.4,
+   "plan": 20,
+   "tiempo": 12,
+   "total": 94.9
+  },
+  "retoRespondido": null,
+  "fechaInicio": "2026-12-10T14:00:00.000Z",
+  "fechaFin": "2026-12-10T15:00:00.000Z",
+  "espontaneos": [],
+  "preguntaPacienteMostrada": false,
+  "respuestaPaciente": "op-1",
+  "encuadre": [
+   "presentacion",
+   "confidencialidad",
+   "consentimiento"
+  ],
+  "cierre": "cuidado",
+  "notasPropias": "",
+  "profundidad": {
+   "q01": 1,
+   "q02": 1,
+   "q03": 1,
+   "q04": 1,
+   "q05": 1,
+   "q06": 1,
+   "q07": 1,
+   "q08": 1
+  }
+ },
+ {
+  "sesionId": "54697e2c-2501-4c95-8541-d730cee6281d",
+  "casoId": "lucia-ansiedad-01",
+  "reloj": 19,
+  "fase": "revision",
+  "preguntasHechas": [
+   "sg-como",
+   "sg-plan",
+   "sg-entorno",
+   "sg-vinculo",
+   "sg-cambio"
+  ],
+  "riesgoRespuestas": {
+   "r01": true,
+   "r02": true,
+   "r03": true,
+   "r04": true,
+   "r05": true,
+   "r06": true
+  },
+  "nivelElegido": "bajo",
+  "formulacion": {
+   "problema": "preocupación, insomnio, ansiedad",
+   "predisponentes": "episodio previo, tendencia a rumiar",
+   "precipitantes": "cambio de trabajo, carga de trabajo",
+   "mantenedores": "evitación, rumiación, revisar correos",
+   "protectores": "pareja"
+  },
+  "planElegido": [
+   "m01",
+   "m02",
+   "m03",
+   "m04",
+   "m05",
+   "m06",
+   "sg-ajustar"
+  ],
+  "planConfirmado": true,
+  "eventos": [
+   {
+    "t": 0,
+    "tipo": "fase",
+    "id": "entrevista"
+   },
+   {
+    "t": 1,
+    "tipo": "pregunta",
+    "id": "sg-como"
+   },
+   {
+    "t": 2,
+    "tipo": "pregunta",
+    "id": "sg-plan"
+   },
+   {
+    "t": 3,
+    "tipo": "cuidado",
+    "id": "silencio"
+   },
+   {
+    "t": 4,
+    "tipo": "pregunta",
+    "id": "sg-entorno"
+   },
+   {
+    "t": 5,
+    "tipo": "pregunta",
+    "id": "sg-vinculo"
+   },
+   {
+    "t": 6,
+    "tipo": "cuidado",
+    "id": "silencio"
+   },
+   {
+    "t": 7,
+    "tipo": "pregunta",
+    "id": "sg-cambio"
+   },
+   {
+    "t": 7,
+    "tipo": "respuesta",
+    "id": "op-1"
+   },
+   {
+    "t": 7,
+    "tipo": "fase",
+    "id": "riesgo"
+   },
+   {
+    "t": 9,
+    "tipo": "riesgo",
+    "id": "r01"
+   },
+   {
+    "t": 11,
+    "tipo": "riesgo",
+    "id": "r02"
+   },
+   {
+    "t": 13,
+    "tipo": "riesgo",
+    "id": "r03"
+   },
+   {
+    "t": 15,
+    "tipo": "riesgo",
+    "id": "r04"
+   },
+   {
+    "t": 17,
+    "tipo": "riesgo",
+    "id": "r05"
+   },
+   {
+    "t": 19,
+    "tipo": "riesgo",
+    "id": "r06"
+   },
+   {
+    "t": 19,
+    "tipo": "nivel",
+    "id": "bajo"
+   },
+   {
+    "t": 19,
+    "tipo": "cierre",
+    "id": "cuidado"
+   }
+  ],
+  "nota": {
+   "alianza": 19,
+   "riesgo": 25,
+   "formulacion": 18.4,
+   "plan": 20,
+   "tiempo": 12,
+   "total": 94.4
+  },
+  "retoRespondido": null,
+  "fechaInicio": "2026-12-12T14:00:00.000Z",
+  "fechaFin": "2026-12-12T15:00:00.000Z",
+  "espontaneos": [],
+  "preguntaPacienteMostrada": false,
+  "respuestaPaciente": "op-1",
+  "cierre": "cuidado",
+  "notasPropias": "",
+  "profundidad": {
+   "sg-como": 1,
+   "sg-plan": 1,
+   "sg-entorno": 1,
+   "sg-vinculo": 1,
+   "sg-cambio": 1
+  },
+  "seguimiento": {
+   "numero": 2,
+   "rumbo": "mejora",
+   "inicio": {
+    "animo": 55,
+    "ansiedad": 50,
+    "confianza": 83
+   },
+   "plan": [
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06"
+   ],
+   "nuevas": [
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06"
+   ],
+   "vinculo": "fuerte",
+   "contadas": [
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08"
+   ],
+   "previas": [
+    "4008fd57-4764-42e4-9ef7-05d0db49b202"
+   ],
+   "efectos": [
+    55
+   ]
+  }
+ }
+]

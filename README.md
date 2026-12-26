@@ -15,7 +15,8 @@ evaluar, diagnosticar o atender a personas reales.
 - Estado: Zustand · Persistencia: `localStorage` (clave `psico-sim:v1`)
 - Casos: JSON en `src/cases/` validados con Zod (`schema.ts`)
 - Tests: Vitest (lógica) + Playwright (flujo, Chromium y Firefox)
-- Sin backend. Exportación de resultados a CSV desde el navegador.
+- Funciona sin backend. La conversación con IA es opcional y usa una función de servidor (`api/paciente.ts`).
+- Exportación de resultados a CSV desde el navegador.
 - Español (Colombia). Todo el texto en `src/i18n/es.json`.
 
 ## Comandos
@@ -27,6 +28,7 @@ npm run build          # typecheck + build de producción
 npm run preview        # servir el build
 npm test               # tests unitarios (Vitest)
 npm run e2e            # tests de flujo (Playwright) — requiere navegadores
+npm run typecheck      # tipos de la aplicación y de la función de servidor
 ```
 
 Instalar los navegadores de Playwright (una sola vez). En esta máquina la caché
@@ -45,20 +47,21 @@ PLAYWRIGHT_BROWSERS_PATH=./.pw-browsers npx playwright install chromium firefox
 ## Estructura
 
 ```
+api/          función de servidor de la conversación con IA (opcional)
 src/
   app/        shell, store (Zustand), reloj, stepper, tema, estilos
   phases/     una pantalla por fase (Inicio, Llegada, Entrevista, Riesgo,
               Formulacion, Plan, Revision)
   engine/     tipos, reloj y reglas de transición de fases
   scoring/    rúbrica, penalizaciones/topes, normalización, regla de riesgo
-  cases/      schema Zod + JSON de casos (lucia-ansiedad-01.json)
+  cases/      schema Zod + JSON de casos (lucia-ansiedad-01.json) y sesiones de control (seguimiento.ts)
   art/        ilustraciones y avatares (los aporta el diseñador) + placeholder
   i18n/       es.json
   teacher/    panel de docente y exportación CSV
   persist/    capa de localStorage
 tests/
-  unit/       Vitest (casos, engine, scoring, realismo, csv)
-  e2e/        Playwright (recorrido, recepción, flujo completo, riesgo, reanudar, pausa y ayuda, celular)
+  unit/       Vitest (casos, engine, scoring, sinónimos, proceso, realismo, conversación, ia, csv)
+  e2e/        Playwright (recorrido, recepción, flujo completo, proceso de tres sesiones, riesgo, reanudar, pausa y ayuda, celular, modo realista, conversación con IA)
 ```
 
 ## Arte
@@ -74,6 +77,26 @@ Cinco competencias (0–100): Alianza y entrevista (20), Evaluación del riesgo 
 Formulación (20), Plan (20), Gestión del tiempo (15). Topes por penalización:
 error grave ≤ 50; riesgo no evaluado ≤ 40; sin medida de seguridad obligatoria
 ≤ 60. La regla de nivel de riesgo es configurable en `src/scoring/risk.ts`.
+
+Un caso queda logrado desde 70 (`NOTA_LOGRADA`) y cuenta la mejor nota: no hace falta llegar a 100.
+
+En la formulación cuenta la idea, no la palabra. `src/scoring/sinonimos.ts` reúne otras maneras de decir cada clave
+(«terminó con su novia» vale por «ruptura»), y la revisión muestra la frase que se reconoció. Con la IA activa, además
+se le pide que señale las ideas que el diccionario no encontró; solo cuentan si la cita está escrita en el texto.
+
+### Proceso de tres sesiones
+
+Cada paciente se puede atender tres veces: la primera consulta, un control dos semanas después y otro a los dos meses.
+Cómo llega depende de lo que hizo el estudiante.
+
+- `src/scoring/proceso.ts` calcula cuánto ayudó cada sesión (`efectoDe`): medidas elegidas, faltantes y errores graves,
+  confianza, riesgo, formulación y despedida. De ahí sale si la persona **mejora**, sigue **igual** o **empeora**. Pesa
+  más lo reciente, así que un error se puede corregir. Con un error grave o sin una medida obligatoria nadie mejora.
+- `src/cases/seguimiento.ts` deriva el caso de esa sesión a partir del original: estado, preguntas, nivel de riesgo, plan
+  y dudas. La persona cuenta qué pasó con cada decisión y recuerda lo que se le dijo.
+- En la tercera hay que decidir si se cierra, se continúa o se cambia el abordaje. La revisión muestra el desenlace, cómo
+  está la persona seis meses después y qué ayudó o no en cada sesión.
+- Los umbrales y pesos son una regla pedagógica propia, no una medida clínica validada.
 
 ## Estructura del centro (interfaz)
 
@@ -132,6 +155,13 @@ paciente, y desde la tercera sesión del día se sugiere descansar. Los textos e
 2. No hay que importarlo: `src/cases/index.ts` carga solo todos los `.json` de la carpeta. El caso aparece sentado en la recepción de su especialidad (hay 4 sillas) y en la agenda de citas.
 3. Para un área clínica nueva, agrégala a `AREAS_CLINICAS` en el esquema y su nombre en `centro.areasClinicas` de `es.json`.
 
+   - Toda pregunta que no sea trampa lleva `seguimiento`: `reflejo` (cómo se le devolvería lo que dijo) y `detalle` (lo que agrega si se siente escuchada).
+   - `biografia` contesta lo que cualquiera preguntaría y el guion no cubre (hijos, apetito, dinero…). Los temas están en `TEMAS_BIOGRAFIA`.
+   - `personalidad.caracter` define cómo habla, qué le cuesta y qué la abre. Es lo que hace que cada persona suene distinta con la IA.
+   - `evolucion` cuenta cómo sigue la persona en las sesiones 2 y 3 si mejora, sigue igual o empeora, y seis meses después. Cada medida del plan lleva `efecto` (qué pasó al aplicarla) y las obligatorias también `falta` (qué pasó sin ella). Sin `evolucion`, el caso es de una sola sesión.
+   - Cada clave de `formulacion` necesita su entrada en `src/scoring/sinonimos.ts`.
+   - Las pruebas de `tests/unit/casos.test.ts`, `proceso.test.ts`, `sinonimos.test.ts` e `ia.test.ts` revisan estas reglas en todos los casos.
+
 ### Especialidades
 El estudiante elige su especialidad en el letrero de la recepción o en la agenda y solo ve los pacientes de esa especialidad. Están en `ESPECIALIDADES` (`src/cases/schema.ts`): `general`, `clinica`, `neuropsicologia`, `educativa`, `organizacional`, `juridica`, `social`. Para añadir una: agrégala al arreglo, pon su nombre y descripción en `centro.especialidades` de `es.json` y su icono en `src/centro/especialidades.ts`.
 
@@ -169,7 +199,7 @@ Hay 4 casos por especialidad, con los tres niveles de dificultad:
 | Psicología social comunitaria | EXP-007 | Rosa, 52 | Lideresa amenazada y una comunidad con miedo | Avanzado | medio |
 
 ### Pacientes vivos
-Cada caso tiene un bloque `personalidad` en su JSON: `estilo` (reservado, expresivo, ansioso, defensivo, colaborador, abatido), estado inicial (`animo`, `ansiedad`, `confianza`, de 0 a 100), `rasgos`, `gestos` y `acompanante`.
+Cada caso tiene un bloque `personalidad` en su JSON: `estilo` (reservado, expresivo, ansioso, defensivo, colaborador, abatido), estado inicial (`animo`, `ansiedad`, `confianza`, de 0 a 100), `rasgos`, `gestos`, `acompanante` y `caracter` (cómo habla, qué le cuesta y qué la abre).
 
 - `src/paciente/mood.ts`: el estado cambia según la entrevista. Las preguntas abiertas suben la confianza. Preguntar por lo personal antes de tres preguntas la baja. Las preguntas de riesgo sin vínculo ponen al paciente a la defensiva, y después de hablar llega el alivio. También calcula cuánto tarda en responder y qué gesto hace.
 - `src/paciente/vivo.ts`: variación en tiempo real, hora del día (mañana, tarde o noche) y lluvia ocasional.
@@ -178,11 +208,43 @@ Cada caso tiene un bloque `personalidad` en su JSON: `estilo` (reservado, expres
 
 ### La sesión, paso a paso
 - **Encuadre** (`src/paciente/encuadre.ts`): antes de la entrevista el estudiante se presenta, explica la confidencialidad y su límite, y pide consentimiento. El texto cambia con menores, peritajes y casos de empresa. Omitirlo resta en Alianza.
-- **Entrevista** (`src/phases/Entrevista.tsx`): conversación continua. Se pregunta con palabras propias o con frases sugeridas, que se pueden ocultar. Cada pregunta cuesta 1 minuto.
-- **Interpretar lo escrito** (`src/paciente/interpretar.ts`): compara el texto con las preguntas del caso en el navegador, sin enviar nada. Si duda, ofrece opciones. Nunca atribuye una pregunta inadecuada que el estudiante no eligió.
+- **Entrevista** (`src/phases/Entrevista.tsx`): conversación continua. Se habla con palabras propias o con frases sugeridas, que se pueden ocultar. Cada intervención cuesta 1 minuto.
+- **Escuchar** (`src/paciente/escucha.ts` y `capas.ts`): reflejar, validar, pedir que amplíe o resumir también cuenta. Con poca confianza la persona contesta corto, y el resto aparece si se siente escuchada. Minimizar, aconsejar, prometer, juzgar o diagnosticar la cierra. Lo que toca la seguridad se contesta siempre completo.
+- **Interpretar lo escrito** (`src/paciente/turno.ts` e `interpretar.ts`): reconoce en el navegador, sin enviar nada, si se saluda, se escucha o se pregunta, incluso en la misma frase. Si duda, ofrece opciones. Nunca atribuye una pregunta inadecuada que el estudiante no eligió.
 - **Temas aplazados** (`src/paciente/reserva.ts`): con poca confianza, el paciente puede dejar un tema delicado para después. Lo responde al retomarlo. Las preguntas de seguridad nunca se aplazan.
 - **Despedida** (`src/paciente/cierre.ts`): después del plan se elige cómo cerrar la sesión. Suma o resta en Alianza.
 - El expediente y el plan no muestran pistas de la respuesta: ninguna etiqueta puede decir el nivel de riesgo (hay una prueba que lo revisa).
+
+### Conversación libre con IA (opcional)
+Permite preguntar cualquier cosa. La persona contesta según su carácter, su estado en ese momento, su historia y lo ya hablado. Sin configurar, la aplicación funciona igual con las respuestas de cada caso.
+
+**Qué decide la IA y qué no**
+- La IA pone las palabras y reconoce si una pregunta libre es una del guion dicha de otra manera; en ese caso cuenta para la nota.
+- Los hechos clínicos y la nota salen del caso. Las respuestas sobre riesgo, el encuadre y la despedida se dicen siempre con el texto del caso.
+- `src/paciente/fidelidad.ts` revisa cada respuesta antes de mostrarla: cifras y fechas, ideas conservadas, menciones al riesgo propio y quién habla. Si algo no cuadra, se usa la respuesta del caso. Es una comparación de texto: puede dejar pasar un detalle inventado que no toque esos puntos.
+- La transcripción de la revisión marca con «IA» lo que redactó.
+
+**Privacidad**
+- Está apagada hasta que cada estudiante la activa, con un aviso que nombra el servicio y el de respaldo, si lo hay. Si cambian, se le vuelve a preguntar.
+- Al activarla, lo que se escribe en la consulta y la conversación reciente se envían a ese servicio. Al pasar de la formulación al plan también se envía lo escrito en la formulación, para reconocer ideas dichas con otras palabras. No se envían nombre, notas ni resultados.
+- Si el texto parece hablar del propio estudiante, no se envía.
+
+**Configuración** (variables de entorno del servidor; en desarrollo, en `.env.local`, que no se sube al repositorio)
+
+| Variable | Obligatoria | Uso |
+|---|---|---|
+| `IA_CLAVE` | sí | Clave de [Groq](https://console.groq.com/keys). Nunca llega al navegador. |
+| `IA_URL` | no | Dirección del servicio. Por defecto, Groq: `https://api.groq.com/openai/v1`. Sirve otro compatible con `chat/completions`. |
+| `IA_MODELO` | no | Por defecto `openai/gpt-oss-120b`. Si se cambia, debe admitir `response_format` con `json_schema` y `strict`. |
+| `IA_RESPALDO_CLAVE` | no | Clave de [xAI](https://console.x.ai). Con ella, xAI contesta cuando el servicio principal agota su cuota. Necesita que `IA_CLAVE` esté definida. |
+| `IA_RESPALDO_URL` | no | Por defecto, xAI: `https://api.x.ai/v1`. |
+| `IA_RESPALDO_MODELO` | no | Por defecto `grok-4.3`, sin razonamiento. |
+
+**Respaldo.** Solo se usa cuando el servicio principal responde que se agotó el límite (error 429). Si pide esperar seis segundos o menos, primero se espera y se reintenta. Los demás fallos no pasan al respaldo. xAI cobra por uso y necesita créditos en la cuenta: sin ellos rechaza las peticiones y la sesión sigue con las respuestas del caso.
+
+La función solo atiende peticiones de la propia página y arma ella misma las instrucciones, pero no exige inicio de sesión: quien conozca el enlace puede consumir la cuota. Pon un límite de gasto en la cuenta de Groq (solo existe en planes de pago). En la de xAI, usa créditos prepagados sin recarga automática.
+
+Groq limita cuántas peticiones y tokens acepta por minuto y por día según el plan. Cada intervención usa una o dos peticiones, y cada formulación, una. Si se llega al límite y no hay respaldo, la sesión sigue con las respuestas del caso y se avisa en pantalla. Antes de usarlo con un grupo, revisa los límites de tu cuenta.
 
 ### Cuidado de quien practica
 - Aviso inicial, botón de pausa con respiración guiada, y Línea 106 y 123 siempre a mano (`src/centro/Dialogos.tsx`).
@@ -191,7 +253,7 @@ Cada caso tiene un bloque `personalidad` en su JSON: `estilo` (reservado, expres
 - Las líneas de ayuda son de Colombia. Para otro país, cámbialas en `es.json` y en `src/paciente/cierre.ts`.
 
 ### Ajustes
-`src/app/ajustes.ts`: tamaño de letra, voz del paciente, sonido del consultorio y frases sugeridas. La voz usa solo voces en español instaladas en el equipo. Voz y sonido vienen apagados.
+`src/app/ajustes.ts`: tamaño de letra, conversación con IA, modo realista (sin frases sugeridas, medidores ni notas automáticas), voz del paciente, sonido del consultorio y frases sugeridas. La voz usa solo voces en español instaladas en el equipo. Voz y sonido vienen apagados.
 
 ### Sistema visual
 Todo el color y la tipografía salen de las variables de `src/app/styles.css` (`--pared`, `--papel`, `--tinta`, `--salvia`, `--ciruela`, `--laton`, `--arcilla`, `--placa`). Tipografías: Newsreader (títulos y voz del paciente), Figtree (interfaz), IBM Plex Mono (etiquetas y expedientes).

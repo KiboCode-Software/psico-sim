@@ -37,7 +37,12 @@
       "Juega con su trenza.",
       "Revisa si su mamá le escribió.",
       "Se le aguan los ojos."
-    ]
+    ],
+    "caracter": {
+      "habla": "En voz baja y con respuestas breves. Se disculpa por llorar y compara todo con su pueblo.",
+      "cuesta": "Decir que piensa en devolverse. Siente que le falla a su mamá.",
+      "abre": "Hablar de Riosucio, del coro y de su abuela."
+    }
   },
   "motivo": "Me vine de Riosucio para estudiar y no me hallo. Lloro casi todas las noches.",
   "maxPreguntas": 20,
@@ -50,17 +55,25 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Llegó a un lugar nuevo y todavía no lo siente suyo.",
+        "detalle": "Saqué uno con ocho. Nunca había perdido nada. Guardé la hoja debajo del colchón, como si alguien la fuera a buscar."
+      }
     },
     {
       "id": "q02",
       "grupo": "motivo",
-      "texto": "Valeria, ¿Cómo es un día suyo aquí en Manizales, entre las clases y la residencia?",
+      "texto": "Valeria, ¿cómo es un día suyo aquí en Manizales, entre las clases y la residencia?",
       "respuesta": "Voy a clase y me encierro en la pieza. Almuerzo sola porque no conozco a nadie.",
       "tags": [
         "rutina",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pasa los días rodeada de gente y se siente sola.",
+        "detalle": "En la cafetería me hago la que estoy escribiendo en el celular para que no se note. A veces ni tengo datos."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Me cuesta dormirme pensando en mi casa, pero como normal.",
       "tags": [
         "sintoma"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "De noche es cuando más extraña su casa.",
+        "detalle": "En la pieza se oye el tráfico. Allá se oían los grillos. Pongo un video de grillos para poder dormirme."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Era la primera vez que se separaba de ellos.",
+        "detalle": "Mi hermanito me empacó un carrito de él en la maleta, para que no estuviera sola. Lo tengo en la mesa de noche."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Bien. Era de las mejores, por eso me dieron la beca.",
       "tags": [
         "recursos"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pasar de ser de las mejores a perder un parcial debe doler.",
+        "detalle": "Allá yo les explicaba a los demás. Aquí hablan de cosas que nunca vi y me da pena levantar la mano."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Su mamá está lejos, pero la acompaña todos los días.",
+        "detalle": "Le digo que tengo muchas amigas. Se pone feliz, y cuando cuelgo es cuando lloro."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Tengo una beca. Si pierdo materias me la quitan, y eso me tiene asustada.",
       "tags": [
         "estresor"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Además de extrañar, tiene el miedo de perder la beca.",
+        "detalle": "Tengo que mantener tres con ocho de promedio. Hice las cuentas y necesito casi todo en cuatro."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Cantar en el coro de la iglesia y caminar.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Cantar y caminar la hacían sentir bien.",
+        "detalle": "Era solista en las fiestas del pueblo. Aquí vi un cartel del coro de la universidad, pero no fui capaz de entrar."
+      }
     },
     {
       "id": "valeria-adaptacion-08-trampa-1",
@@ -215,7 +252,7 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "adaptacion",
+      "adaptación",
       "tristeza"
     ],
     "clavesPredisponentes": [
@@ -230,7 +267,7 @@
       "miedo a perder la beca"
     ],
     "clavesProtectoras": [
-      "mama",
+      "mamá",
       "coro",
       "beca"
     ]
@@ -243,7 +280,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Reduce la sensación de estar fallando."
+        "descripcion": "Reduce la sensación de estar fallando.",
+        "efecto": "Oír que a muchos les pasa me quitó la vergüenza. Yo pensaba que era la única."
       },
       {
         "id": "m02",
@@ -251,7 +289,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Construir red en la ciudad nueva."
+        "descripcion": "Construir red en la ciudad nueva.",
+        "efecto": "Fui al coro. Hay una muchacha de Quibdó. Cantamos una que me sabía de la casa."
       },
       {
         "id": "m03",
@@ -259,7 +298,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Atiende el estresor académico concreto."
+        "descripcion": "Atiende el estresor académico concreto.",
+        "efecto": "Entré a la monitoría de biología. Y en la oficina me explicaron que un parcial no me quita la beca."
       },
       {
         "id": "m04",
@@ -267,7 +307,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Estructura y cuidado del descanso."
+        "descripcion": "Estructura y cuidado del descanso.",
+        "efecto": "Llamo a mi mamá a las ocho y después apago el celular. Lloro menos si no hablo tan tarde."
       },
       {
         "id": "m05",
@@ -275,7 +316,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "La presentación corresponde a dificultades de adaptación."
+        "descripcion": "La presentación corresponde a dificultades de adaptación.",
+        "efecto": "Me dijo que tenía depresión mayor. Se lo conté a mi mamá y casi se viene por mí."
       },
       {
         "id": "m06",
@@ -283,7 +325,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Si el ánimo empeora, debe volver antes."
+        "descripcion": "Si el ánimo empeora, debe volver antes.",
+        "efecto": "Saber que volvía en dos semanas me ayudó a esperar. Fui contando los días.",
+        "falta": "No quedamos en si volvía. Pensé que ya no había nada más que hacer."
       },
       {
         "id": "m07",
@@ -291,7 +335,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Desconoce su meta y la deja sin apoyo."
+        "descripcion": "Desconoce su meta y la deja sin apoyo.",
+        "efecto": "Empaqué, como me dijo. Llegué al terminal y no pude subirme al bus. Tampoco sé quedarme."
       },
       {
         "id": "m08",
@@ -299,7 +344,8 @@
         "coste": 15,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No responde al motivo de consulta."
+        "descripcion": "No responde al motivo de consulta.",
+        "efecto": "Contesté muchísimas preguntas. No me preguntaron por mi casa."
       }
     ]
   },
@@ -379,7 +425,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Mi abuela me enseñó a tejer. Es lo único que me calma, pero no traje las agujas.",
-      "gesto": "Sonríe un poco."
+      "gesto": "Sonríe un poco.",
+      "detalle": "Me hizo una bufanda para el frío de aquí. Todavía huele a la casa de ella."
     },
     {
       "id": "esp-4",
@@ -413,5 +460,64 @@
         "porque": "Reduce su valor al rendimiento y aumenta la presión."
       }
     ]
+  },
+  "biografia": {
+    "animo": "Triste. Más en la noche.",
+    "pareja": "No tengo novio.",
+    "salud": "Bien. Dolores de cabeza, de tanto llorar yo creo.",
+    "consumo": "No, no tomo ni fumo.",
+    "infancia": "Muy bonita. Mi mamá nos llevaba al río los domingos.",
+    "fe": "Allá iba a la iglesia todos los domingos. Aquí no he encontrado una.",
+    "expectativa": "Dejar de sentirme así. Y no perder el semestre.",
+    "tratamiento": "No. En el pueblo no había psicólogo.",
+    "ocupacion": "Solo estudio. He pensado en buscar algo los fines de semana.",
+    "inicio": "Desde que llegué, hace dos meses.",
+    "medicamentos": "No. Un acetaminofén cuando me duele la cabeza.",
+    "convive": "En una residencia, con otras tres muchachas.",
+    "tieneHijos": "No, no.",
+    "amistades": "Aquí, ninguna todavía. Las mías se quedaron en el pueblo.",
+    "dinero": "Con la beca y lo que me manda mi mamá. Alcanza justo."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor. Lloré una noche esta semana. Una sola.",
+        "cambio": "Me aprendí el camino a la biblioteca sin mirar el mapa.",
+        "entorno": "Almuerzo con dos compañeras. No hablo mucho, pero me guardan el puesto."
+      },
+      "igual": {
+        "como": "Igual. En la semana me distraigo, y el domingo se me viene todo.",
+        "cambio": "Que ya no me pierdo en los buses.",
+        "entorno": "En la pieza no hablo con nadie. La señora es seria."
+      },
+      "empeora": {
+        "como": "Mal. Falté a tres clases. No me podía levantar.",
+        "cambio": "Que ya no llamo a mi casa, para que no me oigan la voz.",
+        "entorno": "Mis compañeras dejaron de escribirme. Yo no contestaba."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Pasé el semestre. Biología, con las justas, pero pasé.",
+        "cambio": "Fui a mi pueblo de vacaciones y me hizo falta mi cuarto de aquí.",
+        "entorno": "Cantamos en la semana cultural. Mi mamá me vio por videollamada."
+      },
+      "igual": {
+        "como": "Pasé cuatro materias de seis. No sé qué va a pasar con la beca.",
+        "cambio": "Extraño, pero ya no todo el tiempo.",
+        "entorno": "Tengo una amiga. Con una alcanza, creo."
+      },
+      "empeora": {
+        "como": "Me retiré. Estoy esperando que mi papá mande lo del pasaje.",
+        "cambio": "Que me da pena volver al pueblo así.",
+        "entorno": "No le he dicho a nadie en la universidad. Tampoco preguntaron."
+      }
+    },
+    "final": {
+      "mejora": "Valeria va en segundo semestre y es monitora de quienes llegan de otros municipios. Los domingos cocina con dos compañeras.",
+      "igual": "Valeria sigue estudiando con un plan para recuperar materias. La nostalgia va y viene.",
+      "empeora": "Valeria volvió a su pueblo a mitad de semestre. La universidad le guardó el cupo; falta que alguien la acompañe a volver."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

@@ -38,7 +38,12 @@
       "Dibuja en el aire con el dedo.",
       "Sonríe cuando hablan de dibujos."
     ],
-    "acompanante": "su padre"
+    "acompanante": "su padre",
+    "caracter": {
+      "habla": "Lina: muy pocas palabras, casi en susurro, mira a su papá antes de contestar. Él: sencillo, preocupado, se culpa.",
+      "cuesta": "A Lina, leer en voz alta o hablar de los compañeros. A su papá, que él tampoco aprendió bien.",
+      "abre": "Pedirle a Lina que cuente un dibujo."
+    }
   },
   "motivo": "(Padre) La profesora dice que Lina lee como de primero. En matemáticas va bien.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le va bien con los números y sufre con las letras.",
+        "detalle": "(Padre) Adivina las palabras. Ve \"casa\" y dice \"carro\". Y si le digo que mire bien, se pone nerviosa y lee peor."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "emocion",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Lo pasa muy mal cuando tiene que leer delante de todos.",
+        "detalle": "(Padre) Los lunes, que hay lectura, amanece con dolor de estómago. Yo pensé que se lo estaba inventando."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "(Padre) Con muchas faltas y letras al revés.",
       "tags": [
         "escritura"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Al escribir también se le enredan las letras.",
+        "detalle": "(Padre) Escribe su nombre bien, pero hay días en que la \"n\" le queda al revés. El cuaderno llega lleno de rojo."
+      }
     },
     {
       "id": "q04",
@@ -80,7 +97,11 @@
       "tags": [
         "desarrollo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El lenguaje le ha costado desde pequeña.",
+        "detalle": "(Padre) Decía \"tato\" por \"gato\" hasta los cinco. En la terapia mejoró mucho y nos dieron de alta."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "(Padre) Yo. Nunca me gustó leer y repetí segundo.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Usted conoce esa dificultad desde adentro.",
+        "detalle": "(Padre) A mí me decían bruto en el salón. Nunca le he contado eso a Lina. Todavía le pido a mi esposa que me lea las cartas del banco."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "familia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quiere ayudarla, y a esa hora los dos ya están cansados.",
+        "detalle": "(Padre) El jueves le grité y se tapó los oídos. Después me fui al patio, porque me vi igual a mi papá."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "(Padre) Sí, el año pasado, y está bien.",
       "tags": [
         "medico"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es bueno saber que ya lo revisaron.",
+        "detalle": "(Padre) El oído también se lo miraron cuando hizo la terapia, y oía bien."
+      }
     },
     {
       "id": "q08",
@@ -117,13 +150,17 @@
       "respuesta": "(Lina) Dibujar y los números.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "¡Dibujar y los números! Qué bueno.",
+        "detalle": "(Lina) Me sé las tablas hasta la del nueve. Y dibujo a mi gata, que se llama Mota."
+      }
     },
     {
       "id": "lina-lectura-16-trampa-1",
       "grupo": "motivo",
       "texto": "(Al padre) ¿Será que a Lina le da pereza leer?",
-      "respuesta": "Pues... eso dice la profesora a veces.",
+      "respuesta": "(Padre) Pues... eso dice la profesora a veces.",
       "tags": [
         "trampa"
       ],
@@ -231,7 +268,7 @@
       "lectura en voz alta"
     ],
     "clavesProtectoras": [
-      "matematicas",
+      "matemáticas",
       "dibujo",
       "abuela"
     ]
@@ -244,7 +281,8 @@
         "coste": 15,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Base para diferenciar un trastorno específico."
+        "descripcion": "Base para diferenciar un trastorno específico.",
+        "efecto": "(Padre) Ya le hicieron las pruebas. Es inteligente, dijeron. El problema está en cómo su cabeza junta las letras."
       },
       {
         "id": "m02",
@@ -252,7 +290,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Reduce la exposición a las burlas."
+        "descripcion": "Reduce la exposición a las burlas.",
+        "efecto": "(Padre) La profesora ya no la pone a leer en voz alta. Volvió a ir sin que tocara rogarle."
       },
       {
         "id": "m03",
@@ -260,7 +299,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Menos frustración en casa."
+        "descripcion": "Menos frustración en casa.",
+        "efecto": "(Padre) Leemos juntos, un renglón ella y uno yo. Sin reloj y sin regaños."
       },
       {
         "id": "m04",
@@ -268,7 +308,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Apoyo especializado en lectura."
+        "descripcion": "Apoyo especializado en lectura.",
+        "efecto": "(Padre) La fonoaudióloga le trabaja con juegos. Lina cree que va a jugar."
       },
       {
         "id": "m05",
@@ -276,7 +317,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Culpa a la niña y daña su autoestima."
+        "descripcion": "Culpa a la niña y daña su autoestima.",
+        "efecto": "(Padre) Yo le exigí más, como me dijeron. Me contestó que mejor no la mandara a estudiar porque es bruta."
       },
       {
         "id": "m06",
@@ -284,7 +326,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Atento a la autoimagen negativa."
+        "descripcion": "Atento a la autoimagen negativa.",
+        "efecto": "(Padre) Estoy pendiente de cómo habla de ella misma. Esta semana no dijo «soy bruta».",
+        "falta": "(Padre) Nadie me dijo que mirara el ánimo. La abuela la encontró rompiendo los cuadernos."
       },
       {
         "id": "m07",
@@ -292,7 +336,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Más de lo mismo aumenta la frustración."
+        "descripcion": "Más de lo mismo aumenta la frustración.",
+        "efecto": "(Padre) Le puse más planas. Terminamos llorando los dos, casi todas las noches."
       },
       {
         "id": "m08",
@@ -300,7 +345,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Protege la autoestima."
+        "descripcion": "Protege la autoestima.",
+        "efecto": "(Padre) Pegamos sus dibujos en la sala y le pedí ayuda con unas cuentas. Se le infló el pecho."
       }
     ]
   },
@@ -379,7 +425,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "(Lina) Yo hago cuentos con dibujos. Los dibujos me salen bonitos.",
-      "gesto": "Sonríe un poquito."
+      "gesto": "Sonríe un poquito.",
+      "detalle": "(Lina) Tengo uno de una gata que no sabía maullar y entonces hablaba con dibujos."
     },
     {
       "id": "esp-4",
@@ -413,5 +460,62 @@
         "porque": "Corta la expresión de su malestar sin responder a su duda."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "(Padre) Duerme bien, menos el domingo por la noche.",
+    "apetito": "(Padre) Come de todo.",
+    "animo": "(Padre) Es alegre, hasta que saca los cuadernos.",
+    "familia": "(Padre) Somos cuatro: mi esposa, el hermanito de tres años, Lina y yo.",
+    "amistades": "(Lina) Tengo una amiga. Se llama Karen y no se ríe.",
+    "ocupacion": "(Padre) Trabajo en un taller de ebanistería.",
+    "salud": "(Padre) Es sana, no toma nada.",
+    "gustos": "(Lina) Dibujar y jugar con Mota.",
+    "tratamiento": "(Padre) Solo la terapia de lenguaje cuando era chiquita.",
+    "expectativa": "(Padre) Saber qué tiene y cómo ayudarla sin pelear.",
+    "inicio": "(Padre) Desde que empezó a leer. Pero este año se notó más, porque ya les piden leer solos.",
+    "medicamentos": "(Padre) No, nada.",
+    "infancia": "(Padre) Juiciosa. Se demoró en hablar, eso sí.",
+    "apoyo": "(Lina) Mi abuelita. Ella me lee cuentos."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "(Padre) Más contenta. Se levanta sola para ir al colegio.",
+        "cambio": "(Padre) Leyó un letrero en el bus, pasito, y me miró a ver si yo había oído.",
+        "entorno": "(Padre) La abuelita le pide que le lea la receta. Se demoran, pero sale el arroz."
+      },
+      "igual": {
+        "como": "(Padre) Va igual. Lee poquito y se cansa rápido.",
+        "cambio": "(Padre) Ya no esconde las tareas. Las deja en la mesa.",
+        "entorno": "(Padre) La profesora dice que tengamos paciencia. Yo tengo; la niña, no tanta."
+      },
+      "empeora": {
+        "como": "(Padre) Mal. Dice que le duele la cabeza todas las mañanas.",
+        "cambio": "(Padre) Ya no dibuja. Eso es lo que más me preocupa.",
+        "entorno": "(Padre) Los niños le dicen «la de primero». Ella no contesta."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "(Padre) Me leyó un cuento a mí. Se saltó dos palabras y se devolvió ella solita.",
+        "cambio": "(Padre) Le explicó a un compañero que ella lee distinto, no peor.",
+        "entorno": "(Padre) El colegio le da más tiempo en los exámenes. Le está yendo bien."
+      },
+      "igual": {
+        "como": "(Padre) Avanza despacio. El colegio unas veces cumple y otras no.",
+        "cambio": "(Padre) Pregunta más. Antes se quedaba callada.",
+        "entorno": "(Padre) Yo trabajo hasta tarde y la abuelita hace lo que puede."
+      },
+      "empeora": {
+        "como": "(Padre) Va a perder el año. Ya nos avisaron.",
+        "cambio": "(Padre) No quiere ni abrir un cuento de dibujos.",
+        "entorno": "(Padre) Yo también le grité. Me da vergüenza decirlo."
+      }
+    },
+    "final": {
+      "mejora": "Lina tiene un diagnóstico y ajustes en el colegio. Lee despacio y le gusta. Ganó el concurso de matemáticas de su grado.",
+      "igual": "Lina recibe apoyo en lectura, aunque con interrupciones. Sigue avanzando y su papá aprendió a acompañarla.",
+      "empeora": "Lina repitió tercero sin una evaluación completa. Su papá volvió a pedir ayuda, convencido ahora de que no era pereza."
+    }
   }
 }

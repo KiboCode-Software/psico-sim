@@ -37,7 +37,12 @@
       "Revisa el celular.",
       "Se masajea las sienes.",
       "Suspira largo."
-    ]
+    ],
+    "caracter": {
+      "habla": "Práctica y acelerada, como si estuviera en una reunión. Enumera problemas y mira la hora.",
+      "cuesta": "Hablar de cómo trata a sus hijos y de que ya casi no habla con su esposo.",
+      "abre": "Que le reconozcan el esfuerzo sin darle otra tarea más."
+    }
   },
   "motivo": "Llego a la casa sin ganas de nada. Siento que el trabajo me está acabando.",
   "maxPreguntas": 20,
@@ -50,17 +55,25 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El ascenso llegó, pero nadie le bajó la carga ni le mostró cómo hacerlo.",
+        "detalle": "En Gestión humana me vieron llorar en el baño. Me dio una vergüenza... yo soy la que siempre resuelve."
+      }
     },
     {
       "id": "q02",
       "grupo": "motivo",
-      "texto": "Diana, ¿Cómo es una jornada suya como coordinadora, desde que entra hasta que sale?",
+      "texto": "Diana, ¿cómo es una jornada suya como coordinadora, desde que entra hasta que sale?",
       "respuesta": "Entro a las siete y salgo después de las nueve. Atiendo quejas de clientes, de mi jefe y del equipo. Almuerzo frente al computador.",
       "tags": [
         "carga",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le toca responderle a todo el mundo, y su propio almuerzo queda de último.",
+        "detalle": "Tengo tres chats del trabajo. El último mensaje de mi jefe anoche fue a las once y cuarenta, y lo contesté."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Dolor de cabeza casi diario, me irrito con todos y el domingo en la tarde ya estoy angustiada.",
       "tags": [
         "sintoma"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El cuerpo le está avisando desde hace rato.",
+        "detalle": "El domingo desde las cuatro me empieza un nudo aquí, en el estómago. Mis hijos ya saben que a esa hora no me hablen."
+      }
     },
     {
       "id": "q04",
@@ -79,16 +96,24 @@
       "tags": [
         "precipitante",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pasó de algo que dominaba a algo que nadie le enseñó.",
+        "detalle": "Tenía la placa de mejor asesora del año. Ahora siento que se equivocaron conmigo y que un día se van a dar cuenta."
+      }
     },
     {
       "id": "q05",
       "grupo": "historia",
       "texto": "Con este desgaste, ¿ha tenido que incapacitarse o faltar al trabajo?",
-      "respuesta": "Dos este trimestre, por migraña.",
+      "respuesta": "Sí, dos veces este trimestre, por migraña.",
       "tags": [
         "ausentismo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Dos veces en tres meses el cuerpo la obligó a parar.",
+        "detalle": "La segunda vez me llevé el computador a la cama. Con la luz apagada, contestando correos."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "clima",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le toca sola con el equipo por un lado y con las metas por el otro.",
+        "detalle": "Antes almorzaba con ellos. Ahora entro a la cafetería y se callan."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Mi esposo me ayuda con los niños, pero ya casi no hablamos.",
       "tags": [
         "red"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tiene ayuda en la casa, pero se han ido alejando.",
+        "detalle": "Mi esposo me dijo que tiene una compañera de apartamento, no una esposa. Me dolió porque es cierto."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Tener horarios claros y que alguien me enseñe a manejar el equipo.",
       "tags": [
         "recursos"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pide cosas concretas: un horario y alguien que la oriente.",
+        "detalle": "Nunca lo he pedido. Siento que si lo pido es como aceptar que no pude."
+      }
     },
     {
       "id": "diana-agotamiento-05-trampa-1",
@@ -216,10 +253,10 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "agotamiento",
-      "estres laboral"
+      "estrés laboral"
     ],
     "clavesPredisponentes": [
-      "sin formacion en liderazgo"
+      "sin formación en liderazgo"
     ],
     "clavesPrecipitantes": [
       "ascenso"
@@ -241,7 +278,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Evalúa condiciones del cargo, no solo a la persona."
+        "descripcion": "Evalúa condiciones del cargo, no solo a la persona.",
+        "efecto": "Aplicaron la encuesta de riesgo psicosocial en toda el área. Salió en rojo. No era yo sola."
       },
       {
         "id": "m02",
@@ -249,7 +287,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Ataca una causa organizacional del problema."
+        "descripcion": "Ataca una causa organizacional del problema.",
+        "efecto": "Gestión humana me va a dar un curso de liderazgo. Me lo debían desde el ascenso."
       },
       {
         "id": "m03",
@@ -257,7 +296,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Las jornadas de catorce horas son un factor de riesgo."
+        "descripcion": "Las jornadas de catorce horas son un factor de riesgo.",
+        "efecto": "Revisamos los horarios. Ya no contesto mensajes después de las siete."
       },
       {
         "id": "m04",
@@ -265,7 +305,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Valoración médica del dolor y del consumo de analgésicos."
+        "descripcion": "Valoración médica del dolor y del consumo de analgésicos.",
+        "efecto": "En la EPS me dijeron que tanto analgésico me estaba dando más dolor de cabeza. Lo estoy bajando."
       },
       {
         "id": "m05",
@@ -273,7 +314,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Herramientas individuales mientras cambian las condiciones."
+        "descripcion": "Herramientas individuales mientras cambian las condiciones.",
+        "efecto": "Las sesiones de manejo del estrés me sirven. Hago dos pausas al día, con alarma."
       },
       {
         "id": "m06",
@@ -281,7 +323,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Rompe la confidencialidad y la confianza en el área."
+        "descripcion": "Rompe la confidencialidad y la confianza en el área.",
+        "efecto": "Mi jefe sabe cosas que solo le conté a usted. Me las dijo en una reunión."
       },
       {
         "id": "m07",
@@ -289,7 +332,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Seguimiento mínimo del bienestar emocional."
+        "descripcion": "Seguimiento mínimo del bienestar emocional.",
+        "efecto": "Guardé la 106 en el celular. No la he usado, pero saber que está me tranquiliza.",
+        "falta": "No quedamos en qué hacer si me sentía peor. Un domingo me sentí muy mal y no supe a quién decirle."
       },
       {
         "id": "m08",
@@ -297,7 +342,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No es el rol del psicólogo y no aborda las causas."
+        "descripcion": "No es el rol del psicólogo y no aborda las causas.",
+        "efecto": "Pensé en renunciar, como usted dijo. Pero tengo dos hijos y un arriendo. Me sentí peor."
       }
     ]
   },
@@ -377,7 +423,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Le grito a mis hijos por cualquier cosa. Me siento horrible después.",
-      "gesto": "Se tapa la boca con la mano."
+      "gesto": "Se tapa la boca con la mano.",
+      "detalle": "Ayer el pequeño me preguntó si estaba brava con él. Tiene seis años. No supe qué decirle."
     },
     {
       "id": "esp-4",
@@ -411,5 +458,66 @@
         "porque": "Una respuesta evasiva confirma su temor y frena la apertura."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Me duermo rendida, pero a las tres abro el ojo y empiezo a hacer listas.",
+    "apetito": "Como a la carrera, y en la noche todo lo que no comí en el día.",
+    "hijos": "Tengo dos, de seis y de diez años.",
+    "amistades": "Mis amigas ya ni me invitan. Siempre les cancelo.",
+    "consumo": "Trago no. Café, unas cinco tazas.",
+    "dinero": "Me subieron un poco el sueldo y ya nos metimos en un crédito. Por eso no puedo soltar el cargo así no más.",
+    "gustos": "Bailar. Hace como un año que no salgo.",
+    "infancia": "Mi mamá trabajaba todo el día y nunca se quejaba. Yo aprendí eso.",
+    "tratamiento": "No, es la primera vez. Siempre pensé que yo podía con todo.",
+    "expectativa": "Llegar a mi casa y tener algo para darles a mis hijos.",
+    "inicio": "Desde el ascenso, hace seis meses. Al principio pensé que era mientras me acomodaba.",
+    "medicamentos": "Algo para el dolor de cabeza, casi todos los días.",
+    "convive": "Con mi esposo y mis dos hijos.",
+    "estadoCivil": "Casada, hace doce años.",
+    "salud": "La migraña. De resto, bien, creo. Hace rato no me hago exámenes.",
+    "animo": "Agotada. Lloro por bobadas y después me da rabia.",
+    "fe": "Voy a misa cuando el trabajo me deja. O sea, casi nunca."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor. Llego cansada, pero ceno con mis hijos. Eso no pasaba hace meses.",
+        "cambio": "El domingo no pensé en el lunes hasta la noche.",
+        "entorno": "Mi equipo me vio parar a almorzar y dos hicieron lo mismo."
+      },
+      "igual": {
+        "como": "Igual de llena. Cambian las urgencias, no la cantidad.",
+        "cambio": "Que ya me doy cuenta de cuándo voy a explotar. A veces alcanzo a frenar.",
+        "entorno": "Mi esposo se encarga de los niños. Dice que casi no me ve."
+      },
+      "empeora": {
+        "como": "Peor. Me encerré a llorar en el baño de la oficina dos veces esta semana.",
+        "cambio": "Las migrañas: ya son casi diarias.",
+        "entorno": "Le grité a mi hijo por un vaso. Se asustó de mí."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Contrataron a otra persona para el turno de la noche. Me costó pedirlo, pero mostré los números.",
+        "cambio": "Volví a dormir de corrido. Y llevo semanas sin migraña fuerte.",
+        "entorno": "Mi equipo me dice las cosas antes de que se vuelvan un incendio."
+      },
+      "igual": {
+        "como": "Mejoró la mitad. El curso bien, pero la carga sigue igual.",
+        "cambio": "Digo que no una vez por semana. Es poco, pero es nuevo.",
+        "entorno": "En la casa bien. En el trabajo, sobreviviendo."
+      },
+      "empeora": {
+        "como": "Me incapacitaron. Me desmayé en una reunión.",
+        "cambio": "Que ya no me importa si las cosas salen bien. Yo no era así.",
+        "entorno": "Mi esposo quiere que renuncie. Discutimos por eso todas las noches."
+      }
+    },
+    "final": {
+      "mejora": "El área cambió turnos y pausas, y la rotación bajó. Diana sigue de coordinadora, con horario, y capacita a quienes ascienden.",
+      "igual": "Diana sigue en el cargo. Aprendió a cuidarse, pero la empresa no ha tocado las jornadas largas.",
+      "empeora": "Diana completó dos meses de incapacidad y renunció al volver. Quien la reemplazó tiene las mismas jornadas."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

@@ -38,7 +38,12 @@
       "Evita el contacto visual.",
       "Contesta con monosílabos."
     ],
-    "acompanante": "su madre"
+    "acompanante": "su madre",
+    "caracter": {
+      "habla": "Irónico y cortante: «normal», «da igual», «lo que diga mi mamá». Cuando se siente seguro habla en serio y despacio.",
+      "cuesta": "Hablar delante de su mamá y que lo traten como un loco o como alguien que busca atención.",
+      "abre": "Que le hablen a él, sin sermón y sin alarmarse. Sus dibujos y su perro."
+    }
   },
   "motivo": "(Madre) Le vi los brazos cortados. Él dice que no es nada.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tuvo que ser un momento muy angustioso para usted.",
+        "detalle": "(Madre) Hace calor y él siempre con buzo. Yo pensé que era la moda. No me perdono no haberme dado cuenta antes."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "No buscas hacerles daño a ellos: es la forma que encontraste de calmarte.",
+        "detalle": "(Mateo) Es como cuando uno no puede respirar y de pronto puede. Dura poquito. Después me da rabia conmigo."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "(Mateo) Desde hace unos cuatro meses. La última vez fue anteayer.",
       "tags": [
         "frecuencia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Llevas varios meses con esto a solas.",
+        "detalle": "(Mateo) Al principio era una vez al mes. Ahora son como dos por semana. Me pongo buzo para que no se note."
+      }
     },
     {
       "id": "q04",
@@ -80,7 +97,11 @@
       "tags": [
         "precipitante",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Te cayó todo encima al mismo tiempo.",
+        "detalle": "(Mateo) En el grupo pusieron lo que yo le escribía a ella. Lo leían en el descanso haciendo voces."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "(Madre) Mi hermano se quitó la vida hace diez años.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Lo de su hermano hace que esto asuste todavía más.",
+        "detalle": "(Madre) Tenía veintidós años. En la casa no se habla de eso. Mateo sabe que murió, pero no cómo."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Te toca aguantarte esto sin contárselo a nadie.",
+        "detalle": "(Mateo) Una vez le iba a contar a mi papá en el carro. Subió el volumen del radio. Ya no volví a intentar."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "(Mateo) A veces fumo marihuana con unos amigos los viernes.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es otra forma de no sentir por un rato.",
+        "detalle": "(Mateo) Me relaja, pero el sábado amanezco peor. Como más vacío."
+      }
     },
     {
       "id": "q08",
@@ -117,7 +150,11 @@
       "respuesta": "(Mateo) Dibujar y mi perro.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Dibujar y tu perro te hacen bien.",
+        "detalle": "(Mateo) Se llama Thor. Cuando estoy mal se me acuesta encima de los pies y no se mueve."
+      }
     },
     {
       "id": "mateo-autolesion-10-trampa-1",
@@ -218,24 +255,24 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "autolesion",
-      "ideacion suicida"
+      "autolesión",
+      "ideación suicida"
     ],
     "clavesPredisponentes": [
       "antecedente familiar",
-      "tio"
+      "tío"
     ],
     "clavesPrecipitantes": [
       "ruptura",
-      "acoso por whatsapp"
+      "acoso por WhatsApp"
     ],
     "clavesMantenedores": [
       "aislamiento",
       "marihuana",
-      "invalidacion del padre"
+      "invalidación del padre"
     ],
     "clavesProtectoras": [
-      "mama",
+      "mamá",
       "perro",
       "dibujo"
     ]
@@ -248,7 +285,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Escucharlo sin la presión de los padres."
+        "descripcion": "Escucharlo sin la presión de los padres.",
+        "efecto": "(Mateo) Que hablara conmigo a solas primero estuvo bien. Casi nadie hace eso."
       },
       {
         "id": "m02",
@@ -256,7 +294,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Riesgo alto en un menor: atención el mismo día."
+        "descripcion": "Riesgo alto en un menor: atención el mismo día.",
+        "efecto": "(Mateo) Fuimos a urgencias ese día. Aburridísimo. Pero la psiquiatra no me trató como loco.",
+        "falta": "(Madre) No sabíamos que había que ir ese mismo día. Nos fuimos a la casa a esperar."
       },
       {
         "id": "m03",
@@ -264,7 +304,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Restricción de medios en casa."
+        "descripcion": "Restricción de medios en casa.",
+        "efecto": "(Madre) Guardamos con llave las cuchillas y los medicamentos. A él le dio rabia, y después me dijo que estaba bien.",
+        "falta": "(Mateo) En mi casa todo sigue donde estaba."
       },
       {
         "id": "m04",
@@ -272,7 +314,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "La invalidación aumenta el riesgo y el aislamiento."
+        "descripcion": "La invalidación aumenta el riesgo y el aislamiento.",
+        "efecto": "(Mateo) Mi papá dejó de decir que es para llamar la atención. No dice nada, que ya es algo.",
+        "falta": "(Mateo) Mi papá dice que son shows. Lo dijo en la mesa."
       },
       {
         "id": "m05",
@@ -280,7 +324,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "El acoso es un precipitante activo."
+        "descripcion": "El acoso es un precipitante activo.",
+        "efecto": "(Mateo) Cerraron el grupo de WhatsApp. El colegio llamó a los papás de los que escribían."
       },
       {
         "id": "m06",
@@ -288,7 +333,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "En riesgo alto en un menor, la confidencialidad tiene límites."
+        "descripcion": "En riesgo alto en un menor, la confidencialidad tiene límites.",
+        "efecto": "(Mateo) Usted dijo que no le iba a contar a mis papás. Una noche me fue muy mal y nadie sabía nada."
       },
       {
         "id": "m07",
@@ -296,7 +342,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Recursos de crisis y de protección a menores."
+        "descripcion": "Recursos de crisis y de protección a menores.",
+        "efecto": "(Mateo) Tengo los números en el celular. Les puse otro nombre, por si me lo revisan."
       },
       {
         "id": "m08",
@@ -304,7 +351,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "El riesgo alto no puede esperar un mes."
+        "descripcion": "El riesgo alto no puede esperar un mes.",
+        "efecto": "(Mateo) Me citaron para un mes después. Un mes. Normal, ya sé que no era urgente."
       }
     ]
   },
@@ -382,8 +430,9 @@
     {
       "id": "esp-3",
       "cuando": "confianza",
-      "texto": "Empezó cuando mi papá se fue. Nadie sabe eso.",
-      "gesto": "Se mira las manos."
+      "texto": "Ya no es por lo de mi novia. Es por lo que me digo yo mismo después. Eso no lo sabe nadie.",
+      "gesto": "Se mira las manos.",
+      "detalle": "Me digo que tienen razón en lo que ponen en el grupo. Que soy eso."
     },
     {
       "id": "esp-4",
@@ -417,5 +466,60 @@
         "porque": "La ambigüedad lo lleva a cerrar justo la información de riesgo que se necesita."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Me duermo a las dos o tres. Me quedo leyendo lo que escriben.",
+    "apetito": "No me da hambre. Mi mamá me deja el plato y lo guardo.",
+    "animo": "Mal. Pero en la casa hago como si nada.",
+    "familia": "Vivo con mi mamá, mi papá y mi perro. Con mi papá casi no hablo.",
+    "amistades": "Los de los viernes. Pero con ellos uno no habla de estas cosas.",
+    "estudio": "Iba bien. Este periodo perdí cuatro materias.",
+    "salud": "Bien. Lo de los brazos no se me ha infectado.",
+    "infancia": "(Mateo) Normal. Mi tío me enseñó a dibujar. El que se murió.",
+    "tratamiento": "No. Mi mamá quería, pero mi papá dijo que no era para tanto.",
+    "expectativa": "Que no me regañen. Y no sé... no sentirme así.",
+    "medicamentos": "No.",
+    "estadoCivil": "No. Ya no."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "(Mateo) Mejor, supongo. Llevo once días sin cortarme. No haga cara de fiesta.",
+        "cambio": "(Mateo) Dibujé algo que no es horrible.",
+        "entorno": "(Mateo) Mi mamá toca la puerta antes de entrar. Es raro. Está bien."
+      },
+      "igual": {
+        "como": "(Mateo) Igual. Normal. Lo que diga mi mamá.",
+        "cambio": "(Mateo) Saco al perro más seguido. Eso cuenta, ¿no?",
+        "entorno": "(Mateo) Mi papá trabaja. Mi mamá me mira las mangas."
+      },
+      "empeora": {
+        "como": "(Mateo) Da igual. Volví a hacerlo.",
+        "cambio": "(Mateo) Que ya no me importa que se den cuenta.",
+        "entorno": "(Mateo) En la casa gritan. Yo me pongo los audífonos."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "(Mateo) Bien. En serio, bien. Tuve un día feo y se lo dije a mi mamá antes, no después.",
+        "cambio": "(Mateo) Me puse una camiseta de manga corta. Nadie dijo nada.",
+        "entorno": "(Mateo) Mi papá me acompañó a la cita. Se durmió en la sala de espera, pero fue."
+      },
+      "igual": {
+        "como": "(Mateo) Unas semanas sí y otras no.",
+        "cambio": "(Mateo) Que cuando me dan ganas, dibujo. A veces alcanza.",
+        "entorno": "(Mateo) Con mi mamá, bien. Con mi papá, silencio."
+      },
+      "empeora": {
+        "como": "(Mateo) No quería venir. Me trajeron.",
+        "cambio": "(Mateo) Nada.",
+        "entorno": "(Mateo) Ya no me dejan solo ni en el baño."
+      }
+    },
+    "final": {
+      "mejora": "Mateo sigue en tratamiento y lleva meses sin autolesionarse. Hizo la portada del anuario con un dibujo de su perro.",
+      "igual": "Mateo ha tenido recaídas cada vez más espaciadas. Su mamá sabe qué hacer cuando pasa, y él ya no lo esconde.",
+      "empeora": "Mateo está hospitalizado y a salvo. Sus papás empezaron, los dos, las sesiones de orientación que debieron darse desde el primer día."
+    }
   }
 }

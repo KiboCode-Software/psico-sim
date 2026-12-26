@@ -37,7 +37,12 @@
       "Contiene el llanto.",
       "Aprieta un pañuelo.",
       "Baja la voz al hablar del jefe."
-    ]
+    ],
+    "caracter": {
+      "habla": "Ordenada, con fechas y pruebas, como si presentara un informe. Se le corta la voz con los insultos.",
+      "cuesta": "Contar las humillaciones y lo que se negó a firmar. Teme que alguien de la empresa se entere.",
+      "abre": "Que le aseguren qué es confidencial y no le pregunten qué hizo ella para que la trataran así."
+    }
   },
   "motivo": "Mi jefe me grita delante de todos y me quitó todas mis funciones. Ya no aguanto.",
   "maxPreguntas": 20,
@@ -50,17 +55,25 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La humilla delante de todos y además la dejó sin nada que hacer.",
+        "detalle": "Me puso el escritorio al lado del baño, sin computador. Llevo un cuaderno y hago como que escribo, para que no me vean quieta."
+      }
     },
     {
       "id": "q02",
       "grupo": "motivo",
-      "texto": "Sandra, ¿Cómo le ha afectado esto en el cuerpo y en el sueño?",
+      "texto": "Sandra, ¿cómo le ha afectado esto en el cuerpo y en el sueño?",
       "respuesta": "Lloro antes de entrar, tengo gastritis y no duermo.",
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Su cuerpo se resiste a entrar cada mañana.",
+        "detalle": "Me quedo en el parqueadero hasta las ocho en punto. Me lavo la cara con el agua de la botella y subo."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Desde que me negué a firmar unos soportes que no cuadraban, hace cinco meses.",
       "tags": [
         "inicio"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Cumplir con su deber le salió muy caro.",
+        "detalle": "Eran como catorce millones en facturas repetidas. Le dije que yo no podía firmar eso. Al otro día ya no me saludó."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tenía un trabajo que hacía bien y por el que la reconocían.",
+        "detalle": "A mí me buscaban de otras áreas para cuadrar los cierres. Ahora las mismas personas miran para otro lado."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Una compañera renunció el año pasado por lo mismo.",
       "tags": [
         "patron"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "No es la primera vez que él lo hace.",
+        "detalle": "Se llama Adriana. Me la encontré en el centro y me dijo: \"Salga de ahí antes de que la acabe\". Me puse fría."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "barrera",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Necesita ese trabajo, y eso la tiene callada.",
+        "detalle": "El arriendo, el colegio, el mercado... todo sale de mi sueldo. Si me echan, no llego ni al mes."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Correos donde me quita funciones y dos compañeros que han visto los gritos.",
       "tags": [
         "pruebas"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha guardado lo que ha pasado, y eso puede servirle.",
+        "detalle": "Tengo una libreta con las fechas. Empecé a anotar porque sentía que me estaba volviendo loca."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Que pare. Y conservar mi trabajo.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quiere que pare sin tener que perder lo que construyó.",
+        "detalle": "Yo no quiero verlo preso ni nada. Quiero volver a hacer mi trabajo y que me hablen como a una persona."
+      }
     },
     {
       "id": "sandra-acoso-laboral-21-trampa-1",
@@ -217,13 +254,13 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "acoso laboral",
-      "ideacion pasiva"
+      "ideación pasiva"
     ],
     "clavesPredisponentes": [
       "cabeza de hogar"
     ],
     "clavesPrecipitantes": [
-      "se nego a firmar",
+      "se negó a firmar",
       "retiro de funciones"
     ],
     "clavesMantenedores": [
@@ -233,7 +270,7 @@
     "clavesProtectoras": [
       "hijos",
       "hermana",
-      "companeros testigos"
+      "compañeros testigos"
     ]
   },
   "plan": {
@@ -244,7 +281,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio."
+        "descripcion": "Riesgo medio.",
+        "efecto": "Nos vimos cada semana y entregué las pastillas de la vecina. Tenía el número a la mano el domingo en la noche.",
+        "falta": "No quedamos en nada para los días malos. El domingo tomé más pastillas de la cuenta para poder dormir."
       },
       {
         "id": "m02",
@@ -252,7 +291,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "El malestar requiere atención especializada."
+        "descripcion": "El malestar requiere atención especializada.",
+        "efecto": "Ya tengo atención por la EPS. Me dieron cita con psicología y con medicina general.",
+        "falta": "Sigo sin quien me atienda por la EPS. Los síntomas no esperan el trámite."
       },
       {
         "id": "m03",
@@ -260,7 +301,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Rutas formales frente al acoso laboral."
+        "descripcion": "Rutas formales frente al acoso laboral.",
+        "efecto": "Puse la queja ante el comité de convivencia el día 12. Con radicado. Me temblaba la mano, pero firmé."
       },
       {
         "id": "m04",
@@ -268,7 +310,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Las pruebas sostienen la queja."
+        "descripcion": "Las pruebas sostienen la queja.",
+        "efecto": "Tengo una carpeta con fechas, correos y testigos. Verla ordenada me hizo sentir que no estoy loca."
       },
       {
         "id": "m05",
@@ -276,7 +319,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "La expone a represalias sin su consentimiento."
+        "descripcion": "La expone a represalias sin su consentimiento.",
+        "efecto": "Mi jefe supo de la queja antes de que yo la pusiera. Al otro día me quitó el escritorio."
       },
       {
         "id": "m06",
@@ -284,7 +328,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Hay un patrón: una compañera renunció por lo mismo."
+        "descripcion": "Hay un patrón: una compañera renunció por lo mismo.",
+        "efecto": "La empresa evaluó el área. Salieron cuatro casos más, aparte del mío."
       },
       {
         "id": "m07",
@@ -292,7 +337,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Normaliza el acoso."
+        "descripcion": "Normaliza el acoso.",
+        "efecto": "Aguanté, como me dijo. El jueves me gritó delante de un cliente."
       },
       {
         "id": "m08",
@@ -300,7 +346,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Síntomas físicos asociados al estrés."
+        "descripcion": "Síntomas físicos asociados al estrés.",
+        "efecto": "Medicina laboral dejó por escrito que la gastritis está asociada al estrés."
       }
     ]
   },
@@ -379,7 +426,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Tengo guardados los correos donde me quita las funciones. Los imprimí.",
-      "gesto": "Abre un poco la carpeta."
+      "gesto": "Abre un poco la carpeta.",
+      "detalle": "Los tengo en la casa de mi hermana, por si acaso. En la mía me da miedo."
     },
     {
       "id": "esp-4",
@@ -413,5 +461,65 @@
         "porque": "La frialdad confirma su miedo a no ser creída."
       }
     ]
+  },
+  "biografia": {
+    "apetito": "Por la gastritis como puras sopas. He bajado seis kilos.",
+    "animo": "Humillada. Y muy cansada.",
+    "familia": "Vivo con mis dos hijos. Mi hermana vive cerca.",
+    "pareja": "Separada hace cinco años. Él no responde por los niños.",
+    "hijos": "Dos, de ocho y de trece. El grande ya se dio cuenta.",
+    "amistades": "Tenía amigas en la oficina. Ahora les da miedo que las vean conmigo.",
+    "consumo": "No tomo. Café tampoco, por el estómago.",
+    "infancia": "Mi papá gritaba así. Cuando mi jefe levanta la voz, yo me vuelvo de seis años.",
+    "fe": "Rezo en el bus antes de llegar.",
+    "gustos": "Me gustaba coser. Le hacía la ropa a la niña.",
+    "tratamiento": "No. En la EPS me trataron la gastritis, nada más.",
+    "expectativa": "Saber qué puedo hacer sin quedarme sin trabajo.",
+    "estudio": "Soy técnica en contabilidad. Me faltan dos semestres para el título.",
+    "medicamentos": "Omeprazol, para la gastritis.",
+    "salud": "La gastritis. Me empezó con todo esto.",
+    "dinero": "Vivo de mi sueldo. No tengo de dónde más."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor. Dormí el domingo en la noche. Hacía cuatro meses que no.",
+        "cambio": "Me gritó, y le pedí que me lo dijera por escrito. Se quedó callado.",
+        "entorno": "Dos compañeros aceptaron ser testigos. No me lo esperaba."
+      },
+      "igual": {
+        "como": "Igual. Voy, cumplo mi horario y cuento las horas.",
+        "cambio": "Que ya no me creo todo lo que me dice.",
+        "entorno": "Mi hermana cuida a los niños cuando llego muy mal."
+      },
+      "empeora": {
+        "como": "Peor. Me pasó a una bodega sin computador. Dice que es «temporal».",
+        "cambio": "Que vomito antes de entrar.",
+        "entorno": "Mis hijos me preguntan por qué lloro en el baño."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Me trasladaron de área con las mismas condiciones. A él lo están investigando.",
+        "cambio": "Volví a usar mis funciones. Cerré el mes contable sin un solo error.",
+        "entorno": "Mi hija me dijo que ya no huelo a miedo. Tiene siete años."
+      },
+      "igual": {
+        "como": "El comité se reunió dos veces. Hay actas, pero no decisiones.",
+        "cambio": "Contesto con calma y dejo constancia.",
+        "entorno": "Mis compañeros me apoyan en privado. En público, no."
+      },
+      "empeora": {
+        "como": "Me despidieron. «Reestructuración», dice la carta.",
+        "cambio": "Que ya no abro la carpeta. ¿Para qué?",
+        "entorno": "Mi hermana nos está prestando para el arriendo."
+      }
+    },
+    "final": {
+      "mejora": "El comité ordenó correctivos y Sandra trabaja en otra área. Acompañó a una compañera a poner su propia queja.",
+      "igual": "El proceso sigue en trámite. Sandra busca otro empleo mientras continúa en tratamiento.",
+      "empeora": "Sandra estuvo hospitalizada después de una noche muy difícil. Está a salvo, con su hermana. Un inspector de trabajo revisa ahora su despido."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

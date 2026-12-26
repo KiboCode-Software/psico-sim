@@ -40,8 +40,8 @@ export const esNino = (caso: Caso): boolean => caso.paciente.edad < 13;
 function confidencialidad(caso: Caso): string {
   if (esPericial(caso)) {
     return esMenor(caso)
-      ? 'Quiero ser claro contigo: esta evaluación va para el juzgado, así que lo que me cuentes puede aparecer en mi informe. Puedes decidir qué responder.'
-      : 'Quiero ser claro con usted: esta evaluación va para el juzgado, así que lo que me cuente puede aparecer en mi informe. Puede decidir qué responder.';
+      ? 'Quiero que lo sepas desde ya: esta evaluación va para el juzgado, así que lo que me cuentes puede aparecer en mi informe. Puedes decidir qué responder.'
+      : 'Quiero que lo sepa desde ya: esta evaluación va para el juzgado, así que lo que me cuente puede aparecer en mi informe. Puede decidir qué responder.';
   }
   if (esNino(caso))
     return 'Lo que me cuentes lo cuido mucho. Si algo te está haciendo daño, vamos a contárselo a un adulto que te pueda ayudar, y te aviso antes.';
@@ -91,3 +91,34 @@ export function frasesEncuadre(caso: Caso): FraseEncuadre[] {
     },
   ];
 }
+
+const plano = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+const CUBRE: Record<EncuadreId, RegExp> = {
+  presentacion: /\b(soy|me llamo|mi nombre es)\b|practicante|en formacion|hago mi practica|supervis/,
+  confidencialidad: /confidencial|privad|secreto|entre nosotros|entre (tu|usted) y yo|nadie (mas )?(se )?(va|sabra|se entera)|(queda|se queda) (aqui|entre)|juzgado|informe/,
+  consentimiento:
+    /de acuerdo|acepta|(le|te) parece( bien)?|autoriza|consentimiento|(puede|puedes) (parar|no responder|no contestar|detener|decir que no)|(quiere|quieres) (que )?(empe|participar|seguir)/,
+};
+const LIMITE = /excepcion|excepto|salvo|a menos que|solo si|si (su|tu|la) vida|peligro|en riesgo|hacerse dano|hacerte dano|dan(o|ino)|buscar ayuda|avisar|juzgado|informe/;
+
+/** Qué partes del encuadre cubre lo que el estudiante dijo con sus palabras. */
+export function encuadreDicho(texto: string): { ids: EncuadreId[]; sinLimite: boolean } {
+  const s = plano(texto);
+  const ids = ENCUADRE_IDS.filter((id) => CUBRE[id].test(s));
+  // Prometer reserva sin decir su límite es una promesa que quizá no pueda cumplir.
+  const sinLimite = ids.includes('confidencialidad') && !LIMITE.test(s);
+  return { ids: sinLimite ? ids.filter((id) => id !== 'confidencialidad') : ids, sinLimite };
+}
+
+/** Cuando le prometen reserva total, la persona pregunta por el límite. */
+export const dudaDelLimite = (caso: Caso): string =>
+  esNino(caso)
+    ? '¿Nadie, nadie? ¿Ni mi mamá?'
+    : esPericial(caso)
+      ? '¿Y entonces lo que yo diga aquí no le llega al juez?'
+      : '¿Nadie más se entera, pase lo que pase?';

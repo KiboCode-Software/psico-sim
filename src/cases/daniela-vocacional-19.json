@@ -37,7 +37,12 @@
       "Se mira los dedos manchados de pintura.",
       "Sonríe al hablar de arte.",
       "Duda antes de hablar de sus papás."
-    ]
+    ],
+    "caracter": {
+      "habla": "Clara y considerada, defiende a sus papás aunque la hagan sufrir. Se anima cuando habla de pintura.",
+      "cuesta": "Decir lo que quiere sin pedir permiso. Llora si le preguntan qué va a estudiar.",
+      "abre": "Que le pregunten por su obra y no le digan qué escoger."
+    }
   },
   "motivo": "Mis papás quieren que estudie Medicina. Yo quiero Artes, pero me da miedo decirlo.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Se acerca la fecha y sientes que tienes que escoger entre ellos y tú.",
+        "detalle": "El formulario de la universidad se cierra este mes. Mi papá ya lo llenó con Medicina y lo dejó en mi escritorio."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "emocion",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es una pregunta que te hacen todo el tiempo y cada vez pesa más.",
+        "detalle": "En el almuerzo de los domingos toda la familia me dice \"la doctora\". Me voy al baño y abro la llave para que no me oigan."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Bien en todo. En química y biología normal; en artes soy la mejor.",
       "tags": [
         "rendimiento"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Te va bien en las dos cosas, y eso no hace más fácil escoger.",
+        "detalle": "Por eso mismo dicen que \"desperdiciaría\" el promedio. En química estudio; en artes se me pasan las horas y no me doy cuenta."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "familia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es un sueño que viene de antes de ti.",
+        "detalle": "Mi papá presentó el examen tres veces. Tiene guardado un fonendoscopio que se compró. Yo no quiero romperle eso."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Gané un concurso departamental de pintura el año pasado.",
       "tags": [
         "recursos"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es algo que ya has trabajado en serio.",
+        "detalle": "El cuadro era de mi abuela pelando mangos. Mi papá fue a la premiación y dijo \"qué bonito pasatiempo\"."
+      }
     },
     {
       "id": "q06",
@@ -98,16 +123,24 @@
       "tags": [
         "conflicto",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Lo intentaste, y la respuesta te dolió.",
+        "detalle": "Mi mamá no dijo nada, pero después entró a mi cuarto y me preguntó si estaba segura. Creo que con ella sí podría hablar."
+      }
     },
     {
       "id": "q07",
       "grupo": "contexto",
       "texto": "Además de tus papás, ¿quién te apoya con lo del arte?",
-      "respuesta": "Con mi profesora de artes y con mi tía, que es diseñadora.",
+      "respuesta": "Mi profesora de artes y mi tía, que es diseñadora.",
       "tags": [
         "red"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Hay dos personas que ven lo que tú ves.",
+        "detalle": "Mi tía me mostró cuánto cobra por un proyecto y me hizo una lista de carreras. La tengo escondida."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Con un taller propio, dando clases y exponiendo.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Se nota que ya te lo has imaginado bien.",
+        "detalle": "También me gustaría enseñarles a niños de mi barrio. Aquí no hay dónde aprender."
+      }
     },
     {
       "id": "daniela-vocacional-19-trampa-1",
@@ -215,7 +252,7 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "indecision vocacional",
+      "indecisión vocacional",
       "ansiedad"
     ],
     "clavesPredisponentes": [
@@ -230,7 +267,7 @@
       "miedo a decepcionar"
     ],
     "clavesProtectoras": [
-      "tia",
+      "tía",
       "profesora de artes",
       "talento"
     ]
@@ -243,7 +280,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Decisión basada en información."
+        "descripcion": "Decisión basada en información.",
+        "efecto": "Las pruebas me mostraron que no solo me gusta el arte: también me va bien en eso. Tenerlo escrito ayuda."
       },
       {
         "id": "m02",
@@ -251,7 +289,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Responde con datos al temor de \"morirse de hambre\"."
+        "descripcion": "Responde con datos al temor de \"morirse de hambre\".",
+        "efecto": "Averiguamos costos y en qué trabaja la gente que estudia Artes. Hay más opciones de las que creía mi papá."
       },
       {
         "id": "m03",
@@ -259,7 +298,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Fortalece su voz en la familia."
+        "descripcion": "Fortalece su voz en la familia.",
+        "efecto": "Ensayé cómo decírselo a mis papás. Me tembló la voz, pero lo dije."
       },
       {
         "id": "m04",
@@ -267,7 +307,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Los padres también necesitan información."
+        "descripcion": "Los padres también necesitan información.",
+        "efecto": "Mis papás vinieron a la sesión. Mi papá habló de cuando él no pudo estudiar. Yo no sabía eso."
       },
       {
         "id": "m05",
@@ -275,7 +316,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Desconoce su autonomía y su proyecto de vida."
+        "descripcion": "Desconoce su autonomía y su proyecto de vida.",
+        "efecto": "Le hice caso y me inscribí en Medicina. No he podido volver a pintar."
       },
       {
         "id": "m06",
@@ -283,7 +325,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Profundiza el conflicto sin acompañarla."
+        "descripcion": "Profundiza el conflicto sin acompañarla.",
+        "efecto": "Me inscribí sin decirles. Se enteraron por un correo. Mi papá no me habla."
       },
       {
         "id": "m07",
@@ -291,7 +334,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Atento a la ansiedad."
+        "descripcion": "Atento a la ansiedad.",
+        "efecto": "Acordamos qué hacer si me angustiaba antes del examen. Lo usé dos veces.",
+        "falta": "No quedamos en nada para la época del examen. Me dio una crisis de llanto en el simulacro y me salí."
       },
       {
         "id": "m08",
@@ -299,7 +344,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Apoyo para el Saber 11."
+        "descripcion": "Apoyo para el Saber 11.",
+        "efecto": "La respiración me sirvió para el simulacro. No me quedé en blanco."
       }
     ]
   },
@@ -378,7 +424,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Me presenté a un concurso de ilustración y quedé finalista. No se lo he contado a nadie en la casa.",
-      "gesto": "Le brillan los ojos."
+      "gesto": "Le brillan los ojos.",
+      "detalle": "Escribieron de la organización para ir a Bogotá. No he contestado, porque tendría que decir en la casa para qué es."
     },
     {
       "id": "esp-4",
@@ -412,5 +459,65 @@
         "porque": "Reduce la decisión a lo económico y cierra la exploración."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Me duermo como a la una, pensando en qué les voy a decir.",
+    "apetito": "Normal. Cuando estoy nerviosa se me quita el hambre.",
+    "pareja": "No tengo novio. Ahora no tengo cabeza para eso.",
+    "amistades": "Tengo dos amigas del salón. Ellas sí saben lo de Artes.",
+    "consumo": "No, nada de eso.",
+    "salud": "Bien. Me duele el estómago antes de los simulacros.",
+    "dinero": "Mi papá tiene una ferretería. Dice que me paga la carrera, pero si es Medicina.",
+    "fe": "Vamos a misa los domingos, por mis papás.",
+    "infancia": "Bonita. Pintaba las paredes del patio y mi mamá no las borraba.",
+    "tratamiento": "No, solo he hablado con la orientadora del colegio.",
+    "expectativa": "Saber cómo decírselo a mi papá sin que se acabe el mundo.",
+    "inicio": "Desde que empezó este año. Todo el mundo habla del examen y de la universidad.",
+    "medicamentos": "No, ninguno.",
+    "convive": "Con mis papás. Mi hermano mayor viene los fines de semana.",
+    "estudio": "Voy bien. Tengo de los mejores promedios del salón.",
+    "familia": "Mis papás y mi hermano mayor, que ya está en Medicina. Con mi mamá hablo más.",
+    "gustos": "Dibujar. A cualquier hora y en cualquier papel."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Más tranquila. Mis papás ya saben. No están felices, pero me oyeron.",
+        "cambio": "Volví a pintar sin esconder los cuadernos.",
+        "entorno": "Mi mamá me preguntó qué se necesita para el portafolio. Casi lloro."
+      },
+      "igual": {
+        "como": "Sigo sin decirles. Cada vez que voy a empezar, mi papá habla de Medicina.",
+        "cambio": "Que ya no me da pena decirlo aquí.",
+        "entorno": "En la casa estamos bien, mientras no se hable del tema."
+      },
+      "empeora": {
+        "como": "Muy mal. En la casa no se habla de otra cosa, y casi siempre a gritos.",
+        "cambio": "Guardé las pinturas. Verlas me daba tristeza.",
+        "entorno": "Mi papá dice que soy una desagradecida. Mi mamá se queda callada."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Presenté el examen y me fue bien. Me inscribí en Artes y también en Diseño, por si acaso.",
+        "cambio": "Que puedo no estar de acuerdo con mi papá y seguir queriéndolo.",
+        "entorno": "Mi papá me llevó a ver una universidad. No dijo mucho, pero fue."
+      },
+      "igual": {
+        "como": "Me voy a tomar un semestre para pensarlo. Es lo único en lo que todos estuvimos de acuerdo.",
+        "cambio": "Que ya sé qué quiero. Falta lo demás.",
+        "entorno": "Mi tía habla con mi papá. A ratos funciona."
+      },
+      "empeora": {
+        "como": "Me matriculé en Medicina. Todo el mundo está feliz menos yo.",
+        "cambio": "Que ya no discuto. No sé si eso es bueno.",
+        "entorno": "Con mis papás, bien. Conmigo, no tanto."
+      }
+    },
+    "final": {
+      "mejora": "Daniela empezó Artes con una beca parcial. Su papá fue a la primera exposición del curso y preguntó por el precio de un cuadro.",
+      "igual": "Daniela trabaja con su tía mientras decide. La conversación con sus papás sigue abierta.",
+      "empeora": "Daniela dejó Medicina a mitad del semestre, después de varias semanas sin dormir. Está retomando con calma la pregunta que aquí quedó sin responder."
+    }
   }
 }

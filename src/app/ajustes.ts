@@ -13,9 +13,15 @@ interface Ajustes {
   ambiente: boolean;
   /** Muestra frases sugeridas en la entrevista. */
   guia: boolean;
+  /** Sin ayudas en pantalla: solo la persona, tus palabras y tus notas. */
+  realista: boolean;
+  /** Conversación libre con IA. `null`: todavía no ha decidido. Lo que escribe sale del equipo. */
+  ia: boolean | null;
+  /** A quién aceptó enviarlo, tal como se le dijo. */
+  iaServicio: string | null;
 }
 
-const INICIAL: Ajustes = { letra: 0, voz: false, ambiente: false, guia: true };
+const INICIAL: Ajustes = { letra: 0, voz: false, ambiente: false, guia: true, realista: false, ia: null, iaServicio: null };
 
 function leer(): Ajustes {
   try {
@@ -34,9 +40,9 @@ export const useAjustes = create<AjustesState>((set, get) => ({
   ...leer(),
   cambiar: (p) => {
     set(p);
-    const { letra, voz, ambiente, guia } = get();
+    const { letra, voz, ambiente, guia, realista, ia, iaServicio } = get();
     try {
-      localStorage.setItem(KEY, JSON.stringify({ letra, voz, ambiente, guia }));
+      localStorage.setItem(KEY, JSON.stringify({ letra, voz, ambiente, guia, realista, ia, iaServicio }));
     } catch {
       // sin almacenamiento: el ajuste dura hasta recargar
     }

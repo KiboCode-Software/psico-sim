@@ -37,7 +37,12 @@
       "Mira la hora: tiene que volver a vender.",
       "Se pasa la mano por la cara.",
       "Sonríe al hablar de sus hijos."
-    ]
+    ],
+    "caracter": {
+      "habla": "Reservada y digna, con giros venezolanos suaves. Contesta lo justo y aclara que no pide limosna.",
+      "cuesta": "Hablar de su mamá y de lo que le gritan en la calle. Le preocupa lo de sus papeles.",
+      "abre": "Que le ofrezcan ayuda concreta sin lástima y le pregunten por sus hijos."
+    }
   },
   "motivo": "Llegué hace un año con mis dos hijos. No conozco a nadie y estoy agotada.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Llega cansada de sostener todo por su cuenta.",
+        "detalle": "Salgo a las cuatro de la mañana con dos termos. Hay días en que los niños van conmigo porque no tengo con quién dejarlos."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "De día aguanta por ellos y de noche se le viene todo.",
+        "detalle": "Me tapo la boca con la almohada para que no me oigan. El grande una vez me dijo: \"Mami, yo no estaba dormido\"."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "El menor tiene asma y no lo he podido llevar al médico.",
       "tags": [
         "necesidad"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le preocupa la salud del más pequeño.",
+        "detalle": "En la última crisis se puso morado de los labios. El inhalador ya casi se acaba y lo hago rendir."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Dejó a su gente, y además el papá de los niños no responde.",
+        "detalle": "Mi mamá me dio su cadena para que la vendiera por el camino. No la vendí. La tengo aquí puesta."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Tengo el PPT en trámite. Los niños están en el colegio.",
       "tags": [
         "ruta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha logrado lo del colegio aun con los papeles en trámite.",
+        "detalle": "Madrugué cinco veces a esa oficina. Siempre falta una hoja. Me da miedo que me la nieguen."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es muy poca gente para tanta carga.",
+        "detalle": "Se llama Nubia. Le pago con tinto y le barro el patio. No me gusta deberle a nadie."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "A veces me gritan en la calle \"vuelva a su país\".",
       "tags": [
         "discriminacion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Eso duele, y más delante de sus hijos.",
+        "detalle": "La niña del salón le dijo a mi hijo que nosotros veníamos a robar. Llegó preguntándome si era verdad."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Mis hijos. Quiero que estudien.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Sus hijos son lo que la levanta.",
+        "detalle": "El grande quiere ser médico, para curar al hermanito. Le va muy bien en matemáticas."
+      }
     },
     {
       "id": "yorbelis-migracion-27-trampa-1",
@@ -217,24 +254,24 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "agotamiento",
-      "ideacion pasiva"
+      "ideación pasiva"
     ],
     "clavesPredisponentes": [
-      "separacion de su familia"
+      "separación de su familia"
     ],
     "clavesPrecipitantes": [
-      "migracion",
+      "migración",
       "abandono de la pareja"
     ],
     "clavesMantenedores": [
       "aislamiento",
-      "necesidades basicas",
-      "discriminacion"
+      "necesidades básicas",
+      "discriminación"
     ],
     "clavesProtectoras": [
       "hijos",
       "vecina",
-      "mama"
+      "mamá"
     ]
   },
   "plan": {
@@ -245,7 +282,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio."
+        "descripcion": "Riesgo medio.",
+        "efecto": "Usted me llamó cada semana, como dijo. Una se acostumbra a que no llamen.",
+        "falta": "No quedamos en cuándo hablábamos. Yo no iba a llamar a molestar."
       },
       {
         "id": "m02",
@@ -253,7 +292,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Ideación frecuente requiere atención."
+        "descripcion": "Ideación frecuente requiere atención.",
+        "efecto": "Tengo mi cita con una psicóloga. Es solo para mí. Eso no lo tenía.",
+        "falta": "No tengo con quién hablar de esto. Se me junta todo en la noche."
       },
       {
         "id": "m03",
@@ -261,7 +302,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Necesidad urgente de su hijo."
+        "descripcion": "Necesidad urgente de su hijo.",
+        "efecto": "Ya afiliaron al niño. Le dieron el inhalador y el control. Dormí esa noche, chama no... dormí."
       },
       {
         "id": "m04",
@@ -269,7 +311,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Alimentación, empleo y orientación jurídica."
+        "descripcion": "Alimentación, empleo y orientación jurídica.",
+        "efecto": "Me conectaron con una organización. Me ayudan con el mercado y con los papeles, sin humillarla a una."
       },
       {
         "id": "m05",
@@ -277,7 +320,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Construir red en la ciudad."
+        "descripcion": "Construir red en la ciudad.",
+        "efecto": "Fui al grupo de mujeres. Llevé arepas y me pidieron la receta."
       },
       {
         "id": "m06",
@@ -285,7 +329,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "No es tu función y rompe la confianza; tiene trámite en curso."
+        "descripcion": "No es tu función y rompe la confianza; tiene trámite en curso.",
+        "efecto": "Usted me reportó. Me escondí cuatro días con los niños. No le vuelvo a contar nada a nadie."
       },
       {
         "id": "m07",
@@ -293,7 +338,8 @@
         "coste": 5,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Desconoce las causas de su malestar."
+        "descripcion": "Desconoce las causas de su malestar.",
+        "efecto": "Hicimos los ejercicios de relajación. Pero con la nevera vacía no se relaja nadie."
       },
       {
         "id": "m08",
@@ -301,7 +347,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Su malestar tiene causas reales."
+        "descripcion": "Su malestar tiene causas reales.",
+        "efecto": "Que me dijera que lo que vivo es duro, y que no es que yo sea débil, me hizo bien."
       }
     ]
   },
@@ -380,7 +427,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Mi mamá se quedó allá. No sé si la voy a volver a ver.",
-      "gesto": "Se le llenan los ojos de lágrimas."
+      "gesto": "Se le llenan los ojos de lágrimas.",
+      "detalle": "Los domingos me dice que está gorda y contenta. La última vez la vi por videollamada y estaba flaquita."
     },
     {
       "id": "esp-4",
@@ -414,5 +462,66 @@
         "porque": "La ambigüedad confirma su temor y la lleva a ocultar sus necesidades."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Duermo tres o cuatro horas. Me acuesto pensando en la plata del día siguiente.",
+    "apetito": "Primero comen ellos. Si queda, como yo.",
+    "pareja": "No. El papá de los niños se fue a Perú y no contesta.",
+    "salud": "Me duele mucho la espalda por cargar los termos. No he ido al médico.",
+    "consumo": "No, nada.",
+    "ocupacion": "Allá era auxiliar de preescolar. Aquí vendo tinto.",
+    "estudio": "Hice dos años de Educación. No terminé.",
+    "infancia": "Humilde, pero feliz. Mi mamá nos cantaba para dormir.",
+    "fe": "Mucha. Si no fuera por eso...",
+    "gustos": "Cocinar hallacas. En diciembre hice poquitas, para los tres.",
+    "tratamiento": "No. Pensé que eso costaba.",
+    "expectativa": "Que me orienten con lo del niño. Y poder descansar un poquito la cabeza.",
+    "inicio": "Desde que llegué, hace un año. Pero estos últimos meses ya no doy más.",
+    "medicamentos": "Algo para el dolor de espalda, de vez en cuando.",
+    "convive": "En un cuarto arrendado, los tres.",
+    "tieneHijos": "Dos varones. El mayor tiene nueve y el menor, cinco.",
+    "amistades": "Aquí, solo la vecina. Uno no tiene tiempo ni de hacer amigos."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor, gracias. Los niños comieron tres veces todos los días de esta semana.",
+        "cambio": "Canté lavando la ropa. Mi hija se me quedó mirando.",
+        "entorno": "La vecina me cuida a los niños dos tardes. Yo le hago el almuerzo."
+      },
+      "igual": {
+        "como": "Ahí, resolviendo. Un día se vende y otro no.",
+        "cambio": "Que lloro menos delante de los niños.",
+        "entorno": "La vecina sigue pendiente. Los demás, usted sabe cómo miran."
+      },
+      "empeora": {
+        "como": "Mal. Nos sacaron de la pieza. Estamos donde una conocida, por unos días.",
+        "cambio": "Que ya no le contesto a mi mamá los domingos. ¿Qué le digo?",
+        "entorno": "Al niño le dijeron en el colegio que se devuelva para su país."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Tengo el permiso y un trabajo en una panadería. Con contrato, para que lo sepa.",
+        "cambio": "Hice planes para diciembre. Hacía mucho que no pensaba tan lejos.",
+        "entorno": "En el grupo me pusieron a organizar la olla de los viernes."
+      },
+      "igual": {
+        "como": "Los papeles van andando. El trabajo, por días.",
+        "cambio": "Que pido ayuda sin sentir que mendigo.",
+        "entorno": "Tengo a la vecina y a dos del grupo."
+      },
+      "empeora": {
+        "como": "El niño estuvo hospitalizado por el asma. No teníamos el inhalador.",
+        "cambio": "Que estoy cansada de estar cansada.",
+        "entorno": "No conozco a nadie nuevo. Trabajo y duermo."
+      }
+    },
+    "final": {
+      "mejora": "Yorbelis trabaja con contrato y coordina la olla de los viernes. Su mamá vino a visitarla en diciembre.",
+      "igual": "Yorbelis tiene los papeles en trámite y trabajo por días. Sigue en atención psicológica y ya no está a solas.",
+      "empeora": "Yorbelis fue atendida en urgencias por ideas de muerte. Está a salvo. Una vecina cuidó a los niños esa noche y avisó a tiempo."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

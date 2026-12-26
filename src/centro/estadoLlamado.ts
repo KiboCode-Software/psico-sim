@@ -8,7 +8,9 @@ interface LlamadoState {
   caso: Caso | null;
   /** Paciente elegido mientras otra sesión sigue abierta: hay que decidir antes. */
   enEspera: Caso | null;
-  llamar: (caso: Caso, descartarActual?: boolean) => void;
+  /** Sesión cerrada desde la que continúa el proceso. Vacío: empieza de cero. */
+  previa: string | null;
+  llamar: (caso: Caso, opciones?: { descartarActual?: boolean; previa?: string | null }) => void;
   cancelar: () => void;
 }
 
@@ -22,20 +24,21 @@ const reducido = () =>
 export const useLlamado = create<LlamadoState>((set, get) => ({
   caso: null,
   enEspera: null,
+  previa: null,
   cancelar: () => set({ enEspera: null }),
-  llamar: (caso, descartarActual = false) => {
+  llamar: (caso, { descartarActual = false, previa = null } = {}) => {
     if (get().caso) return;
     if (!descartarActual && cargarSesionActiva()) {
-      set({ enEspera: caso });
+      set({ enEspera: caso, previa });
       return;
     }
-    set({ caso, enEspera: null });
+    set({ caso, enEspera: null, previa });
     // En la recepción se ve al paciente levantarse y caminas hasta la puerta.
     const enRecepcion = ['', '#/'].includes(window.location.hash);
     window.setTimeout(() => {
-      useStore.getState().iniciarCaso(caso.id);
+      if (!previa || !useStore.getState().continuarProceso(previa)) useStore.getState().iniciarCaso(caso.id);
       ir('/consultorio');
-      set({ caso: null });
+      set({ caso: null, previa: null });
     }, reducido() ? 200 : enRecepcion ? 2200 : 1400);
   },
 }));

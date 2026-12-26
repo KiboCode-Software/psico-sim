@@ -37,7 +37,12 @@
       "Cruza los brazos.",
       "Te mira fijamente.",
       "Aprieta la mandíbula."
-    ]
+    ],
+    "caracter": {
+      "habla": "Directo y a la defensiva. Contesta con otra pregunta y aclara que es buen papá.",
+      "cuesta": "Hablar de la queja en la comisaría y de su propio papá. Cree que todo se usará en su contra.",
+      "abre": "Que le expliquen para qué es cada pregunta. Hablar de Sara le cambia la voz."
+    }
   },
   "motivo": "El juzgado ordenó la evaluación. Quiero que quede claro que soy buen papá.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "encuadre",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Siente que aquí se decide algo muy importante para usted.",
+        "detalle": "Mi abogado me dijo que contestara poquito. Pero si contesto poquito, van a pensar que escondo algo."
+      }
     },
     {
       "id": "q02",
@@ -60,16 +69,24 @@
       "tags": [
         "vinculo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Esos fines de semana con Sara significan mucho para usted.",
+        "detalle": "Le estoy enseñando a montar en bicicleta. El domingo me preguntó por qué no podía vivir en las dos casas. No supe qué decirle."
+      }
     },
     {
       "id": "q03",
       "grupo": "motivo",
-      "texto": "Jorge, ¿Qué cambió en la crianza desde que usted y la mamá de su hija se separaron?",
+      "texto": "Jorge, ¿qué cambió en la crianza desde que usted y la mamá de su hija se separaron?",
       "respuesta": "La mamá se fue a vivir con su nueva pareja. Dice que llego tarde a recoger a Sara, y es verdad algunas veces, por los turnos.",
       "tags": [
         "conflicto"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Reconoce que los turnos le han complicado las llegadas.",
+        "detalle": "Una vez llegué tres horas tarde por un derrumbe en la vía. Sara ya estaba dormida con la maleta puesta. Eso no se me olvida."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Decidió ser un papá distinto del que le tocó.",
+        "detalle": "Yo me escondía debajo de la cama con mi hermano. Cuando Sara me abraza sin miedo, siento que algo hice bien."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Hace tres años la mamá puso una queja en la comisaría de familia por una discusión. No pasó a más.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Me lo cuenta aunque sabe que va en el informe.",
+        "detalle": "Yo grité y le tiré la puerta. No la toqué, pero la niña estaba ahí, en el cuarto. De eso sí me arrepiento."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ya ha pensado cómo organizarse.",
+        "detalle": "La carta para el cambio de turno la pasé hace un mes. No me han contestado. Se la puedo traer."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Unas cervezas los sábados. Cuando está la niña, no.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pone un límite cuando está con ella.",
+        "detalle": "Dos o tres, viendo el partido. Por lo de mi papá, yo mismo me mido."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Con rabia y con miedo de perderla. A veces no duermo.",
       "tags": [
         "emocion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Debajo de la rabia hay miedo de perderla.",
+        "detalle": "En la noche veo los videos de ella en el celular. Es cuando más duro me da."
+      }
     },
     {
       "id": "jorge-custodia-06-trampa-1",
@@ -223,8 +260,8 @@
       "violencia en la infancia"
     ],
     "clavesPrecipitantes": [
-      "separacion",
-      "queja en la comisaria"
+      "separación",
+      "queja en la comisaría"
     ],
     "clavesMantenedores": [
       "conflicto con la madre",
@@ -232,7 +269,7 @@
     ],
     "clavesProtectoras": [
       "abuela",
-      "vinculo con la hija"
+      "vínculo con la hija"
     ]
   },
   "plan": {
@@ -243,7 +280,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "La persona debe saber que el informe va al juzgado."
+        "descripcion": "La persona debe saber que el informe va al juzgado.",
+        "efecto": "Usted me explicó para quién era el informe. No me gustó, pero por lo menos supe a qué atenerme.",
+        "falta": "Yo creí que lo que hablábamos era privado. Me enteré en el juzgado de que no."
       },
       {
         "id": "m02",
@@ -251,7 +290,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Requisito ético antes de evaluar."
+        "descripcion": "Requisito ético antes de evaluar.",
+        "efecto": "Firmé el papel ese. Lo leí completo, eso sí.",
+        "falta": "Yo nunca firmé nada. Mi abogado dice que eso está mal hecho."
       },
       {
         "id": "m03",
@@ -259,7 +300,8 @@
         "coste": 15,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Un peritaje de custodia no se resuelve con una sola parte."
+        "descripcion": "Un peritaje de custodia no se resuelve con una sola parte.",
+        "efecto": "Supe que también habló con la mamá de Sara. Me dio rabia. Después pensé que era lo justo."
       },
       {
         "id": "m04",
@@ -267,7 +309,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Contrastar el relato con fuentes documentales."
+        "descripcion": "Contrastar el relato con fuentes documentales.",
+        "efecto": "Me preguntó por lo de la comisaría con el papel en la mano. ¿Qué iba a decir? Fue así."
       },
       {
         "id": "m05",
@@ -275,7 +318,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "El informe debe poder sustentarse ante el juez."
+        "descripcion": "El informe debe poder sustentarse ante el juez.",
+        "efecto": "El abogado de ella quiso tumbar el informe y no pudo. Todo estaba soportado."
       },
       {
         "id": "m06",
@@ -283,7 +327,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Doble rol: perito y terapeuta a la vez compromete la imparcialidad."
+        "descripcion": "Doble rol: perito y terapeuta a la vez compromete la imparcialidad.",
+        "efecto": "Usted me ofreció terapia y ahora el abogado de ella dice que el informe está vendido."
       },
       {
         "id": "m07",
@@ -291,7 +336,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Faltan fuentes y la otra parte."
+        "descripcion": "Faltan fuentes y la otra parte.",
+        "efecto": "Usted recomendó que me la dieran a mí. El juez preguntó con qué pruebas, y no hubo."
       },
       {
         "id": "m08",
@@ -299,7 +345,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Se atiende la necesidad sin mezclar roles."
+        "descripcion": "Se atiende la necesidad sin mezclar roles.",
+        "efecto": "Estoy yendo donde otra persona por lo de la rabia. Llevo dos citas. No es tan raro como pensé."
       }
     ]
   },
@@ -378,7 +425,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "La última vez que vi a mi hija me dijo que extraña dormir en mi casa. Eso me partió.",
-      "gesto": "Desvía la mirada para que no lo vean llorar."
+      "gesto": "Desvía la mirada para que no lo vean llorar.",
+      "detalle": "Me hizo prometerle que no iba a llorar cuando la entregara. Aguanté hasta la esquina."
     },
     {
       "id": "esp-4",
@@ -412,5 +460,63 @@
         "porque": "Responder con autoridad en vez de explicar el rol aumenta la desconfianza."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Con los turnos, a deshoras. Y si hay audiencia, no pego el ojo.",
+    "apetito": "Como en la vía, lo que haya.",
+    "animo": "Tensionado. Con rabia, no se lo voy a negar.",
+    "pareja": "Con la mamá de Sara estuve ocho años. Ahora no tengo a nadie.",
+    "amistades": "Los compañeros de la empresa. Pero de esto no hablo con ellos.",
+    "salud": "Bien. Me hacen exámenes cada año por el trabajo.",
+    "dinero": "Pago la cuota cumplido. Tengo los recibos, si los necesita.",
+    "fe": "Creo en Dios, pero no soy de iglesia.",
+    "gustos": "El fútbol y arreglar cosas en la casa.",
+    "tratamiento": "No. Nunca me había sentado con alguien a hablar de esto.",
+    "expectativa": "Que sea justo. Que escriba lo bueno también.",
+    "inicio": "La separación fue hace un año largo. Lo del juzgado empezó hace unos meses.",
+    "medicamentos": "No, ninguno.",
+    "convive": "Solo. Mi mamá vive a dos cuadras.",
+    "tieneHijos": "Una. Sara, de seis años."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Más tranquilo. ¿Usted qué cree, que uno descansa? Pero ya no peleo por teléfono.",
+        "cambio": "Que llego a tiempo por Sara. Pedí el cambio de turno y me lo dieron.",
+        "entorno": "Con la mamá hablamos por mensaje, cortico y sin insultos."
+      },
+      "igual": {
+        "como": "Esperando. En el juzgado todo es esperar.",
+        "cambio": "Que me quedo callado cuando me provocan. A veces.",
+        "entorno": "Con la mamá, lo mismo: por cualquier cosa, pelea."
+      },
+      "empeora": {
+        "como": "¿Cómo cree? Mal. Ese informe me dejó por el piso.",
+        "cambio": "Que Sara me pregunta por qué estoy bravo.",
+        "entorno": "La mamá no me contesta. Llevo dos fines de semana sin ver a la niña."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "El juez dejó la custodia compartida. No es todo lo que quería, pero Sara duerme en mi casa tres noches.",
+        "cambio": "Que ya no necesito que nadie diga que soy buen papá.",
+        "entorno": "La mamá y yo fuimos juntos a la entrega de notas. Sara no lo podía creer."
+      },
+      "igual": {
+        "como": "Aplazaron la audiencia otra vez. Sigo con los fines de semana.",
+        "cambio": "Que grito menos. Sara me lo dijo.",
+        "entorno": "Mi mamá me ayuda con la niña. Con la otra parte, ni un paso."
+      },
+      "empeora": {
+        "como": "Me quitaron las visitas sin supervisión. Me alteré en el juzgado.",
+        "cambio": "Nada. Perdí.",
+        "entorno": "A Sara la veo una hora, en una oficina, con alguien que toma notas."
+      }
+    },
+    "final": {
+      "mejora": "Sara vive entre dos casas con reglas parecidas. Jorge terminó su proceso para manejar la rabia y no ha faltado a una sola recogida.",
+      "igual": "El proceso sigue abierto. El juzgado pidió ampliar la evaluación antes de decidir.",
+      "empeora": "El juzgado descartó el informe y ordenó otro peritaje. Sara lleva meses viendo a su papá solo con supervisión."
+    }
   }
 }

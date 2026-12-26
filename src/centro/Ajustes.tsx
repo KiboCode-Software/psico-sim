@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TAMANOS, useAjustes } from '@/app/ajustes';
 import { ir } from '@/app/router';
 import { t } from '@/i18n';
+import { useIA } from '@/paciente/ia';
 import { callar, vocesLocales, vozDisponible } from '@/paciente/voz';
 import { Icono } from './Icono';
 import { useRecorrido } from './estadoRecorrido';
@@ -10,7 +11,8 @@ const NOMBRES = ['Normal', 'Grande', 'Muy grande'];
 
 /** Botón de ajustes de lectura y sonido, igual en el centro y en el consultorio. */
 export function Ajustes({ className }: { className: string }) {
-  const { letra, voz, ambiente, cambiar } = useAjustes();
+  const { letra, voz, ambiente, realista, ia, cambiar } = useAjustes();
+  const { servicio, consultar } = useIA();
   const [abierto, setAbierto] = useState(false);
   const [hayVoz, setHayVoz] = useState(() => vocesLocales().length > 0);
   const caja = useRef<HTMLDivElement>(null);
@@ -27,6 +29,7 @@ export function Ajustes({ className }: { className: string }) {
 
   useEffect(() => {
     if (!abierto) return;
+    void consultar();
     const fuera = (e: PointerEvent) => {
       if (!caja.current?.contains(e.target as Node)) setAbierto(false);
     };
@@ -41,7 +44,7 @@ export function Ajustes({ className }: { className: string }) {
       window.removeEventListener('pointerdown', fuera);
       window.removeEventListener('keydown', tecla);
     };
-  }, [abierto]);
+  }, [abierto, consultar]);
 
   /** Repite la parte del lugar donde estás; desde otra área, vuelve a la recepción. */
   const repetir = () => {
@@ -76,6 +79,25 @@ export function Ajustes({ className }: { className: string }) {
               ))}
             </div>
           </fieldset>
+          <label>
+            <input
+              type="checkbox"
+              checked={ia === true && servicio !== null}
+              disabled={servicio === null}
+              onChange={(e) => cambiar({ ia: e.target.checked, iaServicio: servicio })}
+            />
+            <span>
+              {t.ajustes.ia}
+              <small>{servicio ? t.ajustes.iaNota.replace('{servicio}', servicio) : t.ajustes.iaFalta}</small>
+            </span>
+          </label>
+          <label>
+            <input type="checkbox" checked={realista} onChange={(e) => cambiar({ realista: e.target.checked })} />
+            <span>
+              {t.ajustes.realista}
+              <small>{t.ajustes.realistaNota}</small>
+            </span>
+          </label>
           <label>
             <input
               type="checkbox"

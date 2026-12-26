@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/paciente.ts": {
+      "maxDuration": 20,
+      "includeFiles": "src/cases/*.json"
+    }
+  }
+}

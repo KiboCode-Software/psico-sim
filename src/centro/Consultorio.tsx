@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '@/app/store';
 import { ir } from '@/app/router';
 import { Reloj } from '@/app/Reloj';
 import { Stepper } from '@/app/Stepper';
-import { relojAgotado } from '@/engine/engine';
+import { relojAgotado, tiempoRestante } from '@/engine/engine';
 import type { Caso } from '@/cases/schema';
 import type { SesionEstado } from '@/engine/types';
 import { Llegada } from '@/phases/Llegada';
@@ -14,7 +14,7 @@ import { Plan } from '@/phases/Plan';
 import { Revision } from '@/phases/Revision';
 import { t } from '@/i18n';
 import { llueveEn, momentoDelDia, useAhora } from '@/paciente/vivo';
-import { useAmbiente } from '@/paciente/ambiente';
+import { toques, useAmbiente } from '@/paciente/ambiente';
 import { useAjustes } from '@/app/ajustes';
 import { Ajustes } from './Ajustes';
 import { usePausa } from './estadoPausa';
@@ -28,7 +28,7 @@ import { EscenaConsultorio } from './EscenaConsultorio';
 import { LecturaPaciente } from './LecturaPaciente';
 import { Icono } from './Icono';
 import { usePacienteAutonomo } from '@/paciente/autonomo';
-import { useConversacion } from '@/paciente/conversacion';
+import { decirEnEscena, useConversacion } from '@/paciente/conversacion';
 import { estadoAnimico, fraseCuidado } from '@/paciente/mood';
 import type { Cuidado } from '@/engine/types';
 
@@ -67,6 +67,28 @@ function pasosConsulta(caso: Caso, fase: SesionEstado['fase'], conPaciente: bool
   return conPaciente ? pasos : pasos.slice(2);
 }
 
+/** Minutos en que alguien toca la puerta para avisar cuánto queda. */
+const AVISOS_TIEMPO = [15, 5];
+
+/** Avisa una vez al cruzar cada marca, como lo haría la recepción del centro. */
+function useAvisoTiempo(restante: number, conPaciente: boolean, sonido: boolean): number | null {
+  const previo = useRef(restante);
+  const [aviso, setAviso] = useState<number | null>(null);
+  useEffect(() => {
+    const cruzo = AVISOS_TIEMPO.some((m) => previo.current > m && restante <= m);
+    previo.current = restante;
+    if (!cruzo || !conPaciente || restante === 0) return;
+    setAviso(restante);
+    if (sonido) toques();
+  }, [restante, conPaciente, sonido]);
+  useEffect(() => {
+    if (aviso === null) return;
+    const id = window.setTimeout(() => setAviso(null), 8000);
+    return () => window.clearTimeout(id);
+  }, [aviso]);
+  return aviso;
+}
+
 /** La sesión a pantalla completa: el cuarto arriba, la mesa de trabajo abajo. */
 function ConsultaInmersiva({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
   const [cajon, setCajon] = useState(false);
@@ -80,21 +102,22 @@ function ConsultaInmersiva({ caso, sesion }: { caso: Caso; sesion: SesionEstado 
       conv.marcar(40000);
       return;
     }
+    // Agradece (o rechaza) el gesto sin pasar por «está pensando».
     conv.marcar();
-    window.setTimeout(() => {
-      const st = useStore.getState();
-      if (!st.sesion || !st.caso) return;
-      const frase = fraseCuidado(st.caso, estadoAnimico(st.caso, st.sesion).reaccion);
-      if (frase) conv.responder({ texto: frase, gesto: tipo === 'agua' ? 'Recibe el vaso de agua.' : 'Mira la caja de pañuelos.' });
-    }, 700);
+    const st = useStore.getState();
+    if (!st.sesion || conv.pensando) return;
+    const frase = fraseCuidado(caso, estadoAnimico(caso, st.sesion).reaccion);
+    if (frase) decirEnEscena(caso, frase, tipo === 'agua' ? 'Recibe el vaso de agua.' : 'Mira la caja de pañuelos.');
   };
   const conPaciente = ['llegada', 'entrevista', 'riesgo'].includes(sesion.fase);
   const ahora = useAhora(60000);
   const momento = momentoDelDia(ahora);
-  useAmbiente(useAjustes((s) => s.ambiente), llueveEn(ahora));
+  const { ambiente, realista } = useAjustes();
+  useAmbiente(ambiente, llueveEn(ahora));
+  const tiempo = useAvisoTiempo(tiempoRestante(sesion), conPaciente, ambiente);
   const pausar = usePausa((s) => s.abrir);
   const escribirNotas = useStore((s) => s.escribirNotas);
-  const registros = notasDe(caso, sesion).length;
+  const registros = realista && sesion.fase !== 'revision' ? null : notasDe(caso, sesion).length;
 
   // Espera a que se abra la escena antes de empezar a mostrarla.
   const vez = useRecorrido((s) => s.vez);
@@ -153,6 +176,12 @@ function ConsultaInmersiva({ caso, sesion }: { caso: Caso; sesion: SesionEstado 
           </div>
         </header>
 
+        {tiempo !== null && (
+          <p className="inm-aviso-tiempo" role="status">
+            {t.reloj.quedan.replace('{min}', String(tiempo))}
+          </p>
+        )}
+
         <div className="inm-ruta">
           <Stepper fase={sesion.fase} />
         </div>
@@ -186,7 +215,7 @@ function ConsultaInmersiva({ caso, sesion }: { caso: Caso; sesion: SesionEstado 
         >
           <Icono nombre="documento" />
           <span>Expediente y notas</span>
-          <span className="inm-libreta-n">{registros}</span>
+          {registros !== null && <span className="inm-libreta-n">{registros}</span>}
         </button>
         </div>
       </div>
@@ -235,7 +264,7 @@ function ConsultaInmersiva({ caso, sesion }: { caso: Caso; sesion: SesionEstado 
               </dl>
               <p className="ficha-motivo">{motivoCita(caso)}</p>
             </section>
-            {conPaciente && <LecturaPaciente caso={caso} sesion={sesion} />}
+            {conPaciente && !realista && <LecturaPaciente caso={caso} sesion={sesion} />}
             <section className="notas-propias">
               <label htmlFor="notas-propias" className="lateral-titulo">
                 {t.centro.consulta.notasPropias}
@@ -278,7 +307,7 @@ function Fase({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
     case 'riesgo':
       return <Riesgo caso={caso} sesion={sesion} />;
     case 'formulacion':
-      return <Formulacion sesion={sesion} />;
+      return <Formulacion caso={caso} sesion={sesion} />;
     case 'plan':
       return <Plan caso={caso} sesion={sesion} />;
     case 'revision':

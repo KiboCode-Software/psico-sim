@@ -37,7 +37,12 @@
       "Se toca el pecho.",
       "Habla rápido.",
       "Revisa dónde está la puerta."
-    ]
+    ],
+    "caracter": {
+      "habla": "Conversadora y gráfica: describe lo que siente con comparaciones. Se interrumpe para revisar cómo está respirando.",
+      "cuesta": "Reconocer cuántas cosas dejó de hacer. Teme que piensen que exagera.",
+      "abre": "Que le crean que lo que siente es real aunque los exámenes salgan bien."
+    }
   },
   "motivo": "Pensé que me estaba dando un infarto en el Transcaribe. Ya me revisaron y no tengo nada.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "En ese momento de verdad creyó que se moría.",
+        "detalle": "Me bajé donde no era y me senté en el andén. Una señora me echaba aire con un cuaderno. Yo le di el teléfono de mi mamá, por si acaso."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "frecuencia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ahora vive pendiente de que le vuelva a dar.",
+        "detalle": "Me tomo el pulso todo el día. En la ducha, en la cama. Si sube un poquito, ya empiezo a sudar."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Ya no cojo bus ni voy a centros comerciales. Pido domicilio para todo y trabajo desde la casa.",
       "tags": [
         "evitacion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El miedo le ha ido achicando los espacios.",
+        "detalle": "Primero dejé el Transcaribe, después el centro comercial. La semana pasada no fui a la tienda de la esquina."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "precipitante",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Llegó con el cuerpo muy cansado y muy acelerado.",
+        "detalle": "Llevaba tres noches durmiendo dos horas. El cliente cambió todo a última hora y yo no supe decir que no."
+      }
     },
     {
       "id": "q05",
@@ -88,17 +109,25 @@
       "respuesta": "Siempre he sido nerviosa, desde el colegio.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Los nervios ya la acompañaban desde antes.",
+        "detalle": "Antes de las exposiciones vomitaba. Mi mamá es igual: si uno se demora, ya está llamando a los hospitales."
+      }
     },
     {
       "id": "q06",
       "grupo": "contexto",
       "texto": "¿Quién la acompaña en esto y cómo ha reaccionado?",
-      "respuesta": "Con mi novio. Él me acompaña a todo, pero ya se está cansando.",
+      "respuesta": "Mi novio. Él me acompaña a todo, pero ya se está cansando.",
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Él la acompaña, y a usted le preocupa que se canse.",
+        "detalle": "El viernes me dijo: \"Yo soy tu novio, no tu enfermero\". Después me pidió perdón, pero quedó dicho."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Unas cinco tazas de café al día.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es bastante, sobre todo cuando el corazón ya anda acelerado.",
+        "detalle": "La última me la tomo como a las nueve de la noche, para rendir. No había pensado que eso tuviera que ver."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Ir a la playa con mis amigas y volver a la oficina.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quiere recuperar cosas que le gustaban mucho.",
+        "detalle": "Mis amigas hacen un plan de playa cada mes. Ya ni me preguntan, me mandan las fotos."
+      }
     },
     {
       "id": "paula-panico-11-trampa-1",
@@ -215,19 +252,19 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "crisis de panico",
-      "evitacion"
+      "crisis de pánico",
+      "evitación"
     ],
     "clavesPredisponentes": [
       "ansiedad desde el colegio"
     ],
     "clavesPrecipitantes": [
       "trabajo nocturno",
-      "cafe"
+      "café"
     ],
     "clavesMantenedores": [
-      "evitacion",
-      "acompanamiento del novio"
+      "evitación",
+      "acompañamiento del novio"
     ],
     "clavesProtectoras": [
       "novio",
@@ -242,7 +279,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Entender que los síntomas son intensos pero no peligrosos."
+        "descripcion": "Entender que los síntomas son intensos pero no peligrosos.",
+        "efecto": "Lo de la alarma que suena sin incendio me quedó clarísimo. La oigo y digo: falsa alarma."
       },
       {
         "id": "m02",
@@ -250,7 +288,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Herramienta para las crisis."
+        "descripcion": "Herramienta para las crisis.",
+        "efecto": "Practico la respiración como quien afina una guitarra: un poquito cada día. En la última crisis me sirvió."
       },
       {
         "id": "m03",
@@ -258,7 +297,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La evitación mantiene el problema."
+        "descripcion": "La evitación mantiene el problema.",
+        "efecto": "Hicimos la escalera. Ya me subí a un bus, dos paradas. Me temblaban hasta las pestañas."
       },
       {
         "id": "m04",
@@ -266,7 +306,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La cafeína imita y potencia los síntomas."
+        "descripcion": "La cafeína imita y potencia los síntomas.",
+        "efecto": "Bajé de cuatro cafés a uno. Mi corazón ya no parece un tambor."
       },
       {
         "id": "m05",
@@ -274,7 +315,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Ya se descartó la causa médica; repetir refuerza el miedo."
+        "descripcion": "Ya se descartó la causa médica; repetir refuerza el miedo.",
+        "efecto": "Pedí más exámenes. Salieron bien, y me tranquilicé... hasta la noche. Ahora quiero otro."
       },
       {
         "id": "m06",
@@ -282,7 +324,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Mantiene la evitación."
+        "descripcion": "Mantiene la evitación.",
+        "efecto": "Mi novio me acompaña a todo. A todo. Ya no sé salir sin él."
       },
       {
         "id": "m07",
@@ -290,7 +333,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Revisar avances y ánimo."
+        "descripcion": "Revisar avances y ánimo.",
+        "efecto": "Tenía anotado qué mirar y cuándo volver. Es como llevar un mapa.",
+        "falta": "No quedamos en qué hacer si volvía a pasar. Volvió a pasar."
       },
       {
         "id": "m08",
@@ -298,7 +343,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Invalida una experiencia real y aterradora."
+        "descripcion": "Invalida una experiencia real y aterradora.",
+        "efecto": "Usted me dijo que era puro cuento. La crisis siguiente me la aguanté callada, encerrada en un baño."
       }
     ]
   },
@@ -378,7 +424,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Me da pena decirlo, pero ya no voy a reuniones con clientes. Les digo que estoy enferma.",
-      "gesto": "Se sonroja."
+      "gesto": "Se sonroja.",
+      "detalle": "Perdí un cliente grande por eso. Le dije que tenía gastritis."
     },
     {
       "id": "esp-4",
@@ -412,5 +459,65 @@
         "porque": "Confirma la interpretación catastrófica que alimenta el pánico."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Me da miedo dormirme y que me dé dormida. Dejo la luz del baño prendida.",
+    "apetito": "Como poquito y suave, por si es algo del estómago.",
+    "animo": "Asustada. Y con rabia, porque yo no era así.",
+    "familia": "Mis papás viven en Turbaco. Mi mamá me llama tres veces al día.",
+    "salud": "Me hicieron electro y exámenes de sangre. Todo salió bien.",
+    "consumo": "No fumo. El trago lo dejé, porque una vez me dio la crisis con un vino.",
+    "dinero": "Me defiendo con los clientes que puedo atender desde la casa.",
+    "infancia": "Muy sobreprotegida. No me dejaban ir a los paseos del colegio.",
+    "gustos": "El mar. Vivo en Cartagena y llevo meses sin pisar la playa.",
+    "tratamiento": "No. En urgencias me dijeron que buscara psicología.",
+    "expectativa": "Que esto se me quite. O por lo menos saber qué hacer cuando me da.",
+    "inicio": "Desde la vez del bus, hace cuatro meses. Desde ahí no paro de pensar en eso.",
+    "medicamentos": "No, ninguno. En urgencias me dieron algo ese día y ya.",
+    "convive": "Sola, con mi perra. Mi novio se queda conmigo casi todas las noches.",
+    "estadoCivil": "Tengo novio, hace tres años.",
+    "tieneHijos": "No. Una perra, que es como si fuera.",
+    "fe": "Le pido a la Virgen del Carmen cuando me da."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor. Tuve una crisis chiquita, como una ola que llega a los tobillos. Y se fue.",
+        "cambio": "Fui sola a comprar pan. Me sentí astronauta.",
+        "entorno": "Mi novio está aprendiendo a no salir corriendo cada vez que respiro raro."
+      },
+      "igual": {
+        "como": "Igual. No me ha dado otra fuerte, pero tampoco he salido mucho.",
+        "cambio": "Que ya no busco síntomas en internet. Tanto.",
+        "entorno": "Trabajo desde la casa. Es cómodo... demasiado."
+      },
+      "empeora": {
+        "como": "Peor. Me dan en la casa, en la ducha, en la fila del banco. Ya no hay lugar seguro.",
+        "cambio": "Que me tomo el pulso cada rato.",
+        "entorno": "Mi novio faltó al trabajo por acompañarme. Le van a llamar la atención."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Fui y volví del centro en Transcaribe. Sentada al lado de la ventana, como una señora.",
+        "cambio": "Sentí que me iba a dar y me quedé. No me bajé. Y pasó.",
+        "entorno": "Mi novio y yo volvimos a ir a cine. Me senté en la mitad de la fila."
+      },
+      "igual": {
+        "como": "Voy a lugares cercanos. Los lejanos, con él.",
+        "cambio": "Las crisis duran menos. Las cuento, eso sí.",
+        "entorno": "Mis amigas ya no me preguntan si voy. Dan por hecho que no."
+      },
+      "empeora": {
+        "como": "Hace tres semanas que no salgo de la casa.",
+        "cambio": "Que hasta la perra se cansó de esperar el paseo.",
+        "entorno": "Terminé con mi novio. Él dice que fui yo; yo digo que fue el miedo."
+      }
+    },
+    "final": {
+      "mejora": "Paula volvió a trabajar en la agencia dos días a la semana y va en Transcaribe. Diseñó una cartilla sobre el pánico con un dibujo de una alarma sin incendio.",
+      "igual": "Paula sale a lugares conocidos y sigue practicando. Todavía calcula las salidas antes de entrar.",
+      "empeora": "Paula pasó meses sin salir de casa. Empezó por fin la exposición gradual, desde un escalón más abajo del que tenía al llegar."
+    }
   }
 }

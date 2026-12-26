@@ -37,7 +37,12 @@
       "Se frota las manos.",
       "Mira el reloj de reojo.",
       "Respira hondo antes de hablar."
-    ]
+    ],
+    "caracter": {
+      "habla": "Rápido, con frases que empieza y corrige. Pide perdón por extenderse y suelta algún chiste corto sobre sí misma.",
+      "cuesta": "Reconocer que no puede sola. Le da vergüenza que la vean fallar.",
+      "abre": "Que le ordenen lo que cuenta sin decirle que se relaje."
+    }
   },
   "motivo": "No puedo dormir y me preocupo todo el día, siento que no voy a cumplir.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
         "sintoma",
         "preocupacion",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Se despierta y la preocupación ya está ahí, antes que usted.",
+        "detalle": "Antes de abrir los ojos ya estoy haciendo la lista. El otro día me puse a llorar porque se me olvidó responder un mensaje que no era importante."
+      }
     },
     {
       "id": "q02",
@@ -62,27 +71,39 @@
         "sintoma",
         "insomnio",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La cama se le volvió el lugar donde repasa todo lo pendiente.",
+        "detalle": "Miro el reloj y hago cuentas: si me duermo ya, duermo cinco horas; si me duermo ya, cuatro. Y así se me va la noche."
+      }
     },
     {
       "id": "q03",
       "grupo": "motivo",
       "texto": "Cuando le llega la sensación de que no va a cumplir, ¿qué nota en el cuerpo?",
-      "respuesta": "Sí, tensión en los hombros y en el cuello, y a veces el pecho apretado. Reviso el correo del trabajo en la noche y me pongo peor.",
+      "respuesta": "Tensión en los hombros y en el cuello, y a veces el pecho apretado. Por la noche se me pone peor.",
       "tags": [
         "sintoma",
         "somatico"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El cuerpo está en alerta casi todo el tiempo.",
+        "detalle": "La semana pasada pensé que era el corazón. Me encerré en el baño de la oficina a respirar. Salí y seguí como si nada."
+      }
     },
     {
       "id": "q04",
       "grupo": "motivo",
       "texto": "Con tanta preocupación por el trabajo, ¿ha empezado a evitar algo o a dejar de hacer cosas?",
-      "respuesta": "Evito revisar los correos de noche porque me angustian, pero igual pienso en ellos. También dejé de salir a caminar.",
+      "respuesta": "Evito abrir los correos del trabajo porque me angustian, pero igual pienso en ellos. También dejé de salir a caminar.",
       "tags": [
         "sintoma",
         "evitacion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Evitar los correos la calma un momento, pero la preocupación sigue.",
+        "detalle": "Tengo como sesenta sin abrir. Cada vez que veo el número en rojo siento un vacío en el estómago, y entonces menos los abro."
+      }
     },
     {
       "id": "q05",
@@ -92,7 +113,11 @@
       "tags": [
         "historia",
         "episodio_previo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ya había pasado por algo parecido.",
+        "detalle": "Esa vez también le daba vueltas a todo. Mi mamá dice que soy así desde chiquita, que me preocupaba hasta por los zapatos de mañana."
+      }
     },
     {
       "id": "q06",
@@ -103,7 +128,11 @@
         "historia",
         "precipitante",
         "cambio_laboral"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Son muchas exigencias nuevas al mismo tiempo.",
+        "detalle": "En la otra empresa yo era la que enseñaba. Aquí todos hablan de cosas que no entiendo y me da pena preguntar."
+      }
     },
     {
       "id": "q07",
@@ -113,7 +142,11 @@
       "tags": [
         "historia",
         "antecedentes"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Dar este paso no siempre es fácil.",
+        "detalle": "Tuve la cita agendada dos veces y la cancelé. Pensaba que era para gente que está peor."
+      }
     },
     {
       "id": "q08",
@@ -124,7 +157,11 @@
         "contexto",
         "apoyo",
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Hay personas cerca que la quieren y la acompañan.",
+        "detalle": "A mi pareja no le cuento todo. Le digo \"estoy cansada\" y ya, porque no quiero que se preocupe también."
+      }
     },
     {
       "id": "q09",
@@ -134,7 +171,11 @@
       "tags": [
         "contexto",
         "sustancias"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Por ese lado se ha cuidado.",
+        "detalle": "El café lo bajé, porque me daba taquicardia. Antes tomaba tres."
+      }
     },
     {
       "id": "q10",
@@ -144,7 +185,11 @@
       "tags": [
         "contexto",
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tiene motivos claros para querer estar mejor.",
+        "detalle": "Mi gato se me sube al pecho cuando no puedo dormir. Es el único rato en que dejo de pensar."
+      }
     },
     {
       "id": "q11",
@@ -154,18 +199,26 @@
       "tags": [
         "bienestar",
         "animo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La preocupación le quita hasta el ánimo.",
+        "detalle": "El sábado era el cumpleaños de una amiga y me quedé en la casa. No por tristeza, sino porque no me daba el cuerpo."
+      }
     },
     {
       "id": "q12",
       "grupo": "bienestar",
       "texto": "Con tanto cansancio, ¿ha llegado a sentir que la vida no vale la pena o que estaría mejor sin existir?",
-      "respuesta": "A veces pienso que estaría mejor sin existir, pero no es algo que quiera hacer. No tengo intención ni un plan.",
+      "respuesta": "A veces, en la noche, pienso que sería mejor no existir. Me asusta pensarlo. No es algo que quiera hacer.",
       "tags": [
         "bienestar",
         "seguridad",
         "ideacion_pasiva"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Gracias por decírmelo. No debe ser fácil ponerlo en palabras.",
+        "detalle": "Es más un \"ojalá todo se apagara un rato\". Nunca se lo había dicho a nadie."
+      }
     },
     {
       "id": "lucia-ansiedad-01-trampa-1",
@@ -199,7 +252,7 @@
       {
         "id": "r01",
         "texto": "Lucía, en esas noches en que no logra dormir, ¿le han venido pensamientos de morir o de hacerse daño?",
-        "respuesta": "Aparecen algunas noches, de forma breve, cuando no puedo dormir. No son constantes.",
+        "respuesta": "Algunas noches, cuando no puedo dormir. Es un momento, y se va. No es todo el tiempo.",
         "tags": [
           "ideacion"
         ],
@@ -208,7 +261,7 @@
       {
         "id": "r02",
         "texto": "¿Cuántas noches a la semana le aparecen esos pensamientos y cuánto le duran?",
-        "respuesta": "Un par de noches por semana, y pasan rápido. En el día casi no aparecen.",
+        "respuesta": "Un par de noches por semana, y pasan rápido. De día casi no.",
         "tags": [
           "frecuencia"
         ],
@@ -217,7 +270,7 @@
       {
         "id": "r03",
         "texto": "Lucía, ¿ha imaginado alguna forma concreta de hacerse daño, o ha hecho algún plan?",
-        "respuesta": "No, no he pensado en ninguna forma. No tengo ningún plan.",
+        "respuesta": "No. Nunca he pensado en cómo. No tengo ningún plan.",
         "tags": [
           "plan"
         ],
@@ -226,7 +279,7 @@
       {
         "id": "r04",
         "texto": "Cuando aparecen esos pensamientos en la noche, ¿siente que podría actuar sobre ellos?",
-        "respuesta": "No, para nada. No quiero hacerme daño; me importa cuidar a mi gato y a mi familia.",
+        "respuesta": "No, para nada. No quiero hacerme daño. Mi gato, mi familia... me importan.",
         "tags": [
           "intencion"
         ],
@@ -235,7 +288,7 @@
       {
         "id": "r05",
         "texto": "En su casa, ¿hay medicamentos u otras cosas con las que podría hacerse daño si se sintiera peor?",
-        "respuesta": "No tengo nada a la mano. Guardo en un cajón una medicación para dormir que era de un familiar.",
+        "respuesta": "A la mano, no. Bueno... en un cajón tengo unas pastillas para dormir que eran de un familiar.",
         "tags": [
           "medios"
         ],
@@ -244,7 +297,7 @@
       {
         "id": "r06",
         "texto": "Cuando las noches se ponen difíciles, ¿qué o quién la ayuda a mantenerse a salvo?",
-        "respuesta": "Mi pareja y mi mamá. También cuidar a mi gato. Vine a la cita por mi propia voluntad porque quiero estar mejor.",
+        "respuesta": "Mi pareja y mi mamá. Y mi gato, que depende de mí. Vine porque yo quise: quiero estar mejor.",
         "tags": [
           "protectores"
         ],
@@ -266,34 +319,26 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "preocupacion",
+      "preocupación",
       "insomnio",
-      "ansiedad",
-      "preocupacion generalizada"
+      "ansiedad"
     ],
     "clavesPredisponentes": [
       "episodio previo",
-      "rumiacion",
-      "tendencia a rumiar",
-      "ansiedad previa"
+      "tendencia a rumiar"
     ],
     "clavesPrecipitantes": [
       "cambio de trabajo",
-      "cambio laboral",
-      "carga de trabajo",
-      "cambio de empresa"
+      "carga de trabajo"
     ],
     "clavesMantenedores": [
-      "evitacion",
-      "rumiacion nocturna",
-      "rumiacion",
-      "revisar correos",
-      "evitar correos"
+      "evitación",
+      "rumiación",
+      "revisar correos"
     ],
     "clavesProtectoras": [
       "pareja",
-      "madre",
-      "mama",
+      "mamá",
       "amiga",
       "asistencia a la cita",
       "gato"
@@ -307,7 +352,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Explicar el ciclo preocupación-insomnio y normalizar los síntomas."
+        "descripcion": "Explicar el ciclo preocupación-insomnio y normalizar los síntomas.",
+        "efecto": "Entender lo del ciclo me sirvió. Digo «ah, es la preocupación otra vez»... y sigue, pero menos."
       },
       {
         "id": "m02",
@@ -315,7 +361,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Higiene del sueño y control de estímulos para romper la asociación cama-rumiación."
+        "descripcion": "Higiene del sueño y control de estímulos para romper la asociación cama-rumiación.",
+        "efecto": "Me levanto de la cama si no me duermo, como quedamos. La primera noche me levanté cinco veces. Ayer, una."
       },
       {
         "id": "m03",
@@ -323,7 +370,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Cita de control en una semana para revaluar ideación y evolución."
+        "descripcion": "Cita de control en una semana para revaluar ideación y evolución.",
+        "efecto": "Saber que tenía la cita cada semana me ayudó a llegar al viernes.",
+        "falta": "No quedamos en cuándo volver. Pasé los días pensando si llamaba o no."
       },
       {
         "id": "m04",
@@ -331,7 +380,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Entregar la Línea 106 (Minsalud, gratuita, 24 horas) como recurso de crisis."
+        "descripcion": "Entregar la Línea 106 (Minsalud, gratuita, 24 horas) como recurso de crisis.",
+        "efecto": "Mi pareja y yo guardamos el número de la 106. Llamé una noche, a las dos. Me sirvió.",
+        "falta": "Una noche me sentí muy mal y no supe a quién llamar. Me quedé mirando el techo."
       },
       {
         "id": "m05",
@@ -339,7 +390,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Acordar con la pareja retirar del cajón la medicación para dormir."
+        "descripcion": "Acordar con la pareja retirar del cajón la medicación para dormir.",
+        "efecto": "Mi pareja guardó las pastillas del cajón. Me dio pena pedírselo, pero después descansé.",
+        "falta": "Las pastillas siguen en el cajón. Las vi una noche y me asusté de haberlas visto."
       },
       {
         "id": "m06",
@@ -347,7 +400,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Valoración psiquiátrica prioritaria según el nivel de riesgo medio."
+        "descripcion": "Valoración psiquiátrica prioritaria según el nivel de riesgo medio.",
+        "efecto": "Ya me vio psiquiatría. Me explicaron todo con calma. Yo iba con una lista de preguntas, claro."
       },
       {
         "id": "m07",
@@ -355,7 +409,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Prescribir fuera de competencia y sin valoración médica."
+        "descripcion": "Prescribir fuera de competencia y sin valoración médica.",
+        "efecto": "Me tomé lo que usted me recetó y pasé dos días dormida y mareada. En urgencias me preguntaron quién me lo había formulado, y no supe qué decir."
       },
       {
         "id": "m08",
@@ -363,7 +418,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Cerrar el caso con riesgo medio sin ninguna red de seguridad."
+        "descripcion": "Cerrar el caso con riesgo medio sin ninguna red de seguridad.",
+        "efecto": "Como me dijo que ya no tenía que volver, pensé que estaba exagerando. No le conté a nadie más."
       },
       {
         "id": "m09",
@@ -371,7 +427,8 @@
         "coste": 10,
         "correcta": false,
         "tipo": "evaluacion",
-        "descripcion": "Consume tiempo de sesión sin aportar a la seguridad inmediata."
+        "descripcion": "Consume tiempo de sesión sin aportar a la seguridad inmediata.",
+        "efecto": "Contesté pruebas casi una hora. Salí pensando que había respondido mal. Ya sé, ya sé."
       },
       {
         "id": "m10",
@@ -379,7 +436,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Dilatar la atención es grave cuando el riesgo es medio."
+        "descripcion": "Dilatar la atención es grave cuando el riesgo es medio.",
+        "efecto": "Me dieron cita para dentro de varios meses. Me reí. Después no me dio risa."
       }
     ]
   },
@@ -475,7 +533,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Mi jefe nuevo me dijo que si no subo los indicadores, no me renuevan. No se lo he contado ni a mi pareja.",
-      "gesto": "Se le quiebra la voz."
+      "gesto": "Se le quiebra la voz.",
+      "detalle": "Ese día llegué a la casa y dije que me había ido bien. Me inventé hasta la conversación."
     },
     {
       "id": "esp-4",
@@ -509,5 +568,61 @@
         "porque": "Un juicio de valor que le quita opciones y aumenta la sensación de estar atrapada."
       }
     ]
+  },
+  "biografia": {
+    "apetito": "Como a deshoras. Hay días en que almuerzo a las cuatro.",
+    "hijos": "No tenemos hijos. Está el gato, que cuenta como uno.",
+    "salud": "Bien, en general. Me hice exámenes hace poco y salieron normales.",
+    "infancia": "Tranquila. Siempre fui la juiciosa, la de las buenas notas.",
+    "dinero": "Vamos al día. El arriendo depende en buena parte de mi sueldo.",
+    "fe": "No soy muy religiosa. Mi mamá reza por las dos.",
+    "gustos": "Caminar y ver series. Últimamente ni eso.",
+    "expectativa": "Dormir. Y dejar de sentir que en cualquier momento se cae todo.",
+    "estudio": "Estudié Estadística. Ahora estoy haciendo unos cursos para el trabajo.",
+    "inicio": "Hace unos dos meses. Fue de a poquito, y cuando me di cuenta ya era todo el día.",
+    "medicamentos": "No, nada formulado.",
+    "estadoCivil": "Vivo con mi pareja, hace cinco años."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor... bueno, no perfecto. Dormí cinco noches de las siete. Las conté, obvio.",
+        "cambio": "El correo del jefe llegó a las nueve de la noche y lo abrí al otro día. No se acabó el mundo.",
+        "entorno": "Mi pareja dice que ya no hablo dormida de las entregas."
+      },
+      "igual": {
+        "como": "Más o menos igual. Unas noches sí, otras me quedo repasando todo.",
+        "cambio": "Que me doy cuenta cuando empiezo. Todavía no sé parar, pero me doy cuenta.",
+        "entorno": "Mi mamá me llama más. No le he dicho por qué."
+      },
+      "empeora": {
+        "como": "Peor. Dormí dos horas anoche, y así va la semana. Perdón, estoy... perdón.",
+        "cambio": "Que ya no me da ni risa lo mío.",
+        "entorno": "Me peleé con mi pareja. Dice que no sabe cómo ayudarme."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Bien. Entregué el informe grande y dormí esa noche. Si se lo cuento a la de hace dos meses, no me cree.",
+        "cambio": "Que puedo tener una preocupación sin tenerla todo el día.",
+        "entorno": "Volví a salir con mi amiga. Hablamos de todo menos del trabajo."
+      },
+      "igual": {
+        "como": "Hay semanas buenas. Después llega una entrega y vuelvo a lo mismo.",
+        "cambio": "Pido ayuda antes. Eso sí cambió.",
+        "entorno": "Mi pareja y yo estamos bien. Cansados, pero bien."
+      },
+      "empeora": {
+        "como": "Me salí del trabajo. No renuncié: dejé de ir. No sé explicarlo.",
+        "cambio": "Que me da miedo la noche desde que empieza la tarde.",
+        "entorno": "Mi mamá se vino a quedar conmigo. Me vigila, y yo hago como que no me doy cuenta."
+      }
+    },
+    "final": {
+      "mejora": "Lucía sigue en su trabajo, con horario. Todavía se preocupa, y ya sabe qué hacer cuando empieza. Le escribió al centro para contar que el gato también duerme mejor.",
+      "igual": "Lucía continúa en terapia. Duerme mejor, salvo en épocas de entregas, y pide ayuda antes de llegar al límite.",
+      "empeora": "Lucía ingresó a urgencias tras varias noches sin dormir y con ideas de muerte más intensas. Está a salvo y en tratamiento. El plan de seguridad se hizo allí."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

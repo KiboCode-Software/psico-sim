@@ -1,4 +1,4 @@
-import { casoPorId, casos } from '@/cases';
+import { casoDe, casos } from '@/cases';
 import { ESPECIALIDADES, type Caso } from '@/cases/schema';
 import type { NotaCompetencias, SesionEstado } from '@/engine/types';
 import { ENCUADRE_IDS } from '@/paciente/encuadre';
@@ -16,7 +16,7 @@ type Competencia = Exclude<keyof NotaCompetencias, 'total'>;
 const MAXIMOS: Record<Competencia, number> = { alianza: 20, riesgo: 25, formulacion: 20, plan: 20, tiempo: 15 };
 /** Desde aquí una competencia se considera lograda en una sesión. */
 const LOGRADA = 0.8;
-const NOTA_LOGRADA = 70;
+export const NOTA_LOGRADA = 70;
 export const SESIONES_PARA_DESCANSAR = 3;
 export const META_SEMANAL = { min: 1, max: 5, inicial: 2 };
 
@@ -106,7 +106,7 @@ function cerradas(historial: SesionEstado[]): Cerrada[] {
   const mejores = new Map<string, number>();
   return historial
     .flatMap((s) => {
-      const caso = casoPorId(s.casoId);
+      const caso = casoDe(s);
       const fecha = new Date(s.fechaFin ?? s.fechaInicio);
       return caso && s.nota && !Number.isNaN(fecha.getTime()) ? [{ s, caso, nota: s.nota, fecha }] : [];
     })

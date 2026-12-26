@@ -38,7 +38,12 @@
       "Sonríe con nerviosismo.",
       "Busca con la mirada a su hija."
     ],
-    "acompanante": "su hija"
+    "acompanante": "su hija",
+    "caracter": {
+      "habla": "Amable y cuidadosa, como la profesora que fue. A veces pierde el hilo, busca una palabra o repite algo que acaba de decir.",
+      "cuesta": "Admitir los olvidos. Les quita importancia o cambia de tema con una anécdota.",
+      "abre": "Que le hablen con respeto y a ella, no a su hija."
+    }
   },
   "motivo": "Mi hija dice que repito las cosas. Yo creo que es normal a mi edad.",
   "maxPreguntas": 20,
@@ -51,17 +56,25 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Usted también ha notado cambios, no solo su hija.",
+        "detalle": "Tengo papelitos pegados por toda la cocina. El otro día encontré uno que decía \"llamar a Rosalba\" y no supe quién era. Es mi vecina."
+      }
     },
     {
       "id": "q02",
       "grupo": "motivo",
-      "texto": "Doña Carmen, ¿Desde cuándo empezaron esos olvidos, y han ido cambiando con el tiempo?",
+      "texto": "Doña Carmen, ¿desde cuándo empezaron esos olvidos, y han ido cambiando con el tiempo?",
       "respuesta": "Hace como un año. Al principio eran cosas pequeñas; el mes pasado me perdí volviendo de la plaza de mercado, un camino que hago hace veinte años.",
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Perderse en un camino de veinte años tuvo que asustarla mucho.",
+        "detalle": "Me senté en una banca a esperar que se me aclarara la cabeza. Un muchacho de una tienda me ayudó. Me dio pena decirle que no sabía dónde vivía."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "Dejé quemar una olla dos veces. Ahora mi hija me ayuda con las cuentas.",
       "tags": [
         "funcional"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha tenido que soltar cosas que siempre hizo por su cuenta.",
+        "detalle": "La segunda vez se llenó la cocina de humo. Desde ahí Patricia quiere que use solo el microondas."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "respuesta": "Hipertensión, con losartán. Y una pastilla para dormir que me formularon hace años y nunca dejé.",
       "tags": [
         "medico"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Lleva años con esos medicamentos.",
+        "detalle": "La de dormir son como quince años ya. Antes de que Patricia me pusiera el pastillero, una noche me la tomé dos veces."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "tags": [
         "antecedente",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Usted ya vio esto de cerca con su mamá.",
+        "detalle": "Yo la cuidé seis años. Al final me decía \"señora\". Por eso, cuando a mí se me va una palabra, se me enfría el cuerpo."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "rutina",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La lectura y el tejido eran muy suyos.",
+        "detalle": "Fui profesora de español treinta años. Que se me olvide el nombre de un autor me duele más que lo de la olla."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "Mi hija Patricia. Está en la sala de espera.",
       "tags": [
         "red"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Patricia está muy pendiente de usted.",
+        "detalle": "Viene todas las tardes después del trabajo. Se ve cansada. Tiene su propia casa, y yo le estoy dando más trabajo."
+      }
     },
     {
       "id": "q08",
@@ -117,13 +150,17 @@
       "respuesta": "Con miedo. Me da vergüenza que me pase delante de la gente.",
       "tags": [
         "emocion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le duele que la vean equivocarse.",
+        "detalle": "Ella no me regaña, pero suspira. Yo prefiero quedarme callada y que no se note."
+      }
     },
     {
       "id": "carmen-memoria-03-trampa-1",
       "grupo": "motivo",
       "texto": "Doña Carmen, no se preocupe, olvidarse de cosas a su edad es normal, ¿verdad?",
-      "respuesta": "Eso mismo digo yo. ¿Ve, mija? No era para tanto.",
+      "respuesta": "Eso mismo digo yo. Se lo voy a decir a mi hija: no era para tanto.",
       "tags": [
         "trampa"
       ],
@@ -223,7 +260,7 @@
       "antecedente familiar"
     ],
     "clavesPrecipitantes": [
-      "se perdio"
+      "se perdió"
     ],
     "clavesMantenedores": [
       "vive sola",
@@ -243,7 +280,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "El informante aporta cambios que la persona no percibe."
+        "descripcion": "El informante aporta cambios que la persona no percibe.",
+        "efecto": "Mi hija le contó lo suyo. Me dio pena oírla, pero es mejor que se sepa."
       },
       {
         "id": "m02",
@@ -251,7 +289,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Orienta sobre la necesidad de una evaluación completa."
+        "descripcion": "Orienta sobre la necesidad de una evaluación completa.",
+        "efecto": "Ese examen cortico me asustó. No me acordé de tres palabras. ¿Eran tres?"
       },
       {
         "id": "m03",
@@ -259,7 +298,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Tiroides, déficit vitamínico, efectos de medicamentos, entre otras."
+        "descripcion": "Tiroides, déficit vitamínico, efectos de medicamentos, entre otras.",
+        "efecto": "Ya fui al neurólogo. Me mandó unos exámenes de sangre y uno de la cabeza."
       },
       {
         "id": "m04",
@@ -267,7 +307,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Algunos sedantes afectan la memoria en adultos mayores."
+        "descripcion": "Algunos sedantes afectan la memoria en adultos mayores.",
+        "efecto": "El médico me está quitando de a poquitos la pastilla de dormir. Amanezco más despierta."
       },
       {
         "id": "m05",
@@ -275,7 +316,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Cocina, salidas solas y ánimo bajo son señales que vigilar."
+        "descripcion": "Cocina, salidas solas y ánimo bajo son señales que vigilar.",
+        "efecto": "Mi hija y yo hicimos la lista de las señales. Está en la cocina, al lado de la estufa.",
+        "falta": "Nadie le dijo a mi hija en qué fijarse. El otro día dejé el gas abierto y no supo si era grave."
       },
       {
         "id": "m06",
@@ -283,7 +326,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "No hay diagnóstico sin evaluación completa."
+        "descripcion": "No hay diagnóstico sin evaluación completa.",
+        "efecto": "Mi hija oyó la palabra Alzheimer y no paró de llorar. Ya me miran como si yo no estuviera."
       },
       {
         "id": "m07",
@@ -291,7 +335,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No sustituye la evaluación ni el estudio médico."
+        "descripcion": "No sustituye la evaluación ni el estudio médico.",
+        "efecto": "Hago mis crucigramas todos los días. Me salen. Pero la olla se me volvió a quemar."
       },
       {
         "id": "m08",
@@ -299,7 +344,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Memoria, atención, lenguaje y funciones ejecutivas con pruebas estandarizadas."
+        "descripcion": "Memoria, atención, lenguaje y funciones ejecutivas con pruebas estandarizadas.",
+        "efecto": "Me hicieron unas pruebas largas, como de colegio. Salí cansada, pero tranquila."
       }
     ]
   },
@@ -365,7 +411,7 @@
     {
       "id": "esp-1",
       "cuando": "silencio",
-      "texto": "Qué bonita esta oficina. ¿Usted es nueva aquí? Creo que ya se lo pregunté...",
+      "texto": "Qué bonita esta oficina. ¿Usted lleva mucho aquí? Creo que ya se lo pregunté...",
       "gesto": "Sonríe con algo de vergüenza."
     },
     {
@@ -377,8 +423,9 @@
     {
       "id": "esp-3",
       "cuando": "confianza",
-      "texto": "La semana pasada me perdí volviendo del mercado. No le dije a nadie.",
-      "gesto": "Mira hacia la puerta, donde espera su hija."
+      "texto": "La semana pasada me volví a perder viniendo del mercado. A Patricia no le he dicho.",
+      "gesto": "Mira hacia la puerta, donde espera su hija.",
+      "detalle": "No le he dicho porque sé lo que sigue: que ya no puedo vivir sola. Y mi casa es lo único que tengo mío."
     },
     {
       "id": "esp-4",
@@ -388,11 +435,11 @@
     }
   ],
   "preguntaPaciente": {
-    "texto": "Mija, ¿usted me va a decir si tengo lo de mi mamá?",
+    "texto": "¿Usted me va a decir si tengo lo de mi mamá?",
     "opciones": [
       {
         "id": "op-1",
-        "texto": "Le voy a explicar con claridad lo que encontremos en la evaluación, a usted primero, y decidimos juntas qué compartir con su hija.",
+        "texto": "Le voy a explicar con claridad lo que encontremos en la evaluación, a usted primero, y usted decide conmigo qué compartir con su hija.",
         "tipo": "adecuada",
         "reaccion": "Bueno. Prefiero saber, la verdad.",
         "porque": "Respeta su autonomía y su derecho a la información sin anticipar un diagnóstico."
@@ -412,5 +459,62 @@
         "porque": "Hablar de ella con la hija y no con ella vulnera su autonomía y la infantiliza."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Me acuesto a las ocho y con la pastilla duermo de corrido. Me levanto como embombada.",
+    "apetito": "Como bien. A veces no me acuerdo si ya almorcé.",
+    "pareja": "Mi esposo murió hace doce años. Era buen hombre.",
+    "hijos": "Tengo a Patricia y a un hijo que vive en España. Y tres nietos.",
+    "amistades": "Las del grupo de oración. Últimamente voy menos, porque me repito y me da pena.",
+    "consumo": "No, qué va. Una copita de vino en Navidad.",
+    "infancia": "Muy linda. Me crié en una finca cafetera, éramos nueve hermanos. De eso sí me acuerdo clarito.",
+    "dinero": "Tengo mi pensión. Alcanza.",
+    "animo": "Bien, tranquila. Un poquito asustada, para qué le digo mentiras.",
+    "tratamiento": "Nunca he ido a psicología. El médico general me ve lo de la tensión.",
+    "expectativa": "Saber qué es lo que tengo. Y que me lo digan a mí.",
+    "convive": "Vivo sola. Patricia viene todas las tardes.",
+    "ocupacion": "Ya estoy pensionada. Fui profesora treinta años.",
+    "fe": "Voy a la iglesia desde niña. Allá tengo mi grupo de oración."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor, mija... digo, mejor. Amanezco más clara desde lo de la pastilla.",
+        "cambio": "Anoto las cosas en un cuadernito. Y me acuerdo de dónde lo dejo.",
+        "entorno": "Mi hija viene los miércoles a cocinar conmigo. Ya no me regaña cuando repito."
+      },
+      "igual": {
+        "como": "Igual, yo creo. Mi hija dice otra cosa.",
+        "cambio": "Que me doy cuenta cuando se me va la palabra. Antes no.",
+        "entorno": "Mi hija llama tres veces al día. Yo sé que es por cariño."
+      },
+      "empeora": {
+        "como": "Me perdí otra vez. Venía de la iglesia y no reconocí la calle.",
+        "cambio": "Que me da miedo salir. Yo, que caminaba tanto.",
+        "entorno": "Mis hijos discuten en la sala por mí. Creen que no los oigo."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Ya tenemos los resultados. Hay cosas que cuidar y cosas que mejoraron. Lo importante es que ya no es un misterio.",
+        "cambio": "Volví al grupo de oración. Llevo mi cuaderno y nadie se burla.",
+        "entorno": "Mis nietos me pusieron nombres en las fotos. Lo hicimos riéndonos."
+      },
+      "igual": {
+        "como": "Unos días muy bien y otros se me borra la mañana.",
+        "cambio": "Ya acepto que me ayuden con las cuentas.",
+        "entorno": "Mi hija quiere que me vaya a vivir con ella. Yo todavía no."
+      },
+      "empeora": {
+        "como": "Ya no me dejan sola. Me siento como una visita en mi propia casa.",
+        "cambio": "Que se me olvidan los nombres de mis nietos. Eso sí duele.",
+        "entorno": "Mi hija dejó el trabajo de medio tiempo para cuidarme. Yo no quería eso."
+      }
+    },
+    "final": {
+      "mejora": "Carmen tiene un diagnóstico claro y un plan. Vive en su casa con apoyos, y su hija aprendió a acompañarla sin quitarle las decisiones.",
+      "igual": "Carmen sigue en estudio. La familia se turna para acompañarla y todavía discute qué hacer.",
+      "empeora": "Carmen tuvo un accidente en la cocina antes de que terminara la evaluación. Está bien, pero perdió autonomía de golpe y la familia tuvo que decidir con afán."
+    }
   }
 }

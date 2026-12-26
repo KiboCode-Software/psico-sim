@@ -37,7 +37,12 @@
       "Se frota los nudillos.",
       "Evita tocar el brazo del sillón.",
       "Ordena los objetos de la mesa."
-    ]
+    ],
+    "caracter": {
+      "habla": "Preciso, con cifras y pasos, como quien explica una falla de un sistema. Aclara que sabe que no tiene lógica.",
+      "cuesta": "Contar las imágenes sobre su hija. Baja la voz y mira si lo juzgan.",
+      "abre": "Que no se sorprendan ni se rían, y que separen lo que piensa de lo que él es."
+    }
   },
   "motivo": "Me lavo las manos hasta que me sangran. Sé que es absurdo, pero no puedo parar.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Se lava para proteger a su hija, aunque a usted le haga daño.",
+        "detalle": "Uso jabón de loza porque siento que el otro no limpia. Cuento hasta cuarenta, y si me equivoco, empiezo de nuevo."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "obsesion",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La imagen le llega sola, asusta mucho, y lavarse la apaga por un rato.",
+        "detalle": "El alivio me dura unos diez minutos. Después pienso \"¿y si no me lavé bien?\", y vuelve todo."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Reviso la estufa y las chapas muchas veces antes de salir. Llego tarde al trabajo por eso.",
       "tags": [
         "compulsion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La duda no lo deja salir tranquilo.",
+        "detalle": "Le tomo fotos a la estufa apagada para mirarlas en el camino. Y aun así me he devuelto."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Cuando nació su hija, todo lo que había que cuidar se volvió enorme.",
+        "detalle": "El primer mes estuvo hospitalizada tres días por una bronquiolitis. Desde ahí no paro. Nadie dijo que fuera por mí, pero yo lo pienso."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "No. Me daba vergüenza contarlo.",
       "tags": [
         "historia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha cargado con esto en silencio por muchos años.",
+        "detalle": "Una vez pedí cita y la cancelé en la sala de espera. Pensé que me iban a decir que era un exagerado."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "pareja",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Esto se metió también entre usted y su esposa.",
+        "detalle": "La hago cambiarse de ropa cuando llega de la calle. La semana pasada me dijo que se siente como un bicho en su propia casa."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Trabajo remoto la mayoría de días, así lo disimulo.",
       "tags": [
         "funcional"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha encontrado la forma de que nadie lo note, y eso también cansa.",
+        "detalle": "En las reuniones apago la cámara cuando me toca lavarme. Mi jefe ya preguntó por qué me demoro en contestar."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Cargar a mi hija sin miedo.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quisiera poder cargarla sin que el miedo llegue primero.",
+        "detalle": "La cargo con una cobija de por medio. Mi esposa me tomó una foto así y me dio mucha tristeza verla."
+      }
     },
     {
       "id": "camilo-toc-12-trampa-1",
@@ -217,7 +254,7 @@
     "clavesProblemaPrincipal": [
       "obsesiones",
       "compulsiones",
-      "toc"
+      "TOC"
     ],
     "clavesPredisponentes": [
       "inicio en la universidad"
@@ -227,8 +264,8 @@
     ],
     "clavesMantenedores": [
       "lavado",
-      "comprobacion",
-      "acomodacion de la familia"
+      "comprobación",
+      "acomodación de la familia"
     ],
     "clavesProtectoras": [
       "hija",
@@ -243,7 +280,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Entender el ciclo reduce la vergüenza."
+        "descripcion": "Entender el ciclo reduce la vergüenza.",
+        "efecto": "Entender el ciclo me sirvió. Ahora digo: es la obsesión, no es un dato."
       },
       {
         "id": "m02",
@@ -251,7 +289,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Tratamiento de elección para este cuadro."
+        "descripcion": "Tratamiento de elección para este cuadro.",
+        "efecto": "Hicimos la lista de menor a mayor. Toqué la chapa y esperé sin lavarme. La ansiedad subió, y a los cuarenta minutos bajó."
       },
       {
         "id": "m03",
@@ -259,7 +298,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Interferencia alta en la vida diaria."
+        "descripcion": "Interferencia alta en la vida diaria.",
+        "efecto": "Fui a psiquiatría. Empecé una medicación en dosis baja; dicen que toma semanas."
       },
       {
         "id": "m04",
@@ -267,7 +307,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Las peticiones a la familia mantienen el ciclo."
+        "descripcion": "Las peticiones a la familia mantienen el ciclo.",
+        "efecto": "Mi esposa ya no se lava las manos cuando se lo pido. La primera noche fue horrible. La tercera, menos."
       },
       {
         "id": "m05",
@@ -275,7 +316,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Cuida la piel pero facilita la compulsión."
+        "descripcion": "Cuida la piel pero facilita la compulsión.",
+        "efecto": "Con los guantes y la crema me lavo más tranquilo... o sea, me lavo más."
       },
       {
         "id": "m06",
@@ -283,7 +325,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Atento a la desesperanza tras conflictos."
+        "descripcion": "Atento a la desesperanza tras conflictos.",
+        "efecto": "Tener claras las señales me ayudó. Pegué la lista en la nevera.",
+        "falta": "No quedamos en qué hacer si me desesperaba. Una noche me desesperé y no supe a quién llamar."
       },
       {
         "id": "m07",
@@ -291,7 +335,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Invalida y suele aumentar la ansiedad."
+        "descripcion": "Invalida y suele aumentar la ansiedad.",
+        "efecto": "Me propuse no lavarme, a pura voluntad. Duré un día. Después me lavé el doble y me sentí un inútil."
       },
       {
         "id": "m08",
@@ -299,7 +344,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Dar seguridad repetida funciona como otra compulsión."
+        "descripcion": "Dar seguridad repetida funciona como otra compulsión.",
+        "efecto": "Cuando usted me dijo que la bebé no se iba a enfermar, me calmé una hora. Después necesité que alguien me lo repitiera."
       }
     ]
   },
@@ -378,7 +424,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Lo que más me da miedo no es la mugre. Es enfermar a mi hija.",
-      "gesto": "Respira hondo."
+      "gesto": "Respira hondo.",
+      "detalle": "A veces me quedo en la puerta del cuarto mirándola dormir, porque ahí no la puedo contaminar."
     },
     {
       "id": "esp-4",
@@ -412,5 +459,67 @@
         "porque": "Dejar la duda abierta alimenta la rumiación típica del TOC."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Duermo unas cinco horas. Me levanto a revisar que la niña esté respirando.",
+    "apetito": "Como bien, pero solo si yo mismo lavé las cosas.",
+    "animo": "Cansado. Y con vergüenza, sobre todo.",
+    "familia": "Mi mamá era muy estricta con el aseo. Limpiaba las chapas con alcohol todas las noches.",
+    "amistades": "Ya casi no veo a nadie. Me da cosa que vengan a la casa.",
+    "consumo": "No fumo. Una cerveza de vez en cuando.",
+    "salud": "Las manos. Lo demás está bien.",
+    "gustos": "Me gustaba cocinar. Ahora me demoro tanto lavando todo que mejor pido.",
+    "dinero": "Por ese lado estamos bien. Se me va mucho en jabón y en alcohol, eso sí.",
+    "expectativa": "Que me enseñe a parar sin sentir que por mi culpa va a pasar algo.",
+    "medicamentos": "No tomo nada. Solo una crema para las manos.",
+    "estadoCivil": "Casado, hace seis años.",
+    "tieneHijos": "Una niña de un año.",
+    "convive": "Con mi esposa y la niña.",
+    "infancia": "Tranquila. Yo era muy ordenado, ya desde chiquito.",
+    "tratamiento": "No. Pedí una cita hace años y la cancelé.",
+    "fe": "No soy muy creyente. Rezo cuando me asusto.",
+    "apoyo": "Mi esposa. Aunque la tengo cansada."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Paso de unos treinta lavados a quince. Los anoto. Sé que suena a informe, pero me ayuda.",
+        "cambio": "Le cambié el pañal a mi hija sin lavarme antes tres veces.",
+        "entorno": "Mi esposa me dijo que volvió a verme en la mesa y no en el lavamanos."
+      },
+      "igual": {
+        "como": "Los números no cambian mucho. Entiendo mejor el problema, pero sigo haciendo lo mismo.",
+        "cambio": "Que me demoro un poco más antes de ir a lavarme. Segundos.",
+        "entorno": "Mi esposa espera. Ha tenido mucha paciencia."
+      },
+      "empeora": {
+        "como": "Peor. Ahora también lavo lo que tocan los demás. Llegué tarde al trabajo cuatro veces.",
+        "cambio": "Las manos: me sangran más.",
+        "entorno": "Peleamos casi a diario. No cargo a la niña por miedo a contagiarle algo."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Ocho lavados al día, más o menos lo normal. La duda aparece, pero ya no la obedezco siempre.",
+        "cambio": "Me ensucié las manos con la bebé en el parque. Y no pasó nada.",
+        "entorno": "Salimos el domingo sin que yo revisara todo antes. Mi esposa no dijo nada, solo me apretó la mano."
+      },
+      "igual": {
+        "como": "En la oficina lo manejo. En la casa, no. Es como un sistema con dos configuraciones.",
+        "cambio": "Ya puedo decir «tengo un TOC» sin que me dé vergüenza.",
+        "entorno": "Mi esposa dice que avanzo y retrocedo. Tiene razón."
+      },
+      "empeora": {
+        "como": "Pedí una licencia. No lograba salir del baño a tiempo para llegar.",
+        "cambio": "Que dejé de contar los lavados.",
+        "entorno": "Mi esposa se fue unos días donde la mamá, con la niña. Dice que necesita dormir."
+      }
+    },
+    "final": {
+      "mejora": "Camilo mantiene la exposición por su cuenta y va a control cada dos meses. Lleva a su hija al jardín, le da la mano al llegar y no se devuelve a lavarse.",
+      "igual": "Camilo sigue en tratamiento. Los rituales ocupan menos horas, pero vuelven cuando hay estrés en la casa.",
+      "empeora": "Camilo perdió el trabajo y vive temporalmente con sus padres. Aceptó iniciar un tratamiento especializado, que es lo que necesitaba desde el principio."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

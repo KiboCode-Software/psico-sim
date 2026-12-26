@@ -2,8 +2,12 @@ import { useMemo } from 'react';
 import { useStore } from '@/app/store';
 import type { Caso } from '@/cases/schema';
 import type { SesionEstado } from '@/engine/types';
-import { useConversacion } from '@/paciente/conversacion';
+import { conversar } from '@/paciente/conversacion';
 import { barajar } from '@/util/barajar';
+
+/** ¿Quedó una pregunta del paciente sin responder? Primero se le contesta. */
+export const esperaRespuesta = (caso: Caso, sesion: SesionEstado): boolean =>
+  !!caso.preguntaPaciente && !!sesion.preguntaPacienteMostrada && !sesion.respuestaPaciente;
 
 /** Cuando el paciente le pregunta algo al terapeuta: hay que responderle. */
 export function PreguntaPaciente({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
@@ -13,17 +17,7 @@ export function PreguntaPaciente({ caso, sesion }: { caso: Caso; sesion: SesionE
     () => (pp ? barajar(pp.opciones, sesion.sesionId) : []),
     [pp, sesion.sesionId],
   );
-  if (!pp || !sesion.preguntaPacienteMostrada || sesion.respuestaPaciente) return null;
-
-  const elegir = (id: string) => {
-    const o = pp.opciones.find((x) => x.id === id);
-    if (!o) return;
-    responder(id);
-    const conv = useConversacion.getState();
-    conv.marcar();
-    conv.pensar();
-    window.setTimeout(() => conv.responder({ texto: o.reaccion, gesto: 'Escucha tu respuesta con atención.' }), 1300);
-  };
+  if (!pp || !esperaRespuesta(caso, sesion)) return null;
 
   return (
     <section className="pregunta-paciente" role="group" aria-labelledby="pp-h">
@@ -33,7 +27,7 @@ export function PreguntaPaciente({ caso, sesion }: { caso: Caso; sesion: SesionE
       <blockquote>«{pp.texto}»</blockquote>
       <div className="pp-opciones">
         {opciones.map((o) => (
-          <button key={o.id} type="button" className="pp-opcion" onClick={() => elegir(o.id)}>
+          <button key={o.id} type="button" className="pp-opcion" onClick={() => conversar(caso, () => responder(o.id))}>
             {o.texto}
           </button>
         ))}

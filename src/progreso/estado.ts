@@ -24,6 +24,17 @@ interface ProgresoState {
   olvidar: () => void;
 }
 
+/** Entre dos sesiones seguidas del mismo proceso no se interrumpe: se cuenta todo junto al salir. */
+const juntar = (a: Novedades | null, b: Novedades | null): Novedades | null =>
+  a && b
+    ? {
+        nivel: b.nivel ?? a.nivel,
+        metas: [...a.metas.filter((m) => !b.metas.some((x) => x.id === m.id)), ...b.metas],
+        reconocimientos: [...new Set([...a.reconocimientos, ...b.reconocimientos])],
+        descansar: b.descansar,
+      }
+    : (b ?? a);
+
 export const useProgreso = create<ProgresoState>((set, get) => ({
   ritmo: leerRitmo(),
   novedades: null,
@@ -39,7 +50,7 @@ export const useProgreso = create<ProgresoState>((set, get) => ({
   cerrarSesion: () => {
     const antes = progresoActual(get().ritmo);
     useStore.getState().finalizar();
-    set({ novedades: novedadesEntre(antes, progresoActual(get().ritmo)) });
+    set({ novedades: juntar(get().novedades, novedadesEntre(antes, progresoActual(get().ritmo))) });
   },
   olvidar: () => set({ novedades: null }),
 }));

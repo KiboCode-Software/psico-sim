@@ -28,8 +28,19 @@ export type Reaccion =
   | 'encuadre'
   | 'reserva'
   | 'retoma'
+  | 'breve'
+  | 'saludo'
+  | 'escuchado'
+  | 'amplia'
+  | 'resumen'
+  | 'interrogatorio'
+  | 'repite'
+  | 'insistencia'
   | 'cierre_bien'
   | 'cierre_flojo';
+
+/** A partir de aquí, otra pregunta sin escuchar se siente como un interrogatorio. */
+const RACHA_MAX = 4;
 
 const limitar = (n: number) => Math.max(0, Math.min(100, n));
 
@@ -45,6 +56,8 @@ export function conmovido(e: EstadoAnimo): boolean {
 export type Expresion = 'neutral' | 'triste' | 'tenso' | 'aliviado';
 export function expresionDe(e: EstadoAnimo): Expresion {
   if (e.animo <= 30) return 'triste';
+  // La angustia de quien ya confía se ve como dolor; la de quien no, como defensa.
+  if (e.ansiedad >= 66 && e.confianza >= 45) return 'triste';
   if (e.ansiedad >= 66 || e.confianza <= 24) return 'tenso';
   if (e.confianza >= 62 && e.ansiedad <= 48) return 'aliviado';
   return 'neutral';
@@ -65,6 +78,12 @@ export function estadoAnimico(
   let preguntas = 0;
   let aguas = 0;
   let panuelos = 0;
+  /** Preguntas seguidas sin devolverle nada de lo que contó. */
+  let racha = 0;
+  let silencios = 0;
+  let silenciosSeguidos = 0;
+  let escuchas = 0;
+  let resumenes = 0;
   const vistos = new Set<string>();
   const aplazadas = new Set<string>();
   const ajustar = () => {
@@ -98,6 +117,43 @@ export function estadoAnimico(
     } else {
       e.confianza += 2;
       reaccion = 'neutral';
+    }
+    if (sesion.profundidad?.[id] === 0) reaccion = 'breve';
+    interrogar();
+  };
+
+  /** Pregunta tras pregunta, la entrevista empieza a sentirse como un cuestionario. */
+  const interrogar = () => {
+    racha++;
+    if (racha <= RACHA_MAX) return;
+    e.confianza -= 3;
+    if (reaccion !== 'cierra' && reaccion !== 'intrusiva') reaccion = 'interrogatorio';
+  };
+
+  const escucha = (clase: string, unida: boolean) => {
+    if (clase === 'saludo') {
+      e.confianza += 1;
+      reaccion = 'saludo';
+    } else if (['minimiza', 'consejo', 'promesa', 'juicio', 'diagnostico'].includes(clase)) {
+      e.confianza -= 8;
+      e.ansiedad += 4;
+      e.animo -= 3;
+      reaccion = 'cierra';
+    } else {
+      racha = 0;
+      if (clase === 'ampliar') {
+        e.confianza += 2;
+        reaccion = 'amplia';
+      } else if (clase === 'resumen') {
+        // Resumir sin haber escuchado no resume nada; repetirlo tampoco suma.
+        e.confianza += preguntas >= 3 && ++resumenes <= 2 ? 6 : 1;
+        e.ansiedad -= 3;
+        reaccion = 'resumen';
+      } else {
+        e.confianza += ++escuchas > 4 ? 1 : unida ? 3 : 5;
+        e.ansiedad -= 2;
+        reaccion = 'escuchado';
+      }
     }
   };
 
@@ -140,7 +196,17 @@ export function estadoAnimico(
         reaccion = 'panuelo_raro';
       }
     } else if (tipo === 'silencio') {
-      if (e.animo <= 42 || e.ansiedad >= 55 || p.estilo === 'reservado') {
+      racha = 0;
+      silencios++;
+      silenciosSeguidos++;
+      if (silenciosSeguidos > 1) {
+        // Un silencio acoge; uno detrás de otro deja a la persona sola.
+        e.confianza -= 2;
+        e.ansiedad += 4;
+        reaccion = 'silencio_incomodo';
+      } else if (silencios > 4) {
+        reaccion = 'neutral';
+      } else if (e.animo <= 42 || e.ansiedad >= 55 || p.estilo === 'reservado') {
         e.confianza += 5;
         e.ansiedad -= 3;
         reaccion = 'silencio_util';
@@ -174,7 +240,17 @@ export function estadoAnimico(
   };
 
   for (const ev of sesion.eventos) {
-    if (ev.tipo === 'pregunta') {
+    if (['pregunta', 'riesgo', 'respuesta', 'escucha', 'tema', 'repite', 'reserva'].includes(ev.tipo)) silenciosSeguidos = 0;
+    if (ev.tipo === 'escucha') escucha(ev.id, !!ev.unida);
+    else if (ev.tipo === 'tema') {
+      e.confianza += 2;
+      reaccion = 'neutral';
+      interrogar();
+    } else if (ev.tipo === 'repite') {
+      const insiste = aplazadas.has(ev.id) && !vistos.has(ev.id);
+      e.confianza -= insiste ? 4 : 1;
+      reaccion = insiste ? 'insistencia' : 'repite';
+    } else if (ev.tipo === 'pregunta') {
       vistos.add(ev.id);
       pregunta(ev.id);
     } else if (ev.tipo === 'riesgo') {
@@ -279,6 +355,22 @@ export function textoReaccion(caso: Caso, r: Reaccion): string {
       return `${n} prefiere no entrar ahí todavía. Dale tiempo y vuelve más adelante.`;
     case 'retoma':
       return `${n} retoma el tema. Notó que no le insististe.`;
+    case 'breve':
+      return `${n} contesta corto. Quizá hay más: devuélvele lo que escuchaste o pídele que amplíe.`;
+    case 'saludo':
+      return `${n} te devuelve el saludo.`;
+    case 'escuchado':
+      return `${n} levanta la mirada: siente que le estás escuchando.`;
+    case 'amplia':
+      return `${n} busca las palabras. Le diste espacio para contarlo a su manera.`;
+    case 'resumen':
+      return `${n} te sigue con atención mientras ordenas lo que ha contado.`;
+    case 'interrogatorio':
+      return `Van varias preguntas seguidas y ${n} empieza a contestar por cumplir. Devuélvele algo de lo que te ha dicho.`;
+    case 'repite':
+      return `${n} nota que eso ya te lo había contado.`;
+    case 'insistencia':
+      return `${n} te pidió dejar ese tema para después y siente que le insistes.`;
     case 'cierre_bien':
       return `${n} se despide con más calma de la que traía.`;
     case 'cierre_flojo':
@@ -304,13 +396,15 @@ export function pausaRespuesta(caso: Caso, e: EstadoAnimo): number {
 }
 
 /** Gesto no verbal: mezcla los propios del paciente con los de su estado actual. */
-export function elegirGesto(caso: Caso, e: EstadoAnimo, extras: string[] = []): string {
+export function elegirGesto(caso: Caso, e: EstadoAnimo, extras: string[] = [], anterior?: string): string {
   const pool = [...caso.personalidad.gestos, ...extras];
   if (e.ansiedad >= 60) pool.push('Respira rápido.', 'Se mueve en el sillón.');
   if (e.confianza < 35) pool.push('Duda antes de responder.', 'Responde mirando a otro lado.');
   if (e.confianza >= 60) pool.push('Te mira a los ojos.', 'Se relaja en el sillón.');
   if (e.animo <= 30) pool.push('Suspira.', 'Habla despacio, sin energía.');
-  return pool[Math.floor(Math.random() * pool.length)] ?? 'Te escucha en silencio.';
+  // El mismo gesto dos veces seguidas parece un tic de la pantalla, no de la persona.
+  const nuevos = pool.filter((x) => x !== anterior);
+  return nuevos[Math.floor(Math.random() * nuevos.length)] ?? 'Te escucha en silencio.';
 }
 
 const ESPERA: Record<Estilo, string[]> = {

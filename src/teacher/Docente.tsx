@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { cargarHistorial, limpiarTodo } from '@/persist/storage';
 import { descargarCsv } from './csv';
-import { casoPorId } from '@/cases';
+import { casoDe } from '@/cases';
+import { numeroDe } from '@/scoring/proceso';
 import { t } from '@/i18n';
 
 export function Docente({ volver }: { volver: () => void }) {
@@ -40,11 +41,14 @@ export function Docente({ volver }: { volver: () => void }) {
               </thead>
               <tbody>
                 {sesiones.map((s) => {
-                  const caso = casoPorId(s.casoId);
+                  const caso = casoDe(s);
                   return (
                     <tr key={s.sesionId}>
                       <td title={s.sesionId}>{s.sesionId.slice(0, 8)}…</td>
-                      <td>{caso?.titulo ?? s.casoId}</td>
+                      <td>
+                        {caso?.titulo ?? s.casoId}
+                        {s.seguimiento && ` · ${t.proceso.sesion.replace('{n}', String(numeroDe(s)))}`}
+                      </td>
                       <td>{fmtFecha(s.fechaFin ?? s.fechaInicio)}</td>
                       <td>
                         <strong>{s.nota?.total ?? '—'}</strong>
