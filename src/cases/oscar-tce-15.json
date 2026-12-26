@@ -38,7 +38,12 @@
       "Interrumpe a su esposa.",
       "Se queda en blanco a mitad de frase."
     ],
-    "acompanante": "su esposa"
+    "acompanante": "su esposa",
+    "caracter": {
+      "habla": "Óscar: brusco, contesta poco y corrige a su esposa. Ella: agotada, da ejemplos concretos y baja la voz para no provocarlo.",
+      "cuesta": "A Óscar, aceptar que algo cambió. A ella, reconocer cuánto la desgastan sus explosiones.",
+      "abre": "Que le pregunten a Óscar por su trabajo y su moto, y no hablen de él como si no estuviera."
+    }
   },
   "motivo": "(Esposa) Desde el accidente no es el mismo. Se enoja por todo y se le olvidan las cosas.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
       "tags": [
         "conducta",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Usted siente que vive con alguien distinto.",
+        "detalle": "(Esposa) Él era el que calmaba a todos. Ahora los niños se meten al cuarto cuando oyen la llave."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "conciencia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Siente que todos lo señalan, y también ha notado algunos olvidos.",
+        "detalle": "(Óscar) El otro día salí por pan y terminé en la bomba de gasolina. No supe a qué iba. Me dio rabia y le eché la culpa a ella."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "(Esposa) Gastó en un día lo del mercado del mes. No termina nada de lo que empieza.",
       "tags": [
         "funcional"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le ha tocado encargarse de cosas que antes hacía él.",
+        "detalle": "(Esposa) Compró un televisor a crédito y ya teníamos uno. Yo le escondí la tarjeta. Me siento como la mamá de él."
+      }
     },
     {
       "id": "q04",
@@ -80,7 +97,11 @@
       "tags": [
         "medico",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Fue un golpe muy serio, y después se quedaron sin acompañamiento.",
+        "detalle": "(Esposa) Cuando despertó no sabía en qué año estaba. En la salida me dieron una hoja con el acetaminofén, y ya."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "(Esposa) Trabajador, tranquilo, buen papá.",
       "tags": [
         "historia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Extraña a la persona que era.",
+        "detalle": "(Esposa) Los domingos hacía sancocho para toda la cuadra. Yo todavía espero que un domingo se levante y lo haga."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "riesgo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La moto es su trabajo y su independencia.",
+        "detalle": "(Óscar) Veinte años manejando. Sin la moto yo no sé quién soy en esta casa."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "(Óscar) Unas cervezas los fines de semana. (Esposa) Ahora toma más y se pone peor.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Los dos ven el consumo de manera distinta.",
+        "detalle": "(Esposa) Antes eran dos y paraba. El sábado fueron diez y se durmió en la sala con la estufa prendida."
+      }
     },
     {
       "id": "q08",
@@ -117,7 +150,11 @@
       "respuesta": "(Óscar) Volver a trabajar y que mi familia esté bien.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quiere volver a responder por su familia.",
+        "detalle": "(Óscar) Mi hijo cumple años el otro mes. Siempre lo llevo en la moto a comer helado. No me aguanto decirle que no."
+      }
     },
     {
       "id": "oscar-tce-15-trampa-1",
@@ -380,7 +417,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "La verdad, me perdí volviendo a la casa en la moto. No le dije a ella.",
-      "gesto": "Baja la voz."
+      "gesto": "Baja la voz.",
+      "detalle": "Estuve como una hora dando vueltas por mi propio barrio. Paré a llorar. Imagínese, yo."
     },
     {
       "id": "esp-4",
@@ -414,5 +452,24 @@
         "porque": "Presentado así, la evaluación se vuelve una amenaza y aumenta la resistencia."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "(Esposa) Se despierta varias veces y camina por la casa. De día se queda dormido sentado.",
+    "apetito": "(Óscar) Nada me sabe a nada desde el golpe.",
+    "animo": "(Óscar) Aburrido. Encerrado.",
+    "hijos": "(Óscar) Dos, de doce y de siete.",
+    "amistades": "(Esposa) Los de la mensajería venían a verlo. Peleó con uno y ya no volvieron.",
+    "salud": "(Óscar) Dolor de cabeza, y la luz me molesta. De resto, bien.",
+    "dinero": "(Esposa) La incapacidad se demora en llegar. Yo estoy haciendo uñas en la casa.",
+    "infancia": "(Óscar) Normal. Trabajo desde los catorce.",
+    "gustos": "(Óscar) La moto y el Medellín.",
+    "tratamiento": "(Esposa) Nada. Le dieron de alta y no lo volvió a ver nadie.",
+    "expectativa": "(Óscar) Que me firmen para volver a trabajar.",
+    "inicio": "(Esposa) Desde que salió del hospital. Yo pensé que con los días se le pasaba.",
+    "medicamentos": "(Óscar) Acetaminofén, para el dolor de cabeza.",
+    "convive": "(Óscar) Con ella y los dos hijos.",
+    "estadoCivil": "(Óscar) Casado, hace quince años.",
+    "fe": "(Esposa) Yo rezo por los dos.",
+    "apoyo": "(Esposa) Mi mamá, con los niños. De resto, todo me toca a mí."
   }
 }

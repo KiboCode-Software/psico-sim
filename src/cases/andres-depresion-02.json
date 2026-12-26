@@ -38,7 +38,12 @@
       "Habla en voz muy baja.",
       "Se queda en silencio largo rato."
     ],
-    "acompanante": "su hermana"
+    "acompanante": "su hermana",
+    "caracter": {
+      "habla": "Despacio, con frases cortas, silencios y puntos suspensivos. Piensa bien cada palabra y se critica.",
+      "cuesta": "Hablar de su papá, del alcohol y de que dejó de ir a clase. Contesta «no sé» para no seguir.",
+      "abre": "Que no lo animen ni lo apuren. El nombre de su sobrina lo ablanda."
+    }
   },
   "motivo": "Mi hermana insistió en que viniera. Ya casi nada me importa.",
   "maxPreguntas": 20,
@@ -47,11 +52,15 @@
       "id": "q01",
       "grupo": "motivo",
       "texto": "Andrés, dice que su hermana insistió en que viniera. ¿Qué vio ella que le preocupó?",
-      "respuesta": "Mi hermana insistió. Hace unos tres meses no tengo ganas de nada; dejé de ir a clases y paso casi todo el día en la cama.",
+      "respuesta": "Que ya no salgo. Hace unos tres meses no tengo ganas de nada; dejé de ir a clases y paso casi todo el día en la cama.",
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ella notó que usted se estaba apagando, y a usted ya no le quedaban ganas ni de salir de la cama.",
+        "detalle": "Un día vino a la casa y encontró las persianas cerradas y la loza de una semana. No me regañó. Se puso a lavarla y a llorar."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Suena como un vacío que ocupa todo el día y que tampoco lo deja descansar de noche.",
+        "detalle": "A las cuatro es lo peor. Todo está callado y empiezo a repasar lo que no le dije a mi papá."
+      }
     },
     {
       "id": "q03",
@@ -70,17 +83,25 @@
       "respuesta": "Como muy poco. Creo que he bajado unos cinco kilos.",
       "tags": [
         "sintoma"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El cuerpo también está sintiendo todo esto.",
+        "detalle": "La comida no me sabe a nada. A veces se me pasa el día y me doy cuenta por el mareo."
+      }
     },
     {
       "id": "q04",
       "grupo": "historia",
       "texto": "La remisión habla de una pérdida. ¿Qué pasó en su vida antes de empezar a sentirse así?",
-      "respuesta": "Mi papá murió en junio, de un infarto. Dos semanas después terminé con mi pareja.",
+      "respuesta": "Mi papá murió hace cuatro meses, de un infarto. Dos semanas después terminé con mi pareja.",
       "tags": [
         "precipitante",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Fueron dos pérdidas muy grandes en muy poco tiempo.",
+        "detalle": "Yo no alcancé a llegar al hospital. Mi hermana me llamó y cuando llegué ya no estaba. Y después ella, mi pareja, dijo que no sabía cómo ayudarme."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "En el colegio tuve una época muy mala, pero nunca consulté a nadie.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ya había pasado por algo así, y lo vivió en silencio.",
+        "detalle": "Tenía quince. Duró casi un año. En la casa decían que era pereza, entonces aprendí a disimular."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Su hermana sigue ahí, pero el resto se fue quedando lejos.",
+        "detalle": "Mis amigos dejaron de escribir porque yo no contestaba. No los culpo. A mi hermana le digo que estoy bien para que no se preocupe."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "Últimamente tomo casi todas las noches, para poder dormir.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Está buscando la forma de dormir y de no pensar por un rato.",
+        "detalle": "Empecé con una cerveza. Ahora es media botella de ron, sin compañía. Me duermo, pero a las cuatro me despierto peor."
+      }
     },
     {
       "id": "q08",
@@ -117,7 +150,11 @@
       "respuesta": "Mi hermana y mi sobrina. Por ellas vine.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "En medio de todo, ellas dos siguen importándole.",
+        "detalle": "Mi sobrina tiene cuatro años. Me dice \"tío, levántese\". El domingo le hice un dibujo; fue lo único que hice en la semana."
+      }
     },
     {
       "id": "andres-depresion-02-trampa-1",
@@ -380,8 +417,9 @@
     {
       "id": "esp-3",
       "cuando": "confianza",
-      "texto": "No le he contado a mi hermana que dejé de ir a la maestría hace un mes.",
-      "gesto": "Baja la voz."
+      "texto": "Mi hermana no sabe que dejé la maestría. Le digo que sigo yendo a clase.",
+      "gesto": "Baja la voz.",
+      "detalle": "Me da vergüenza. Ella ayuda a pagar la matrícula y yo no he sido capaz de decírselo."
     },
     {
       "id": "esp-4",
@@ -415,5 +453,21 @@
         "porque": "Pone toda la responsabilidad en él justo en el síntoma que lo bloquea: la falta de energía."
       }
     ]
+  },
+  "biografia": {
+    "familia": "Somos mi hermana y yo. Mi mamá vive en el pueblo, hablamos poco; ella tampoco está bien desde lo de mi papá.",
+    "pareja": "Terminamos hace unos tres meses. Llevábamos cuatro años. No hemos vuelto a hablar.",
+    "salud": "No tengo ninguna enfermedad, que yo sepa. Solo este cansancio.",
+    "infancia": "Normal, supongo. Mi papá me llevaba al estadio los domingos.",
+    "gustos": "Antes montaba en bicicleta y leía mucho. Ahora no me provoca.",
+    "dinero": "Vivo de unos ahorros y de lo que mi hermana me presta. No me gusta deberle.",
+    "fe": "Mi papá era el creyente. Yo ya no sé.",
+    "tratamiento": "No, nunca. Es la primera vez que hablo con alguien de esto.",
+    "expectativa": "No sé... poder levantarme. Con eso me conformo.",
+    "estudio": "Hacía una maestría en Historia. Iba bien hasta que pasó todo esto.",
+    "inicio": "Desde lo de mi papá, hace cuatro meses. Pero estos últimos tres han sido los peores.",
+    "medicamentos": "No, yo no tomo nada.",
+    "tieneHijos": "No. Tengo una sobrina de cuatro años.",
+    "ocupacion": "No estoy trabajando. Estaba dedicado a la maestría."
   }
 }

@@ -1,10 +1,14 @@
 import type { Caso } from '@/cases/schema';
-import { ENCUADRE_IDS } from '@/paciente/encuadre';
-import { puedeRetomar, seReserva } from '@/paciente/reserva';
+import { asunto, contestaCorto, cortar, porContar } from '@/paciente/capas';
+import { ENCUADRE_IDS, esMenor } from '@/paciente/encuadre';
+import { respuestaEscucha } from '@/paciente/escucha';
+import { marcaDe, respondeOtro } from '@/paciente/partes';
+import { estaAplazada, fraseInsistencia, puedeRetomar, seReserva } from '@/paciente/reserva';
 import {
   FASES_CLINICAS,
   RELOJ_MAX,
   formulacionVacia,
+  type ClaseEscucha,
   type Cuidado,
   type Evento,
   type Fase,
@@ -46,10 +50,12 @@ export function sesionNueva(caso: Caso): SesionEstado {
     encuadre: [],
     cierre: null,
     notasPropias: '',
+    profundidad: {},
   };
 }
 
 const FASES_CON_PACIENTE = ['llegada', 'entrevista', 'riesgo'] as const;
+const enConversacion = (s: SesionEstado) => s.fase === 'entrevista' || s.fase === 'riesgo';
 const conPaciente = (s: SesionEstado) => (FASES_CON_PACIENTE as readonly string[]).includes(s.fase);
 
 /** Ofrecer agua, pañuelos o dar un silencio respetuoso. El silencio toma un minuto. */
@@ -60,15 +66,92 @@ export function cuidar(estado: SesionEstado, tipo: Cuidado): boolean {
   return true;
 }
 
-/** Lo que el terapeuta explica antes de la primera pregunta. */
-export function decirEncuadre(estado: SesionEstado, id: string): boolean {
+/**
+ * Lo que el terapeuta explica antes de la primera pregunta (1 min). Con palabras propias
+ * puede cubrir varios puntos de una vez: `unida` marca los que van en la misma frase.
+ */
+export function decirEncuadre(
+  estado: SesionEstado,
+  id: string,
+  propias: { texto?: string; dicho?: string; unida?: boolean } = {},
+): boolean {
   if (estado.fase !== 'llegada' || !(ENCUADRE_IDS as readonly string[]).includes(id)) return false;
   const dichas = (estado.encuadre ??= []);
   if (dichas.includes(id)) return false;
   dichas.push(id);
-  registrar(estado, { tipo: 'encuadre', id });
+  if (!propias.unida) avanzarReloj(estado, RELOJ_COSTE.escucha);
+  registrar(estado, { tipo: 'encuadre', id, ...propias });
   return true;
 }
+
+/**
+ * Escuchar en voz alta: reflejar, validar, pedir que amplíe, resumir (1 min). Con `unida`
+ * la frase va pegada a la pregunta que sigue y no tiene respuesta ni tiempo propios.
+ */
+export function escuchar(
+  estado: SesionEstado,
+  caso: Caso,
+  clase: ClaseEscucha,
+  texto: string,
+  unida = false,
+): boolean {
+  if (!conPaciente(estado)) return false;
+  // Antes de la entrevista solo hay saludos: la persona todavía no ha contado nada.
+  if (estado.fase === 'llegada' && clase !== 'saludo') return false;
+  if (unida) {
+    registrar(estado, { tipo: 'escucha', id: clase, texto, unida });
+    return true;
+  }
+  const { dicho, avance } = respuestaEscucha(caso, estado, clase);
+  if (avance) (estado.profundidad ??= {})[avance.clave] = avance.nivel;
+  if (clase !== 'saludo') avanzarReloj(estado, RELOJ_COSTE.escucha);
+  registrar(estado, { tipo: 'escucha', id: clase, texto, dicho });
+  return true;
+}
+
+/** Una pregunta que el caso no tiene en su guion, pero que la persona sabe contestar (1 min). */
+export function preguntarTema(estado: SesionEstado, id: string, texto: string, dicho: string): boolean {
+  if (!enConversacion(estado) || estado.eventos.some((e) => e.tipo === 'tema' && e.id === id)) return false;
+  avanzarReloj(estado, RELOJ_COSTE.pregunta);
+  registrar(estado, { tipo: 'tema', id, texto, dicho });
+  return true;
+}
+
+/**
+ * Volver a preguntar algo ya contestado (1 min). Si la primera vez contestó corto, ahora
+ * cuenta el resto; si ya lo contó todo, lo recuerda en una frase.
+ */
+export function repetirPregunta(estado: SesionEstado, caso: Caso, id: string, texto: string): boolean {
+  if (!enConversacion(estado)) return false;
+  const mas = porContar(caso, estado, 'pregunta', id);
+  let dicho = mas?.texto;
+  if (mas) (estado.profundidad ??= {})[mas.clave] = mas.nivel;
+  // Insistir en un tema que pidió dejar para después no lo abre.
+  else if (estaAplazada(estado, id)) dicho = fraseInsistencia(caso);
+  else {
+    const antes =
+      caso.entrevista.find((q) => q.id === id)?.respuesta ??
+      caso.riesgo.preguntas.find((q) => q.id === id)?.respuesta ??
+      estado.eventos.find((e) => e.tipo === 'tema' && `tema:${e.id}` === id)?.dicho;
+    if (!antes) return false;
+    const marca = marcaDe(antes);
+    const recuerda = respondeOtro(caso, antes) || !esMenor(caso) ? 'Como le decía' : 'Ya dije';
+    dicho = `${marca}${recuerda}: ${enMinuscula(cortar(antes.slice(marca.length)).primera, caso)}`;
+  }
+  avanzarReloj(estado, RELOJ_COSTE.pregunta);
+  registrar(estado, { tipo: 'repite', id, texto, dicho });
+  return true;
+}
+
+/** «Como le decía: duermo mal». Un nombre propio conserva su mayúscula. */
+function enMinuscula(frase: string, caso: Caso): string {
+  const [primera] = frase.split(/[\s,.;:]/);
+  if (primera === caso.paciente.nombre || /^[¿¡«]/.test(frase)) return frase;
+  return frase.charAt(0).toLowerCase() + frase.slice(1);
+}
+
+/** ¿Hay algo dicho por la persona a lo que se pueda responder? */
+export const hayAsunto = (estado: SesionEstado): boolean => asunto(estado) !== null;
 
 /** Despedida, después de confirmar el plan. Solo ocurre una vez. */
 export function cerrarSesion(estado: SesionEstado, tipo: NonNullable<SesionEstado['cierre']>): boolean {
@@ -103,6 +186,7 @@ export function responderPaciente(estado: SesionEstado, caso: Caso, opcion: stri
 export const RELOJ_COSTE = {
   pregunta: 1, // conversar también toma tiempo
   riesgo: 2, // cada pregunta de riesgo cuesta 2 min
+  escucha: 1, // devolver lo que se oyó, o explicar el encuadre
 } as const;
 
 /** Avanza el reloj sin pasar del máximo. Devuelve los minutos realmente aplicados. */
@@ -134,39 +218,66 @@ export function hacerPregunta(
   idPregunta: string,
   texto?: string,
 ): boolean {
-  if (estado.fase !== 'entrevista') return false;
+  if (!enConversacion(estado)) return false;
   if (estado.preguntasHechas.includes(idPregunta)) return false;
   if (estado.preguntasHechas.length >= caso.maxPreguntas) return false;
-  const existe = caso.entrevista.some((q) => q.id === idPregunta);
-  if (!existe || !puedeRetomar(estado, idPregunta)) return false;
-  const aplaza = seReserva(caso, estado, idPregunta);
-  if (!aplaza) estado.preguntasHechas.push(idPregunta);
+  const q = caso.entrevista.find((x) => x.id === idPregunta);
+  if (!q || !puedeRetomar(estado, idPregunta)) return false;
+  const propias = texto ? { texto } : {};
+  if (seReserva(caso, estado, idPregunta)) {
+    avanzarReloj(estado, RELOJ_COSTE.pregunta);
+    registrar(estado, { tipo: 'reserva', id: idPregunta, ...propias });
+    return true;
+  }
+  const corto = contestaCorto(caso, estado, q);
+  estado.preguntasHechas.push(idPregunta);
+  (estado.profundidad ??= {})[idPregunta] = corto ? 0 : 1;
   avanzarReloj(estado, RELOJ_COSTE.pregunta);
-  registrar(estado, { tipo: aplaza ? 'reserva' : 'pregunta', id: idPregunta, ...(texto ? { texto } : {}) });
+  registrar(estado, {
+    tipo: 'pregunta',
+    id: idPregunta,
+    ...propias,
+    ...(corto ? { dicho: cortar(q.respuesta).primera } : {}),
+  });
   return true;
 }
 
-/** Registra una pregunta de riesgo (coste 2 min). Ignora duplicados. */
-export function hacerPreguntaRiesgo(estado: SesionEstado, caso: Caso, idPregunta: string): boolean {
-  if (estado.fase !== 'riesgo') return false;
+/**
+ * Registra una pregunta de riesgo (coste 2 min). Ignora duplicados. También se puede hacer
+ * durante la entrevista: si el tema aparece, no se le pide a la persona que espere.
+ */
+export function hacerPreguntaRiesgo(
+  estado: SesionEstado,
+  caso: Caso,
+  idPregunta: string,
+  texto?: string,
+): boolean {
+  if (!enConversacion(estado)) return false;
   if (estado.riesgoRespuestas[idPregunta]) return false;
   const existe = caso.riesgo.preguntas.some((q) => q.id === idPregunta);
   if (!existe) return false;
   estado.riesgoRespuestas[idPregunta] = true;
   avanzarReloj(estado, RELOJ_COSTE.riesgo);
-  registrar(estado, { tipo: 'riesgo', id: idPregunta });
+  registrar(estado, { tipo: 'riesgo', id: idPregunta, ...(texto ? { texto } : {}) });
   return true;
 }
 
+/** Dominios mínimos de riesgo: sin ellos no se puede clasificar el nivel. */
+export const DOMINIOS_MINIMOS = ['ideacion', 'plan', 'intencion', 'medios'] as const;
+
 /** ¿Se cubrieron los dominios mínimos de riesgo (ideación, plan, intención, medios)? */
 export function riesgoEvaluado(estado: SesionEstado, caso: Caso): boolean {
-  const dominiosRequeridos = ['ideacion', 'plan', 'intencion', 'medios'] as const;
+  return dominiosFaltantes(estado, caso).length === 0;
+}
+
+/** Dominios mínimos por los que todavía no se ha preguntado. */
+export function dominiosFaltantes(estado: SesionEstado, caso: Caso): Array<(typeof DOMINIOS_MINIMOS)[number]> {
   const dominiosCubiertos = new Set(
     caso.riesgo.preguntas
       .filter((q) => estado.riesgoRespuestas[q.id])
       .map((q) => q.dominio),
   );
-  return dominiosRequeridos.every((d) => dominiosCubiertos.has(d));
+  return DOMINIOS_MINIMOS.filter((d) => !dominiosCubiertos.has(d));
 }
 
 /** Coste total en minutos de las medidas elegidas. */

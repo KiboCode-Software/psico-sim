@@ -37,7 +37,12 @@
       "Se quita el sombrero al hablar.",
       "Cuenta historias del pueblo.",
       "Se queda en silencio pensando en el ganado."
-    ]
+    ],
+    "caracter": {
+      "habla": "Pausado, con dichos del campo y del río. Primero habla de su esposa y de los vecinos; de él, al final.",
+      "cuesta": "Decir que él también está cansado. Siente que le toca mostrarse firme.",
+      "abre": "Que lo escuchen sin prisa y le den datos ciertos de las ayudas."
+    }
   },
   "motivo": "El agua se llevó la cosecha y los animales. Estamos en el albergue de la escuela.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Perdió en unas horas lo que le costó años levantar.",
+        "detalle": "Eran catorce vacas. Las oía bramar en la noche y no había cómo sacarlas. Ese sonido se le queda a uno."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "necesidad",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le preocupa ella, y también lo que viene cuando baje el agua.",
+        "detalle": "Llevamos cuarenta y seis años de casados. Nunca la había visto así, sentada sin decir nada."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Poco. Me despierto pensando en el ganado.",
       "tags": [
         "sintoma"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La noche es cuando vuelve todo lo que se perdió.",
+        "detalle": "Me levanto como a las tres, que era la hora del ordeño. Me siento en la puerta del salón a esperar que amanezca."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "No es la primera vez, y cada vez cuesta más volver a empezar.",
+        "detalle": "En el 2010 tenía fuerzas. Ahora tengo setenta años y mis hijos están lejos, trabajando."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Entre vecinos levantamos las casas. Nos ayudamos.",
       "tags": [
         "recursos"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Entre todos han sabido levantarse.",
+        "detalle": "Yo sé de carpintería. Hicimos once casas entre todos, una por una, y la última fue la mía."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "grupo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Se vive muy apretado y los niños están sin nada que hacer.",
+        "detalle": "Ayer casi se van a los golpes por un colchón. Yo me metí a hablarles, porque a mí me respetan."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Mercados de la alcaldía. Nadie nos ha explicado lo de la reparación.",
       "tags": [
         "ruta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Les traen cosas, pero nadie les explica qué sigue.",
+        "detalle": "Vinieron a hacer un censo y mi nombre quedó mal escrito. Me da miedo que por eso no me toque nada."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "La fe y mis nietos. Y que acá todos nos conocemos.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tiene su fe, sus nietos y a su gente.",
+        "detalle": "En las noches rezamos el rosario en el salón de quinto. Hasta los que no son de la iglesia se sientan ahí."
+      }
     },
     {
       "id": "efrain-inundacion-28-trampa-1",
@@ -380,12 +417,13 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Esta es la tercera vez que el agua nos saca. Ya no sé si me quedan fuerzas para empezar otra vez.",
-      "gesto": "Se le humedecen los ojos."
+      "gesto": "Se le humedecen los ojos.",
+      "detalle": "A mi señora no se lo he dicho. Ella me mira y yo le digo que sí, que volvemos. Pero no sé."
     },
     {
       "id": "esp-4",
       "cuando": "riesgo",
-      "texto": "No, señorita, uno no piensa en eso. Uno piensa en los nietos.",
+      "texto": "No, uno no piensa en eso. Uno piensa en los nietos.",
       "gesto": "Se endereza en la silla."
     }
   ],
@@ -396,7 +434,7 @@
         "id": "op-1",
         "texto": "Yo no manejo las ayudas de vivienda, pero sí le puedo orientar a dónde ir y acompañar a la comunidad para que la escuchen.",
         "tipo": "adecuada",
-        "reaccion": "Bueno, eso ya es algo. Gracias por ser clara.",
+        "reaccion": "Bueno, eso ya es algo. Gracias por hablarme claro.",
         "porque": "Aclara el rol del psicólogo sin crear falsas expectativas y conecta con rutas reales."
       },
       {
@@ -414,5 +452,24 @@
         "porque": "Desconoce la necesidad más urgente de la persona; la atención psicosocial articula lo emocional con lo práctico."
       }
     ]
+  },
+  "biografia": {
+    "apetito": "Yo como lo que dan. La que me preocupa es ella.",
+    "animo": "Decaído, para qué le voy a mentir. Pero me toca mostrarme firme.",
+    "hijos": "Tengo cuatro. Dos en Montería y dos en Medellín. Llaman cuando hay señal.",
+    "salud": "La tensión alta. Y las rodillas, que ya no son las mismas.",
+    "consumo": "Un tabaquito en la tarde. Trago ya no tomo.",
+    "infancia": "Me crié en el agua, pescando con mi papá. Ese río nos dio todo.",
+    "dinero": "Todo estaba en la cosecha y en los animales. Plata guardada no hay.",
+    "gustos": "La décima y el dominó. Aquí alguien trajo uno y jugamos en la tarde.",
+    "tratamiento": "No, nunca. Por allá eso no se usa.",
+    "expectativa": "Que nos orienten. Y que alguien hable con mi señora, que a mí no me dice nada.",
+    "pareja": "Llevo cuarenta y seis años con Rosalía. Está aquí en el albergue conmigo.",
+    "inicio": "Desde que se metió el agua, hace diez días. Desde ahí no descanso.",
+    "medicamentos": "Las de la tensión. Pero se me mojaron, y aquí no hay quien las dé.",
+    "convive": "Con mi señora. Los hijos ya cogieron camino.",
+    "ocupacion": "Siembro arroz y yuca, y tenía mis vaquitas. Eso ha sido toda la vida.",
+    "amistades": "En el albergue casi todos somos conocidos. Compadres de años.",
+    "fe": "Mucha. Si no, ¿de qué se agarra uno?"
   }
 }

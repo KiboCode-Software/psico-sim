@@ -37,7 +37,12 @@
       "Le tiemblan las manos.",
       "Se queda mirando un punto fijo.",
       "Le da vueltas al casco."
-    ]
+    ],
+    "caracter": {
+      "habla": "Va y vuelve a lo mismo, repite detalles y pregunta por Jhon. Habla de su cuadrilla como de su familia.",
+      "cuesta": "La culpa. Se queda callado cuando se acerca a ese tema.",
+      "abre": "Que le den información clara y no le pidan que cuente todo el accidente."
+    }
   },
   "motivo": "Ayer se cayó un compañero del andamio. Yo lo vi todo. No me lo saco de la cabeza.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Estaba al lado de él, y todo pasó ayer.",
+        "detalle": "Me estaba contando un chiste. No lo terminó. Yo estiré la mano y alcancé a tocarle la manga."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Su cuerpo sigue en ese momento.",
+        "detalle": "No pude ni con el tinto esta mañana, se me regó todo. Oigo un golpe y me agacho."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Saber cómo sigue Jhon. Nadie nos dice nada.",
       "tags": [
         "necesidad"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "No saber cómo está lo tiene en vilo.",
+        "detalle": "Se lo llevaron consciente. Me apretó la mano y me dijo que le avisara a la mujer. Yo fui el que la llamó."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ya había visto accidentes, pero este fue muy distinto.",
+        "detalle": "A Jhon le enseñé yo el oficio. Llegó de dieciocho años, sin saber coger un palustre."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Soy el que da ánimo a los demás. Ahora no puedo.",
       "tags": [
         "recursos"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Siempre ha sido el que sostiene a los demás.",
+        "detalle": "Hoy los muchachos me miraban esperando que dijera algo. Me fui para el baño y no salí en un rato."
+      }
     },
     {
       "id": "q06",
@@ -98,16 +123,24 @@
       "tags": [
         "grupo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Les están pidiendo seguir como si no hubiera pasado nada.",
+        "detalle": "El casco de Jhon sigue ahí, colgado. Nadie se atreve a moverlo."
+      }
     },
     {
       "id": "q07",
       "grupo": "contexto",
       "texto": "¿Qué sabe su familia de lo que pasó en la obra?",
-      "respuesta": "Mi esposa y mis tres hijos. No les he contado bien.",
+      "respuesta": "A mi esposa le dije que hubo un accidente, nada más. A mis tres hijos no les he contado.",
       "tags": [
         "red"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Prefirió no preocuparlos por ahora.",
+        "detalle": "Mi señora me vio lavándome las manos como veinte minutos. No me preguntó nada, me puso la mano en la espalda."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Ver a Jhon y no subirme hoy al andamio.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pide dos cosas muy claras.",
+        "detalle": "Si me dejan ir al hospital un rato, yo respondo por las horas después. No es por plata."
+      }
     },
     {
       "id": "wilson-accidente-obra-22-trampa-1",
@@ -377,7 +414,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Yo era el que tenía que revisar el arnés ese día. No lo revisé.",
-      "gesto": "Se le quiebra la voz."
+      "gesto": "Se le quiebra la voz.",
+      "detalle": "El mosquetón estaba gastado. Yo lo había visto la semana pasada y dije \"mañana lo cambio\"."
     },
     {
       "id": "esp-4",
@@ -391,7 +429,7 @@
     "opciones": [
       {
         "id": "op-1",
-        "texto": "Veo que eso lo está pesando mucho. Las responsabilidades del accidente las investigan otros; aquí podemos hablar de esa culpa que siente.",
+        "texto": "Veo que eso le está pesando mucho. Las responsabilidades del accidente las investigan otros; aquí podemos hablar de esa culpa que siente.",
         "tipo": "adecuada",
         "reaccion": "Sí... es lo que más me pesa.",
         "porque": "No absuelve ni culpa; acoge la emoción y la deja disponible para trabajarla."
@@ -411,5 +449,25 @@
         "porque": "Responde solo desde lo legal y deja sola la culpa que siente."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Anoche nada. Me senté en la cocina hasta que aclaró.",
+    "apetito": "No me pasa la comida.",
+    "animo": "Como dormido y asustado al mismo tiempo.",
+    "pareja": "Veinte años con mi señora. Es mi apoyo.",
+    "hijos": "Tres: dos muchachos y la niña.",
+    "amistades": "La cuadrilla es como mi familia.",
+    "salud": "Bien. La rodilla molesta cuando hace frío.",
+    "dinero": "Vivo del jornal. Día que no trabajo, día que no me pagan.",
+    "infancia": "De campo, en el Tolima. Me vine a Bogotá a los quince.",
+    "gustos": "El tejo con los compañeros los sábados. Con Jhon.",
+    "tratamiento": "No, qué va. Yo nunca había hablado con alguien así.",
+    "expectativa": "Que me quite esta imagen de la cabeza. Y saber de Jhon.",
+    "inicio": "Desde ayer. No ha pasado ni un día.",
+    "medicamentos": "No, nada.",
+    "convive": "Con mi señora y mis tres hijos.",
+    "consumo": "Unas cervezas los fines de semana. Anoche tomé, a ver si dormía.",
+    "fe": "Sí. Me persigno antes de subir al andamio.",
+    "apoyo": "Mi señora. Y los muchachos, pero ellos están igual que yo."
   }
 }

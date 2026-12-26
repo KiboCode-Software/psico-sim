@@ -3,6 +3,7 @@ import type { Caso } from '@/cases/schema';
 import type { NotaCompetencias, SesionEstado } from '@/engine/types';
 import { opcionesCierre } from '@/paciente/cierre';
 import { frasesEncuadre } from '@/paciente/encuadre';
+import { cierra, PORQUE_ESCUCHA } from '@/paciente/escucha';
 import { costePlan } from '@/engine/engine';
 import { RELOJ_MAX } from '@/engine/types';
 import { contieneClave } from './normalize';
@@ -63,16 +64,67 @@ function puntuarAlianza(estado: SesionEstado, caso: Caso): number {
 }
 
 export interface MomentoRelacion {
-  tipo: 'trampa' | 'pregunta_paciente' | 'cuidado' | 'encuadre' | 'vinculo' | 'cierre';
+  tipo: 'trampa' | 'pregunta_paciente' | 'cuidado' | 'encuadre' | 'vinculo' | 'escucha' | 'cierre';
   titulo: string;
   detalle: string;
   /** Efecto en la nota de alianza. */
   puntos: number;
 }
 
+/** La sesión tal como estaba justo después del evento `i`. */
+export function sesionHasta(estado: SesionEstado, i: number): SesionEstado {
+  const hasta = estado.eventos.slice(0, i + 1);
+  return {
+    ...estado,
+    fase: 'entrevista',
+    cierre: null,
+    eventos: hasta,
+    preguntasHechas: hasta.filter((e) => e.tipo === 'pregunta').map((e) => e.id),
+    riesgoRespuestas: Object.fromEntries(hasta.filter((e) => e.tipo === 'riesgo').map((e) => [e.id, true])),
+  };
+}
+
+/** Preguntas a partir de las que se echa en falta haber devuelto algo de lo escuchado. */
+const PREGUNTAS_SIN_ESCUCHAR = 6;
+
+/** Escuchar en voz alta suma; aconsejar, prometer o juzgar antes de comprender resta. */
+function momentosEscucha(estado: SesionEstado, caso: Caso): MomentoRelacion[] {
+  const dichas = estado.eventos.filter((e) => e.tipo === 'escucha' && e.id !== 'saludo');
+  const utiles = dichas.filter((e) => !cierra(e.id));
+  const r: MomentoRelacion[] = dichas
+    .filter((e) => cierra(e.id))
+    .map((e) => ({
+      tipo: 'escucha',
+      titulo: `Dijiste: «${e.texto ?? ''}»`,
+      detalle: PORQUE_ESCUCHA[e.id as keyof typeof PORQUE_ESCUCHA],
+      puntos: -3,
+    }));
+  if (utiles.length > 0) {
+    const veces = utiles.length === 1 ? 'una vez' : `${utiles.length} veces`;
+    r.unshift({
+      tipo: 'escucha',
+      titulo: `Le devolviste a ${caso.paciente.nombre} lo que escuchabas ${veces}`,
+      detalle:
+        utiles.length >= 3
+          ? 'Reflejar, validar y pedir que amplíe hace que la persona cuente lo que ninguna pregunta directa trae.'
+          : 'Va bien. Hazlo más seguido: después de algo difícil, responde primero a lo que dijo y pregunta después.',
+      puntos: utiles.length >= 3 ? 2 : 1,
+    });
+  } else if (estado.profundidad && estado.eventos.filter((e) => e.tipo === 'pregunta').length >= PREGUNTAS_SIN_ESCUCHAR) {
+    // Las sesiones antiguas no tenían cómo escuchar en voz alta y no se penalizan.
+    r.push({
+      tipo: 'escucha',
+      titulo: 'Preguntaste mucho y devolviste poco',
+      detalle: `${caso.paciente.nombre} contestó varias preguntas sin saber si le entendías. Un reflejo breve («le ha tocado cargar con todo») vale más que la pregunta siguiente.`,
+      puntos: -1,
+    });
+  }
+  return r;
+}
+
 /**
  * Lo que pasó en la relación: preguntas trampa, cómo respondió a la pregunta del
- * paciente y los gestos de cuidado. Resta o suma a la alianza.
+ * paciente, cuánto escuchó en voz alta y los gestos de cuidado. Resta o suma a la alianza.
  */
 export function balanceRelacion(
   estado: SesionEstado,
@@ -101,6 +153,7 @@ export function balanceRelacion(
           },
     );
   }
+  momentos.push(...momentosEscucha(estado, caso));
   for (const q of caso.entrevista) {
     if (estado.eventos.some((e) => e.tipo === 'reserva' && e.id === q.id)) {
       const volvio = estado.preguntasHechas.includes(q.id);
@@ -145,18 +198,8 @@ export function balanceRelacion(
   // Gestos de cuidado: se reconstruye el momento en que se ofrecieron.
   const nombres: Record<string, string> = { agua: 'Ofreciste agua', panuelo: 'Ofreciste pañuelos', silencio: 'Diste un silencio' };
   const cuidados = estado.eventos.filter((e) => e.tipo === 'cuidado');
-  cuidados.forEach((ev, i) => {
-    const hasta = estado.eventos.slice(0, estado.eventos.indexOf(ev) + 1);
-    const previa: SesionEstado = {
-      ...estado,
-      fase: 'entrevista',
-      cierre: null,
-      eventos: hasta,
-      preguntasHechas: hasta.filter((e) => e.tipo === 'pregunta').map((e) => e.id),
-      riesgoRespuestas: Object.fromEntries(hasta.filter((e) => e.tipo === 'riesgo').map((e) => [e.id, true])),
-    };
-    void i;
-    const { reaccion } = estadoAnimico(caso, previa);
+  cuidados.forEach((ev) => {
+    const { reaccion } = estadoAnimico(caso, sesionHasta(estado, estado.eventos.indexOf(ev)));
     const util = reaccion === 'agua' || reaccion === 'panuelo' || reaccion === 'silencio_util';
     const torpe = reaccion === 'insiste' || reaccion === 'panuelo_raro' || reaccion === 'silencio_incomodo';
     momentos.push({
@@ -268,17 +311,20 @@ function puntuarPlan(estado: SesionEstado, caso: Caso): number {
   );
 }
 
+/** Por debajo de esto no hubo tiempo real de conversar. */
+const MINUTOS_MINIMOS = 12;
+
 // --- 5. Gestión del tiempo (15) ---
 function puntuarTiempo(estado: SesionEstado, caso: Caso): number {
   const coste = costePlan(caso, estado.planElegido);
   const totalUsado = estado.reloj; // minutos ya transcurridos
   const proyectado = totalUsado + coste;
 
-  // Si cabe dentro del tiempo disponible: hasta 10 puntos, escalando con margen.
+  // Usar bien la hora no es terminar antes: si todo cabe son 10 puntos, y una sesión
+  // tan corta que no dio tiempo de escuchar pierde hasta 3.
   let puntosMargen: number;
   if (proyectado <= RELOJ_MAX) {
-    const margen = (RELOJ_MAX - proyectado) / RELOJ_MAX; // 0..1
-    puntosMargen = 7 + margen * 3; // 7..10 si cabe
+    puntosMargen = 7 + 3 * Math.min(1, totalUsado / MINUTOS_MINIMOS);
   } else {
     const exceso = (proyectado - RELOJ_MAX) / RELOJ_MAX;
     puntosMargen = Math.max(0, 7 - exceso * 14);

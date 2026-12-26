@@ -1,7 +1,8 @@
 import type { Caso, Estilo } from '@/cases/schema';
+import { partes } from './partes';
 
 /**
- * Voz del paciente con las voces instaladas en el equipo. Solo se usan voces locales:
+ * Voces de la sesión con las que ya están instaladas en el equipo. Solo se usan voces locales:
  * las que funcionan en línea enviarían el texto de la sesión a un servidor.
  */
 const FEMENINAS = /sabina|helena|laura|dalia|paulina|m[oó]nica|salom[eé]|elvira|luc[ií]a|sof[ií]a|female|mujer/i;
@@ -44,21 +45,28 @@ export function callar(): void {
   if (vozDisponible()) window.speechSynthesis.cancel();
 }
 
-export function hablar(caso: Caso, texto: string): void {
+/** Sexo y edad aproximados de quien acompaña, para darle una voz distinta a la del paciente. */
+const MUJER = /madre|mam|espos?a\b|hija|abuela|t[ií]a|hermana|coordinadora|profesora|cuidadora|trabajadora/i;
+const HOMBRE = /padre|pap|esposo|hijo|abuelo|t[ií]o|hermano|coordinador|profesor|cuidador/i;
+
+/** Lee lo que se dijo, con una voz para cada persona que habla. */
+export function hablar(caso: Caso, dicho: string): void {
   callar();
-  // Si habla el acompañante, no se le pone la voz del paciente.
-  const quien = texto.match(/^\(([^)]+)\)/)?.[1];
-  if (quien && !quien.includes(caso.paciente.nombre)) return;
-  const limpio = texto.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
-  const v = elegirVoz(caso.paciente.sexo);
-  if (!limpio || !v) return;
-  const u = new SpeechSynthesisUtterance(limpio);
-  const edad = caso.paciente.edad;
-  u.voice = v.voz;
-  u.lang = v.voz.lang;
-  u.rate = RITMO[caso.personalidad.estilo] * (edad >= 65 ? 0.92 : 1);
-  const tono = edad < 13 ? 1.45 : edad < 18 ? 1.12 : edad >= 60 ? 0.92 : 1;
-  u.pitch = tono * (v.coincide ? 1 : caso.paciente.sexo === 'F' ? 1.25 : 0.75);
-  u.volume = 0.9;
-  window.speechSynthesis.speak(u);
+  for (const { quien, texto } of partes(caso, dicho)) {
+    if (!/[\p{L}]/u.test(texto)) continue;
+    const propio = quien === caso.paciente.nombre;
+    const sexo = propio ? caso.paciente.sexo : MUJER.test(quien) ? 'F' : HOMBRE.test(quien) ? 'M' : null;
+    // Sin saber quién es, mejor callar que ponerle la voz equivocada.
+    const v = sexo && elegirVoz(sexo);
+    if (!v) continue;
+    const u = new SpeechSynthesisUtterance(texto);
+    const edad = propio ? caso.paciente.edad : 42;
+    u.voice = v.voz;
+    u.lang = v.voz.lang;
+    u.rate = propio ? RITMO[caso.personalidad.estilo] * (edad >= 65 ? 0.92 : 1) : 1;
+    const tono = edad < 13 ? 1.45 : edad < 18 ? 1.12 : edad >= 60 ? 0.92 : propio ? 1 : 0.96;
+    u.pitch = tono * (v.coincide ? 1 : sexo === 'F' ? 1.25 : 0.75);
+    u.volume = 0.9;
+    window.speechSynthesis.speak(u);
+  }
 }

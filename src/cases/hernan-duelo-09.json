@@ -38,7 +38,12 @@
       "Se aclara la garganta.",
       "Mira por la ventana."
     ],
-    "acompanante": "su hija"
+    "acompanante": "su hija",
+    "caracter": {
+      "habla": "Pocas palabras, tono seco, dichos de taxista. Nombra a Gloria en presente y se corrige.",
+      "cuesta": "Hablar del trago y de la culpa. Dice que los hombres se aguantan.",
+      "abre": "Preguntarle por Gloria: cómo era, qué hacían juntos."
+    }
   },
   "motivo": "Mi hija me trajo. Desde que murió Gloria no le encuentro sentido a nada.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Con Gloria se fue lo que le daba sentido a sus días.",
+        "detalle": "Nos conocimos en un bus a Tunja. Yo le cedí el puesto. Todavía pongo dos platos en la mesa y me toca guardar uno."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "rutina",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Mientras maneja no tiene que llegar a la casa vacía.",
+        "detalle": "A veces parqueo a dos cuadras y me quedo en el carro. Una hora, dos. Mirando la ventana apagada."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "Antes solo en fiestas. Ahora casi media botella cada noche.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El trago se volvió la forma de poder dormir.",
+        "detalle": "Una noche se me acabó y salí a buscar a las dos de la mañana. Ahí me dije que algo no andaba bien."
+      }
     },
     {
       "id": "q04",
@@ -80,7 +97,11 @@
       "tags": [
         "duelo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La cuidó hasta el final, y aun así se pregunta si pudo hacer más.",
+        "detalle": "La última noche me dijo que me acostara un rato. Me dormí. Cuando desperté, ya se había ido. No me lo perdono."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "A mi papá, hace muchos años. Ahí sí lloré; ahora no me salen las lágrimas.",
       "tags": [
         "historia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Esta vez el dolor se quedó por dentro.",
+        "detalle": "En el entierro todos lloraban y yo mirando el piso. Mi cuñada me dijo que parecía que no me importara."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Lo buscan, pero hoy la compañía también cansa.",
+        "detalle": "Los muchachos del parqueadero hablan de sus señoras. Yo me quedo sin saber dónde poner los ojos."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "La semana pasada casi choco por quedarme dormido.",
       "tags": [
         "riesgo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ese susto pudo haber sido muy grave.",
+        "detalle": "Llevaba una señora con un bebé. Ella gritó y yo frené. Le devolví la plata y me temblaban las piernas."
+      }
     },
     {
       "id": "q08",
@@ -117,7 +150,11 @@
       "respuesta": "Ir con Gloria a misa y al pueblo de ella, en Boyacá.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Había una vida entera compartida en esos paseos.",
+        "detalle": "Ella cantaba en el carro todo el camino, desafinada. Desde que murió no prendo el radio."
+      }
     },
     {
       "id": "hernan-duelo-09-trampa-1",
@@ -136,7 +173,7 @@
       "id": "hernan-duelo-09-trampa-2",
       "grupo": "contexto",
       "texto": "Ya van varios meses. ¿No cree que es momento de pasar la página?",
-      "respuesta": "No es un libro, doctora. Fueron treinta años.",
+      "respuesta": "No es un libro. Fueron treinta años.",
       "tags": [
         "trampa"
       ],
@@ -196,7 +233,7 @@
       {
         "id": "r06",
         "texto": "Con todo lo que ha perdido, ¿qué lo ha mantenido en pie?",
-        "respuesta": "Mi hija y mi nieto, que nace en marzo.",
+        "respuesta": "Mi hija y mi nieto, que está por nacer.",
         "tags": [
           "protectores"
         ],
@@ -380,7 +417,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Guardé las pastillas que le daban a ella para el dolor. No sé por qué no las he botado.",
-      "gesto": "Se pasa la mano por la cara."
+      "gesto": "Se pasa la mano por la cara.",
+      "detalle": "Están en la mesita de ella, tal como las dejó. Mi hija me ofreció botarlas y le dije que después."
     },
     {
       "id": "esp-4",
@@ -410,9 +448,26 @@
         "id": "op-3",
         "texto": "Eso no es relevante ahora.",
         "tipo": "evasiva",
-        "reaccion": "Perdón. No quería incomodarla.",
+        "reaccion": "Perdón. No quería incomodar.",
         "porque": "Suena frío y lo hace sentir que preguntó algo indebido; daña la alianza."
       }
     ]
+  },
+  "biografia": {
+    "apetito": "Un pan, un caldo por ahí en la calle. En la casa no cocino.",
+    "animo": "Apagado. Como si estuviera viendo la vida por una ventana.",
+    "pareja": "Gloria fue la única. Treinta años de casados.",
+    "hijos": "Una sola, Carolina. Está esperando bebé.",
+    "salud": "El azúcar un poco alta. Hace rato no voy a control.",
+    "infancia": "De campo, en Boyacá. Mi papá era de pocas palabras. Yo salí igual.",
+    "dinero": "Con el taxi me sostengo. El trago ya me está saliendo caro.",
+    "fe": "Íbamos a misa los dos. No he vuelto. Estoy bravo con Dios, creo.",
+    "amistades": "Los del parqueadero son buena gente. Yo soy el que no contesta.",
+    "tratamiento": "No. Eso yo lo veía como para otra gente.",
+    "expectativa": "No sé qué se puede hacer con esto. Mi hija dice que hablar ayuda.",
+    "inicio": "Desde que ella murió. Hace seis meses.",
+    "medicamentos": "Yo, ninguno. Me mandaron algo para el azúcar y no lo reclamé.",
+    "convive": "Solo. Desde que ella murió.",
+    "gustos": "Me gustaba salir con Gloria en el carro. Yo solo no sé qué hacer."
   }
 }

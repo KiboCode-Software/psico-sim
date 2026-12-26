@@ -20,7 +20,8 @@
     "etiqueta": "Sesión",
     "restante": "Tiempo restante",
     "minutos": "min",
-    "agotado": "Se agotó el tiempo de sesión. Se evalúa con lo disponible."
+    "agotado": "Se agotó el tiempo de sesión. Se evalúa con lo disponible.",
+    "quedan": "Tocan suavemente la puerta: quedan {min} minutos."
   },
   "inicio": {
     "seleccionaCaso": "Expedientes de pacientes",
@@ -38,7 +39,10 @@
     "horaLlegada": "Hora de llegada",
     "iniciarEntrevista": "Iniciar entrevista",
     "encuadreTitulo": "Antes de empezar",
-    "encuadreTexto": "Elige qué le dices a {nombre} antes de la primera pregunta."
+    "encuadreTexto": "Dile a {nombre} quién eres, qué tan privado es lo que hablen y pídele su acuerdo. Usa tus palabras o una de estas frases.",
+    "encuadreRealista": "{nombre} acaba de sentarse. Dale la bienvenida y explícale lo que tiene derecho a saber antes de contar algo.",
+    "conTusPalabras": "Preséntate con tus palabras",
+    "avisoLibre": "{nombre} te mira y espera. Cuéntale quién eres, qué tan privado es lo que hablen y pregúntale si está de acuerdo."
   },
   "entrevista": {
     "grupos": {
@@ -47,26 +51,30 @@
       "contexto": "Contexto y apoyo",
       "bienestar": "Bienestar y seguridad"
     },
-    "preguntar": "Preguntar",
     "preguntasHechas": "Preguntas",
     "continuar": "Continuar a evaluación del riesgo",
     "coste": "1 min cada una",
     "queDecir": "Qué decir",
-    "conTusPalabras": "Pregunta con tus palabras",
+    "conTusPalabras": "Habla con tus palabras",
+    "iaInvita": "{nombre} puede contestar cualquier pregunta que le hagas, según su forma de ser y cómo se siente contigo.",
+    "iaEnvia": "Para eso, lo que escribas en la consulta se envía a {servicio}.",
+    "iaActivar": "Activar conversación libre",
+    "iaNo": "Ahora no",
+    "iaFallo": "La IA no contestó. La conversación sigue con las respuestas del caso.",
     "verGuia": "Ver frases sugeridas",
     "ocultarGuia": "Ocultar frases sugeridas",
     "temaCompleto": "Ya hablaron de este tema.",
     "aplazada": "Prefirió dejarlo para después. Dale tiempo.",
     "retomar": "Lo dejó para después. Puedes volver a este tema.",
     "avisoParecidas": "¿Cuál se acerca más a lo que quieres preguntar?",
-    "avisoNoEntiende": "{nombre} no entendió bien la pregunta. Intenta decirla de otra forma o usa una frase sugerida.",
-    "avisoRiesgo": "Es importante preguntarlo de forma directa. En la siguiente parte, la evaluación del riesgo, podrás hacerlo paso a paso."
+    "avisoNoEntiende": "Intenta decirlo de otra forma o usa una frase sugerida.",
+    "decir": "Decir",
+    "responderle": "Responder a lo que acaba de decir",
+    "avisoNoEntiendeSinGuia": "Intenta decirlo de otra forma o abre las frases sugeridas."
   },
   "riesgo": {
     "titulo": "Evaluación del riesgo",
     "intro": "Pregunta de forma directa y con calma: hablar del suicidio no lo provoca y puede aliviar. Cada pregunta toma 2 minutos.",
-    "preguntar": "Preguntar (2 min)",
-    "hecha": "Registrada",
     "nivel": "Clasifica el nivel de riesgo",
     "niveles": {
       "bajo": "Bajo",
@@ -79,8 +87,16 @@
       "alto": "Plan elaborado, intención persistente o conducta autoagresiva reciente. Derivación urgente."
     },
     "continuar": "Continuar a formulación",
-    "faltaDominios": "Debes cubrir ideación, plan, intención y acceso a medios antes de continuar.",
-    "faltaNivel": "Debes clasificar el nivel de riesgo antes de continuar."
+    "faltaNivel": "Clasifica el nivel de riesgo para continuar.",
+    "faltaPreguntar": "Falta preguntar por: {dominios}.",
+    "faltaInformacion": "Todavía no sabes lo suficiente para estimar el riesgo.",
+    "completo": "Ya hiciste todas las preguntas sugeridas.",
+    "dominios": {
+      "ideacion": "ideas de muerte",
+      "plan": "plan",
+      "intencion": "intención",
+      "medios": "acceso a medios"
+    }
   },
   "formulacion": {
     "titulo": "Formulación del caso",
@@ -97,7 +113,8 @@
       "mantenedores": "¿Qué lo sostiene en el presente?",
       "protectores": "¿Qué recursos y apoyos protegen al paciente?"
     },
-    "continuar": "Continuar al plan"
+    "continuar": "Continuar al plan",
+    "momento": "Le pides a {nombre} unos minutos para ordenar tus notas."
   },
   "plan": {
     "titulo": "Plan de intervención",
@@ -139,7 +156,10 @@
       "plan": "Plan",
       "tiempo": "Gestión del tiempo"
     },
-    "reiniciar": "Terminar y guardar en panel docente"
+    "reiniciar": "Terminar y guardar en panel docente",
+    "transcripcion": "Transcripción",
+    "transcripcionNota": "La sesión completa, con el minuto en que ocurrió cada cosa y un comentario donde algo cambió.",
+    "transcripcionIA": "La IA redactó las respuestas marcadas con «IA». Los hechos del caso, el riesgo y la nota no dependen de ella, pero algún detalle cotidiano puede ser improvisado."
   },
   "ayuda": {
     "titulo": "Protocolo de riesgo y líneas de ayuda",
@@ -279,7 +299,8 @@
       "minRestantes": "min restantes",
       "riesgo": "Riesgo",
       "notasPropias": "Mis observaciones",
-      "notasPropiasAyuda": "Hipótesis, dudas, lo que notaste sin que lo dijera…"
+      "notasPropiasAyuda": "Hipótesis, dudas, lo que notaste sin que lo dijera…",
+      "notasRealista": "En modo realista las notas las tomas tú."
     },
     "dominios": {
       "ideacion": "Ideación",
@@ -360,17 +381,24 @@
   "cierre": {
     "titulo": "Despedida",
     "intro": "{nombre} acaba de contarte cosas difíciles. ¿Cómo terminas la sesión?",
-    "continuar": "Ir a la revisión"
+    "continuar": "Ir a la revisión",
+    "pregunta": "¿Y entonces qué sigue?",
+    "preguntaMenor": "¿Y ahora qué va a pasar?"
   },
   "ajustes": {
     "titulo": "Ajustes",
     "letra": "Tamaño de letra",
-    "voz": "Voz del paciente",
+    "voz": "Voces de la sesión",
     "vozNota": "Usa las voces de tu equipo. El texto no sale de aquí.",
     "vozFalta": "Este navegador no tiene voces en español instaladas.",
     "ambiente": "Sonido ambiente",
-    "ambienteNota": "Murmullo del cuarto y lluvia.",
-    "recorrido": "Repetir el recorrido"
+    "ambienteNota": "Murmullo del cuarto, reloj y lluvia.",
+    "recorrido": "Repetir el recorrido",
+    "ia": "Conversación libre con IA",
+    "iaNota": "Cada persona contesta cualquier pregunta a su manera. Lo que escribes en la consulta se envía a {servicio}: no uses datos de personas reales.",
+    "iaFalta": "Falta configurarla en el servidor. Mientras tanto, cada persona contesta con lo que trae su caso.",
+    "realista": "Modo realista",
+    "realistaNota": "Sin frases sugeridas, medidores ni notas automáticas. Solo lo que ves, lo que escuchas y lo que escribes."
   },
   "cuidado": {
     "pausaBoton": "Pausa",
@@ -400,7 +428,7 @@
       },
       {
         "titulo": "No escribas datos de personas reales.",
-        "texto": "Lo que escribes se guarda solo en este navegador, y quien use este equipo podría verlo."
+        "texto": "Lo que escribes se guarda en este navegador, y quien use este equipo podría verlo. Si activas la conversación con IA, lo que digas en la consulta también se envía a ese servicio."
       },
       {
         "titulo": "Hay temas difíciles.",

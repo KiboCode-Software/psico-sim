@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAjustes } from '@/app/ajustes';
 import type { Caso } from '@/cases/schema';
 import type { SesionEstado } from '@/engine/types';
 import { useConversacion } from '@/paciente/conversacion';
@@ -18,11 +19,13 @@ export function LecturaPaciente({
   const { estado, reaccion } = useMemo(() => estadoAnimico(caso, sesion), [caso, sesion]);
   const vivo = useVivo(estado);
   const { pensando, ultima } = useConversacion();
+  const realista = useAjustes((s) => s.realista);
   const extras = gestosDeCuidado(caso, sesion);
+  const seFue = sesion.fase === 'revision';
   const [gesto, setGesto] = useState(() => elegirGesto(caso, estado, extras));
   const [toast, setToast] = useState<string | null>(null);
 
-  useCada(9000, () => setGesto(elegirGesto(caso, estado, extras)));
+  useCada(9000, () => setGesto((g) => elegirGesto(caso, estado, extras, g)));
 
   // Cuenta las intervenciones del terapeuta (no lo que el paciente dice solo).
   const total = sesion.eventos.filter((e) => e.tipo !== 'espontaneo' && e.tipo !== 'medida').length +
@@ -45,12 +48,13 @@ export function LecturaPaciente({
       ? ultima.gesto
       : gesto;
 
+  if (seFue) return null;
   if (compacta) {
     return (
       <section className="lectura-flotante" aria-label="Observación del paciente">
-        <p className="lf-mood">{etiquetaAnimo(caso, vivo)}</p>
+        {!realista && <p className="lf-mood">{etiquetaAnimo(caso, vivo)}</p>}
         <p className="lf-gesto">{gestoActual}</p>
-        {toast && (
+        {toast && !realista && (
           <p className="lf-reaccion" role="status">
             {toast}
           </p>

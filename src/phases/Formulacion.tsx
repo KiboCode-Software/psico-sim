@@ -1,4 +1,5 @@
 import { useStore } from '@/app/store';
+import type { Caso } from '@/cases/schema';
 import type { SesionEstado, FormulacionEstudiante } from '@/engine/types';
 import { t } from '@/i18n';
 
@@ -10,14 +11,16 @@ const CAMPOS: Array<keyof FormulacionEstudiante> = [
   'protectores',
 ];
 
-export function Formulacion({ sesion }: { sesion: SesionEstado }) {
+export function Formulacion({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
   const actualizar = useStore((s) => s.actualizarFormulacion);
   const avanzar = useStore((s) => s.avanzar);
 
   return (
     <section className="card">
       <h2>{t.formulacion.titulo}</h2>
-      <p className="muted">{t.formulacion.intro}</p>
+      <p className="muted">
+        {t.formulacion.momento.replace('{nombre}', caso.paciente.nombre)} {t.formulacion.intro}
+      </p>
 
       {CAMPOS.map((campo) => (
         <div className="campo" key={campo}>

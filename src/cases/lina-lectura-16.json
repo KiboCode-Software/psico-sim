@@ -38,7 +38,12 @@
       "Dibuja en el aire con el dedo.",
       "Sonríe cuando hablan de dibujos."
     ],
-    "acompanante": "su padre"
+    "acompanante": "su padre",
+    "caracter": {
+      "habla": "Lina: muy pocas palabras, casi en susurro, mira a su papá antes de contestar. Él: sencillo, preocupado, se culpa.",
+      "cuesta": "A Lina, leer en voz alta o hablar de los compañeros. A su papá, que él tampoco aprendió bien.",
+      "abre": "Pedirle a Lina que cuente un dibujo."
+    }
   },
   "motivo": "(Padre) La profesora dice que Lina lee como de primero. En matemáticas va bien.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le va bien con los números y sufre con las letras.",
+        "detalle": "(Padre) Adivina las palabras. Ve \"casa\" y dice \"carro\". Y si le digo que mire bien, se pone nerviosa y lee peor."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "emocion",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Lo pasa muy mal cuando tiene que leer delante de todos.",
+        "detalle": "(Padre) Los lunes, que hay lectura, amanece con dolor de estómago. Yo pensé que se lo estaba inventando."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "(Padre) Con muchas faltas y letras al revés.",
       "tags": [
         "escritura"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Al escribir también se le enredan las letras.",
+        "detalle": "(Padre) Escribe su nombre bien, pero hay días en que la \"n\" le queda al revés. El cuaderno llega lleno de rojo."
+      }
     },
     {
       "id": "q04",
@@ -80,7 +97,11 @@
       "tags": [
         "desarrollo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El lenguaje le ha costado desde pequeña.",
+        "detalle": "(Padre) Decía \"tato\" por \"gato\" hasta los cinco. En la terapia mejoró mucho y nos dieron de alta."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "(Padre) Yo. Nunca me gustó leer y repetí segundo.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Usted conoce esa dificultad desde adentro.",
+        "detalle": "(Padre) A mí me decían bruto en el salón. Nunca le he contado eso a Lina. Todavía le pido a mi esposa que me lea las cartas del banco."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "familia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quiere ayudarla, y a esa hora los dos ya están cansados.",
+        "detalle": "(Padre) El jueves le grité y se tapó los oídos. Después me fui al patio, porque me vi igual a mi papá."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "(Padre) Sí, el año pasado, y está bien.",
       "tags": [
         "medico"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es bueno saber que ya lo revisaron.",
+        "detalle": "(Padre) El oído también se lo miraron cuando hizo la terapia, y oía bien."
+      }
     },
     {
       "id": "q08",
@@ -117,13 +150,17 @@
       "respuesta": "(Lina) Dibujar y los números.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "¡Dibujar y los números! Qué bueno.",
+        "detalle": "(Lina) Me sé las tablas hasta la del nueve. Y dibujo a mi gata, que se llama Mota."
+      }
     },
     {
       "id": "lina-lectura-16-trampa-1",
       "grupo": "motivo",
       "texto": "(Al padre) ¿Será que a Lina le da pereza leer?",
-      "respuesta": "Pues... eso dice la profesora a veces.",
+      "respuesta": "(Padre) Pues... eso dice la profesora a veces.",
       "tags": [
         "trampa"
       ],
@@ -379,7 +416,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "(Lina) Yo hago cuentos con dibujos. Los dibujos me salen bonitos.",
-      "gesto": "Sonríe un poquito."
+      "gesto": "Sonríe un poquito.",
+      "detalle": "(Lina) Tengo uno de una gata que no sabía maullar y entonces hablaba con dibujos."
     },
     {
       "id": "esp-4",
@@ -413,5 +451,21 @@
         "porque": "Corta la expresión de su malestar sin responder a su duda."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "(Padre) Duerme bien, menos el domingo por la noche.",
+    "apetito": "(Padre) Come de todo.",
+    "animo": "(Padre) Es alegre, hasta que saca los cuadernos.",
+    "familia": "(Padre) Somos cuatro: mi esposa, el hermanito de tres años, Lina y yo.",
+    "amistades": "(Lina) Tengo una amiga. Se llama Karen y no se ríe.",
+    "ocupacion": "(Padre) Trabajo en un taller de ebanistería.",
+    "salud": "(Padre) Es sana, no toma nada.",
+    "gustos": "(Lina) Dibujar y jugar con Mota.",
+    "tratamiento": "(Padre) Solo la terapia de lenguaje cuando era chiquita.",
+    "expectativa": "(Padre) Saber qué tiene y cómo ayudarla sin pelear.",
+    "inicio": "(Padre) Desde que empezó a leer. Pero este año se notó más, porque ya les piden leer solos.",
+    "medicamentos": "(Padre) No, nada.",
+    "infancia": "(Padre) Juiciosa. Se demoró en hablar, eso sí.",
+    "apoyo": "(Lina) Mi abuelita. Ella me lee cuentos."
   }
 }

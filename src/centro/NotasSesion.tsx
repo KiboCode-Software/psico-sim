@@ -1,6 +1,8 @@
+import { useAjustes } from '@/app/ajustes';
 import type { Caso } from '@/cases/schema';
 import type { SesionEstado } from '@/engine/types';
 import { t } from '@/i18n';
+import { loContado } from '@/paciente/capas';
 
 interface Nota {
   id: string;
@@ -9,28 +11,42 @@ interface Nota {
   riesgo: boolean;
 }
 
-/** Lo que el paciente ha dicho, en el orden en que queda anotado. */
+/**
+ * Lo que la persona ha contado, en el orden en que ocurrió. Si contestó corto, la nota
+ * también es corta: solo queda lo que de verdad se escuchó.
+ */
 export function notasDe(caso: Caso, sesion: SesionEstado): Nota[] {
   const notas: Nota[] = [];
-  for (const id of sesion.preguntasHechas) {
+  const pregunta = (id: string) => {
     const q = caso.entrevista.find((p) => p.id === id);
-    if (q) notas.push({ id, tipo: t.entrevista.grupos[q.grupo], texto: q.respuesta, riesgo: false });
-  }
-  for (const q of caso.riesgo.preguntas) {
-    if (sesion.riesgoRespuestas[q.id]) {
+    if (q) notas.push({ id, tipo: t.entrevista.grupos[q.grupo], texto: loContado(sesion, q), riesgo: false });
+  };
+  const riesgo = (id: string) => {
+    const q = caso.riesgo.preguntas.find((p) => p.id === id);
+    if (q)
       notas.push({
-        id: q.id,
+        id,
         tipo: `${t.centro.consulta.riesgo} · ${t.centro.dominios[q.dominio]}`,
         texto: q.respuesta,
         riesgo: true,
       });
+  };
+  for (const ev of sesion.eventos) {
+    if (ev.tipo === 'pregunta') pregunta(ev.id);
+    else if (ev.tipo === 'riesgo') riesgo(ev.id);
+    else if (ev.tipo === 'tema') notas.push({ id: `tema-${ev.id}`, tipo: 'También contó', texto: ev.dicho ?? '', riesgo: false });
+    else if (ev.tipo === 'espontaneo') {
+      const e = caso.espontaneos.find((x) => x.id === ev.id);
+      const mas = (sesion.profundidad?.[`esp:${ev.id}`] ?? 1) >= 2 && e?.detalle ? ` ${e.detalle}` : '';
+      if (e)
+        notas.push({ id: `esp-${e.id}`, tipo: 'Por iniciativa propia', texto: `${e.texto}${mas}`, riesgo: e.cuando === 'riesgo' });
     }
   }
+  // Sesiones antiguas o armadas a mano, sin eventos.
+  const anotadas = new Set(notas.map((n) => n.id));
+  sesion.preguntasHechas.filter((id) => !anotadas.has(id)).forEach(pregunta);
+  caso.riesgo.preguntas.filter((q) => sesion.riesgoRespuestas[q.id] && !anotadas.has(q.id)).forEach((q) => riesgo(q.id));
 
-  for (const id of sesion.espontaneos ?? []) {
-    const e = caso.espontaneos.find((x) => x.id === id);
-    if (e) notas.push({ id: `esp-${id}`, tipo: 'Por iniciativa propia', texto: e.texto, riesgo: e.cuando === 'riesgo' });
-  }
   const pp = caso.preguntaPaciente;
   if (pp && sesion.preguntaPacienteMostrada) {
     const o = pp.opciones.find((x) => x.id === sesion.respuestaPaciente);
@@ -41,12 +57,13 @@ export function notasDe(caso: Caso, sesion: SesionEstado): Nota[] {
       riesgo: false,
     });
   }
-
   return notas;
 }
 
 /** Libreta del terapeuta: se llena sola con lo que el paciente responde. */
 export function NotasSesion({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
+  // Al terminar, el modo realista ya no oculta nada: es momento de revisar.
+  const realista = useAjustes((s) => s.realista) && sesion.fase !== 'revision';
   const notas = notasDe(caso, sesion);
   return (
     <section className="libreta" aria-labelledby="notas-h">
@@ -54,11 +71,15 @@ export function NotasSesion({ caso, sesion }: { caso: Caso; sesion: SesionEstado
         <h2 id="notas-h" className="lateral-titulo">
           {t.centro.consulta.notas}
         </h2>
-        <span className="libreta-cuenta">
-          {notas.length} {t.centro.consulta.registros}
-        </span>
+        {!realista && (
+          <span className="libreta-cuenta">
+            {notas.length} {t.centro.consulta.registros}
+          </span>
+        )}
       </header>
-      {notas.length === 0 ? (
+      {realista ? (
+        <p className="libreta-vacia">{t.centro.consulta.notasRealista}</p>
+      ) : notas.length === 0 ? (
         <p className="libreta-vacia">{t.centro.consulta.notasVacio}</p>
       ) : (
         <ol className="libreta-lista">

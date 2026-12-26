@@ -30,6 +30,11 @@ export const preguntaEntrevistaSchema = z.object({
    * tranquiliza antes de tiempo...). No se distingue en pantalla; se explica en la revisión.
    */
   trampa: z.object({ tipo: z.string(), porque: z.string() }).optional(),
+  /**
+   * Lo que pasa si el terapeuta no salta a la pregunta siguiente: `reflejo` es una forma de
+   * devolverle lo que acaba de decir, y `detalle` lo que cuenta cuando se siente escuchado.
+   */
+  seguimiento: z.object({ reflejo: z.string(), detalle: z.string() }).optional(),
 });
 export type PreguntaEntrevista = z.infer<typeof preguntaEntrevistaSchema>;
 
@@ -172,6 +177,17 @@ export const personalidadSchema = z
     rasgos: z.array(z.string()).default([]),
     gestos: z.array(z.string()).default([]),
     acompanante: z.string().optional(),
+    /** Su manera de ser en la conversación: la usa la IA para contestar como esta persona. */
+    caracter: z
+      .object({
+        /** Cómo habla: ritmo, palabras, manías. */
+        habla: z.string(),
+        /** Lo que le cuesta decir y cómo lo esquiva. */
+        cuesta: z.string(),
+        /** Lo que hace que se abra. */
+        abre: z.string(),
+      })
+      .optional(),
   })
   .default({});
 export type Personalidad = z.infer<typeof personalidadSchema>;
@@ -184,8 +200,41 @@ export const espontaneoSchema = z.object({
   cuando: z.enum(['silencio', 'ansiedad', 'confianza', 'riesgo']),
   texto: z.string(),
   gesto: z.string().optional(),
+  /** Lo que agrega si le devuelven lo que dijo o le piden que amplíe. */
+  detalle: z.string().optional(),
 });
 export type Espontaneo = z.infer<typeof espontaneoSchema>;
+
+/**
+ * Asuntos por los que cualquiera preguntaría aunque no estén en el guion del caso. Cada caso
+ * responde solo los que sus preguntas de entrevista no cubren.
+ */
+export const TEMAS_BIOGRAFIA = [
+  'inicio',
+  'medicamentos',
+  'convive',
+  'estadoCivil',
+  'tieneHijos',
+  'apoyo',
+  'sueno',
+  'apetito',
+  'animo',
+  'familia',
+  'pareja',
+  'hijos',
+  'amistades',
+  'ocupacion',
+  'estudio',
+  'salud',
+  'consumo',
+  'infancia',
+  'dinero',
+  'fe',
+  'gustos',
+  'tratamiento',
+  'expectativa',
+] as const;
+export type TemaBiografia = (typeof TEMAS_BIOGRAFIA)[number];
 
 /** Una pregunta que el paciente le hace al psicólogo, con respuestas posibles. */
 export const preguntaPacienteSchema = z.object({
@@ -224,6 +273,7 @@ export const casoSchema = z.object({
   reto: retoSchema,
   espontaneos: z.array(espontaneoSchema).default([]),
   preguntaPaciente: preguntaPacienteSchema.optional(),
+  biografia: z.record(z.enum(TEMAS_BIOGRAFIA), z.string()).default({}),
 });
 export type Caso = z.infer<typeof casoSchema>;
 

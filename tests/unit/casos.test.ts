@@ -1,5 +1,9 @@
 import { casos } from '@/cases';
 import { ESPECIALIDADES } from '@/cases/schema';
+import { avanzarFase, sesionNueva } from '@/engine/engine';
+import { esMenor } from '@/paciente/encuadre';
+import { marcaDe } from '@/paciente/partes';
+import { entender } from '@/paciente/turno';
 
 /**
  * Reglas del banco de casos. Si se añade un caso nuevo, estas pruebas lo revisan.
@@ -54,6 +58,51 @@ describe('banco de casos', () => {
 });
 
 describe('pacientes vivos', () => {
+  it('toda pregunta útil tiene algo más que contar si la persona se siente escuchada', () => {
+    for (const c of casos) {
+      for (const q of c.entrevista.filter((x) => !x.trampa)) {
+        expect(q.seguimiento, `${c.id}: ${q.id}`).toBeDefined();
+        // Sigue hablando alguien que ya estaba en esa respuesta.
+        expect(q.respuesta, `${c.id}: ${q.id}`).toContain(marcaDe(q.seguimiento!.detalle));
+        // Quien refleja no puede saber lo que todavía no le han contado.
+        expect(q.seguimiento!.reflejo, `${c.id}: ${q.id}`).not.toMatch(/\?$/);
+      }
+      expect(c.espontaneos.find((e) => e.cuando === 'confianza')?.detalle, c.id).toBeTruthy();
+    }
+  });
+
+  it('cada persona contesta lo que cualquiera preguntaría', () => {
+    for (const c of casos) {
+      const s = sesionNueva(c);
+      avanzarFase(s, c);
+      const tu = esMenor(c);
+      const preguntas = tu
+        ? ['¿Con quién vives?', '¿Cómo estás durmiendo?', '¿Qué te gusta hacer?', '¿Desde cuándo te pasa esto?', '¿Tomas algún medicamento?']
+        : ['¿Con quién vive?', '¿Tiene hijos?', '¿Cómo está durmiendo?', '¿Qué le gusta hacer?', '¿Desde cuándo le pasa esto?', '¿Toma algún medicamento?'];
+      for (const p of preguntas) expect(entender(p, c, s).tipo, `${c.id}: ${p}`).not.toBe('nada');
+    }
+  });
+
+  it('nadie supone el género de quien atiende', () => {
+    for (const c of casos) {
+      const suyo = [
+        ...c.entrevista.flatMap((q) => [q.respuesta, q.seguimiento?.detalle ?? '']),
+        ...c.riesgo.preguntas.map((q) => q.respuesta),
+        ...c.espontaneos.flatMap((e) => [e.texto, e.detalle ?? '']),
+        ...Object.values(c.biografia),
+        ...(c.preguntaPaciente ? [c.preguntaPaciente.texto, ...c.preguntaPaciente.opciones.flatMap((o) => [o.texto, o.reaccion])] : []),
+      ];
+      for (const x of suyo) expect(x, c.id).not.toMatch(/\b(doctora?|señorita|mij[oa]|usted es nuev[oa]|entre nosotras)\b[,.?]/i);
+    }
+  });
+
+  it('las preguntas están bien escritas después del nombre', () => {
+    const nombres = casos.map((c) => c.paciente.nombre).join('|');
+    for (const c of casos)
+      for (const q of [...c.entrevista, ...c.riesgo.preguntas])
+        expect(q.texto, c.id).not.toMatch(new RegExp(`, ¿(?!(${nombres})\\b)\\p{Lu}`, 'u'));
+  });
+
   it('cada caso trae preguntas trampa, iniciativas y una pregunta al terapeuta', () => {
     for (const c of casos) {
       expect(c.entrevista.filter((q) => q.trampa).length, c.id).toBeGreaterThanOrEqual(2);

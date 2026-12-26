@@ -2,6 +2,7 @@ import type { Caso } from '@/cases/schema';
 import type { SesionEstado } from '@/engine/types';
 import { esNino } from './encuadre';
 import { estadoAnimico } from './mood';
+import { respondeOtro } from './partes';
 
 /**
  * Nadie le cuenta todo a un desconocido. Si todavía no hay confianza suficiente para
@@ -37,8 +38,7 @@ export function seReserva(caso: Caso, sesion: SesionEstado, id: string): boolean
   const q = caso.entrevista.find((x) => x.id === id);
   if (!q || q.trampa || q.tags.some((x) => NUNCA_SE_APLAZA.includes(x))) return false;
   // Si responde el acompañante, no depende de la confianza del paciente.
-  const quien = q.respuesta.match(/^\(([^)]+)\)/)?.[1];
-  if (quien && !quien.includes(caso.paciente.nombre)) return false;
+  if (respondeOtro(caso, q.respuesta)) return false;
   if (veces(sesion, id) > 0) return false;
   const necesaria = Math.max(0, ...q.tags.map((x) => CONFIANZA_NECESARIA[x] ?? 0));
   return estadoAnimico(caso, sesion).estado.confianza < necesaria;
@@ -55,7 +55,7 @@ export function puedeRetomar(sesion: SesionEstado, id: string): boolean {
   if (i < 0) return true;
   const despues = sesion.eventos
     .slice(i + 1)
-    .filter((e) => ['pregunta', 'reserva', 'cuidado', 'respuesta'].includes(e.tipo));
+    .filter((e) => ['pregunta', 'reserva', 'cuidado', 'respuesta', 'escucha', 'tema', 'riesgo'].includes(e.tipo));
   return despues.length >= ESPERA_RETOMAR;
 }
 
@@ -74,5 +74,21 @@ export function fraseReserva(caso: Caso): string {
       return 'Uy, eso es largo... mejor más adelante.';
     default:
       return '¿Podemos hablar de eso más adelante?';
+  }
+}
+
+/** Lo que contesta si le insisten en un tema que pidió dejar para después. */
+export function fraseInsistencia(caso: Caso): string {
+  if (esNino(caso)) return 'Que no quiero.';
+  switch (caso.personalidad.estilo) {
+    case 'defensivo':
+      return 'Ya le dije que de eso no.';
+    case 'ansioso':
+      return 'Es que todavía no puedo... ¿podemos seguir con otra cosa?';
+    case 'abatido':
+    case 'reservado':
+      return 'Todavía no, por favor.';
+    default:
+      return 'Más adelante, sí. Ahora prefiero que no.';
   }
 }

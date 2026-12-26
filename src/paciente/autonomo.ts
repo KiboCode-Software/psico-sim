@@ -4,7 +4,7 @@ import type { SesionEstado } from '@/engine/types';
 import { useStore } from '@/app/store';
 import { usePausa } from '@/centro/estadoPausa';
 import { useRecorrido } from '@/centro/estadoRecorrido';
-import { useConversacion } from './conversacion';
+import { decirEnEscena, useConversacion } from './conversacion';
 import { estadoAnimico } from './mood';
 
 const SEG = 1000;
@@ -31,9 +31,10 @@ export function usePacienteAutonomo(caso: Caso, sesion: SesionEstado): void {
       const foco = document.activeElement;
       if (foco instanceof HTMLInputElement && foco.type === 'text' && foco.value.trim()) return;
       const ahora = Date.now();
-      const quieto = ahora - conv.ultimaAccion;
+      // El silencio empieza cuando la persona termina de hablar, no cuando le preguntaste.
+      const quieto = ahora - Math.max(conv.ultimaAccion, conv.hablaHasta);
       if (ahora - ultimaIniciativa.current < ENTRE_INICIATIVAS && quieto < 30 * SEG) return;
-      if (quieto < 5 * SEG) return;
+      if (quieto < 7 * SEG) return;
 
       const { estado } = estadoAnimico(caso, sesion);
       const store = useStore.getState();
@@ -41,9 +42,9 @@ export function usePacienteAutonomo(caso: Caso, sesion: SesionEstado): void {
       // 1. Una pregunta directa al terapeuta, después de las primeras preguntas.
       const pp = caso.preguntaPaciente;
       const preguntas = sesion.preguntasHechas.length;
-      if (pp && !sesion.preguntaPacienteMostrada && (preguntas >= 2 || sesion.fase === 'riesgo')) {
+      if (pp && !sesion.preguntaPacienteMostrada && (preguntas >= 3 || sesion.fase === 'riesgo')) {
         store.mostrarPreguntaPaciente();
-        conv.responder({ texto: pp.texto, gesto: 'Te mira, esperando una respuesta.' });
+        decirEnEscena(caso, pp.texto, 'Te mira, esperando una respuesta.');
         ultimaIniciativa.current = ahora;
         return;
       }
@@ -51,6 +52,9 @@ export function usePacienteAutonomo(caso: Caso, sesion: SesionEstado): void {
       // 2. Lo que dice por iniciativa propia.
       const dichos = sesion.espontaneos ?? [];
       const libre = (e: Espontaneo) => !dichos.includes(e.id);
+      const hablaronDeRiesgo = caso.riesgo.preguntas.some(
+        (q) => q.dominio === 'ideacion' && sesion.riesgoRespuestas[q.id],
+      );
       const cumple = (e: Espontaneo): boolean => {
         switch (e.cuando) {
           case 'silencio':
@@ -60,13 +64,14 @@ export function usePacienteAutonomo(caso: Caso, sesion: SesionEstado): void {
           case 'confianza':
             return estado.confianza >= 58 && preguntas >= 3 && quieto >= 8 * SEG;
           case 'riesgo':
-            return sesion.fase === 'riesgo' && quieto >= 12 * SEG;
+            // Lo que dice sobre morir nunca se adelanta a que se lo pregunten.
+            return hablaronDeRiesgo && quieto >= 12 * SEG;
         }
       };
       const e = caso.espontaneos.find((x) => libre(x) && cumple(x));
       if (!e) return;
       store.espontaneo(e.id);
-      conv.responder({ texto: e.texto, gesto: e.gesto ?? 'Habla sin que le pregunten.' });
+      decirEnEscena(caso, e.texto, e.gesto ?? 'Habla sin que le pregunten.');
       ultimaIniciativa.current = ahora;
     }, 2500);
     return () => window.clearInterval(id);

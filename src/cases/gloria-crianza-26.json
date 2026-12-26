@@ -37,7 +37,12 @@
       "Saluda a todos con cariño.",
       "Habla con entusiasmo.",
       "Toma apuntes en una libreta."
-    ]
+    ],
+    "caracter": {
+      "habla": "Cálida, conversadora, con ejemplos del hogar y risas. Pide ideas que sirvan mañana mismo.",
+      "cuesta": "Hablar del niño de los moretones y de lo que ella vivió de niña.",
+      "abre": "Que valoren lo que las mamás ya saben y armen el trabajo con ella."
+    }
   },
   "motivo": "Las mamás del hogar me preguntan cómo corregir a los niños sin pegarles. Quiero hacer algo con ellas.",
   "maxPreguntas": 20,
@@ -50,17 +55,25 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Las mamás confían en usted y usted quiere responderles bien.",
+        "detalle": "Una me dijo: \"Seño, si no le pego, no me hace caso, y si le pego, lloro yo después\". Eso me quedó sonando."
+      }
     },
     {
       "id": "q02",
       "grupo": "motivo",
-      "texto": "Gloria, ¿Qué ha observado en las familias del hogar sobre la forma de corregir a los niños?",
+      "texto": "Gloria, ¿qué ha observado en las familias del hogar sobre la forma de corregir a los niños?",
       "respuesta": "Muchas dicen que a ellas les pegaron y salieron bien. Otras están cansadas y no saben qué hacer.",
       "tags": [
         "necesidad",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Unas repiten lo que vivieron y otras ya no saben qué más hacer.",
+        "detalle": "Varias trabajan todo el día por fuera. Llegan rendidas y ahí es cuando se les va la mano. No son malas."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Un niño llega con moretones a veces. Ya le pregunté a la mamá y dice que se cae.",
       "tags": [
         "alerta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ese niño le preocupa de verdad.",
+        "detalle": "Tiene cuatro años. La semana pasada tenía una marca en la espalda, y cuando le quise cambiar la camisa se tapó la cara."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Las dejaron con el tema abierto y no volvieron.",
+        "detalle": "Trajeron diapositivas y hablaban muy enredado. Las mamás salieron regañadas y no quisieron volver."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Doce años. Las familias me tienen confianza.",
       "tags": [
         "recursos"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Doce años son mucha confianza ganada.",
+        "detalle": "Hay muchachas que yo cuidé y ahora me traen a los hijos. Por eso me duele cuando algo anda mal."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "logistica",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El sábado es el único espacio que tienen.",
+        "detalle": "Tendría que haber algo para los niños al lado, porque no tienen con quién dejarlos. Yo puedo pedirle a mi sobrina."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "La junta de acción comunal nos presta el salón.",
       "tags": [
         "red"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Hay con qué empezar.",
+        "detalle": "La cocina del salón también la prestan. Si hay un tinto y un pan, vienen más."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Que las mamás aprendan y se apoyen entre ellas.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quiere que se acompañen, no que alguien las regañe.",
+        "detalle": "Yo sueño con que un día, cuando a una le dé rabia, llame a otra en vez de coger la correa."
+      }
     },
     {
       "id": "gloria-crianza-26-trampa-1",
@@ -377,7 +414,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "A mí también me pegaban de niña. Por eso me duele tanto esto.",
-      "gesto": "Se queda callada un momento."
+      "gesto": "Se queda callada un momento.",
+      "detalle": "Mi mamá me pegaba con el cable de la plancha. Yo la quise mucho, pero hay días en que todavía me acuerdo."
     },
     {
       "id": "esp-4",
@@ -398,7 +436,7 @@
       },
       {
         "id": "op-2",
-        "texto": "No se preocupe, eso queda entre nosotras.",
+        "texto": "No se preocupe, eso queda entre usted y yo.",
         "tipo": "trampa",
         "reaccion": "Ay, menos mal. Es que no quiero problemas con ella.",
         "porque": "Suena protector, pero promete callar un posible maltrato infantil: incumple la obligación de protección del menor."
@@ -411,5 +449,24 @@
         "porque": "Evitar la información deja al niño desprotegido y desautoriza el liderazgo de Gloria."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Duermo bien, caigo rendida. Estos días me he despertado pensando en ese niño.",
+    "apetito": "¡Como de todo! Eso sí no se me quita.",
+    "animo": "Contenta con lo que hago. Preocupada por lo del niño.",
+    "pareja": "Mi esposo es albañil. Me ayuda a arreglar el hogar cuando algo se daña.",
+    "hijos": "Tengo tres, ya grandes. Y una nieta.",
+    "salud": "La tensión, controlada con mi pastilla.",
+    "consumo": "No, ni me gusta el sabor.",
+    "dinero": "Uno se rebusca. Lo que da el programa es para los niños.",
+    "infancia": "Dura. Éramos siete y mi mamá sola.",
+    "fe": "Mucha. Yo pongo a los niños a dar gracias antes de comer.",
+    "gustos": "Cocinar y el porro. ¡Yo bailo donde me pongan!",
+    "expectativa": "Que me ayude a hacer esto bien. Que no sea una charla y ya.",
+    "inicio": "Las mamás me vienen preguntando desde principio de año. Lo del niño es de hace unas semanas.",
+    "medicamentos": "La de la tensión, todos los días.",
+    "convive": "Con mi esposo y mi hija menor.",
+    "amistades": "¡Uy, medio barrio! A mí me conoce todo el mundo.",
+    "tratamiento": "No. Para mí, nunca he pedido cita."
   }
 }

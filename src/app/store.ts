@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Caso, NivelRiesgo } from '@/cases/schema';
 import { casoPorId, casoPorDefecto } from '@/cases';
-import type { Cuidado, SesionEstado } from '@/engine/types';
+import type { ClaseEscucha, Cuidado, SesionEstado } from '@/engine/types';
 import {
   sesionNueva,
   hacerPregunta as engHacerPregunta,
@@ -16,8 +16,12 @@ import {
   mostrarPreguntaPaciente as engMostrarPP,
   responderPaciente as engResponderPaciente,
   decirEncuadre as engDecirEncuadre,
+  escuchar as engEscuchar,
+  preguntarTema as engPreguntarTema,
+  repetirPregunta as engRepetirPregunta,
   cerrarSesion as engCerrarSesion,
 } from '@/engine/engine';
+import { gestoDe } from '@/paciente/respuesta';
 import { calcularNota } from '@/scoring/scoring';
 import {
   cargarSesionActiva,
@@ -36,9 +40,14 @@ interface StoreState {
   cargarGuardada: () => boolean;
   iniciarCaso: (casoId?: string) => void;
   descartar: () => void;
-  decirEncuadre: (id: string) => void;
+  decirEncuadre: (ids: string[], texto?: string, dicho?: string) => void;
+  escuchar: (clase: ClaseEscucha, texto: string, unida?: boolean) => void;
+  preguntarTema: (id: string, texto: string, dicho: string) => void;
+  repetir: (id: string, texto: string) => void;
+  /** Cambia las palabras con que la persona contestó en un momento de la sesión, no los hechos. */
+  redactar: (sesionId: string, evento: number, dicho: string, gesto: string) => void;
   hacerPregunta: (id: string, texto?: string) => void;
-  hacerPreguntaRiesgo: (id: string) => void;
+  hacerPreguntaRiesgo: (id: string, texto?: string) => void;
   elegirNivel: (nivel: NivelRiesgo) => void;
   actualizarFormulacion: (campo: keyof SesionEstado['formulacion'], valor: string) => void;
   alternarMedida: (id: string) => void;
@@ -54,6 +63,12 @@ interface StoreState {
   escribirNotas: (texto: string) => void;
 }
 
+/** La nota se calcula una sola vez, al llegar a la revisión. */
+function evaluar(s: SesionEstado, caso: Caso): void {
+  if (s.nota === null) s.nota = calcularNota(s, caso).nota;
+  if (!s.fechaFin) s.fechaFin = new Date().toISOString();
+}
+
 /** Aplica una mutación sobre una copia de la sesión, persiste y publica el nuevo estado. */
 function conSesion(
   get: () => StoreState,
@@ -64,7 +79,11 @@ function conSesion(
   if (!sesion || !caso) return;
   const copia = clonar(sesion);
   fn(copia, caso);
-  cerrarPorTiempo(copia);
+  for (const ev of copia.eventos.slice(sesion.eventos.length)) {
+    const gesto = gestoDe(caso, copia, ev);
+    if (gesto) ev.gesto = gesto;
+  }
+  if (cerrarPorTiempo(copia)) evaluar(copia, caso);
   guardarSesionActiva(copia);
   set({ sesion: copia });
 }
@@ -94,10 +113,21 @@ export const useStore = create<StoreState>((set, get) => ({
     set({ sesion: null, caso: null });
   },
 
-  decirEncuadre: (id) => conSesion(get, set, (s) => engDecirEncuadre(s, id)),
+  decirEncuadre: (ids, texto, dicho) =>
+    conSesion(get, set, (s) =>
+      ids.forEach((id, i) => engDecirEncuadre(s, id, i === 0 ? { ...(texto ? { texto } : {}), ...(dicho ? { dicho } : {}) } : { unida: true })),
+    ),
+  escuchar: (clase, texto, unida) => conSesion(get, set, (s, caso) => engEscuchar(s, caso, clase, texto, unida)),
+  preguntarTema: (id, texto, dicho) => conSesion(get, set, (s) => engPreguntarTema(s, id, texto, dicho)),
+  repetir: (id, texto) => conSesion(get, set, (s, caso) => engRepetirPregunta(s, caso, id, texto)),
+  redactar: (sesionId, evento, dicho, gesto) =>
+    conSesion(get, set, (s) => {
+      const ev = s.sesionId === sesionId ? s.eventos[evento] : undefined;
+      if (ev) Object.assign(ev, { dicho, ia: true, ...(gesto ? { gesto } : {}) });
+    }),
   hacerPregunta: (id, texto) => conSesion(get, set, (s, caso) => engHacerPregunta(s, caso, id, texto)),
-  hacerPreguntaRiesgo: (id) =>
-    conSesion(get, set, (s, caso) => engHacerPreguntaRiesgo(s, caso, id)),
+  hacerPreguntaRiesgo: (id, texto) =>
+    conSesion(get, set, (s, caso) => engHacerPreguntaRiesgo(s, caso, id, texto)),
   elegirNivel: (nivel) => conSesion(get, set, (s) => engElegirNivel(s, nivel)),
   actualizarFormulacion: (campo, valor) =>
     conSesion(get, set, (s) => {
@@ -113,10 +143,7 @@ export const useStore = create<StoreState>((set, get) => ({
     const r = engAvanzarFase(copia, caso);
     if (r.ok) {
       // Al entrar a revisión, calcular la nota.
-      if (copia.fase === 'revision' && copia.nota === null) {
-        copia.nota = calcularNota(copia, caso).nota;
-        copia.fechaFin = new Date().toISOString();
-      }
+      if (copia.fase === 'revision') evaluar(copia, caso);
       guardarSesionActiva(copia);
       set({ sesion: copia });
     }
@@ -143,10 +170,7 @@ export const useStore = create<StoreState>((set, get) => ({
     const { sesion, caso } = get();
     if (!sesion || !caso) return;
     const copia = clonar(sesion);
-    if (copia.nota === null) {
-      copia.nota = calcularNota(copia, caso).nota;
-    }
-    if (!copia.fechaFin) copia.fechaFin = new Date().toISOString();
+    evaluar(copia, caso);
     archivarSesion(copia);
     set({ sesion: null, caso: null });
   },

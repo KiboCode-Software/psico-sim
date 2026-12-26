@@ -37,7 +37,12 @@
       "Mira la hora: tiene que volver a vender.",
       "Se pasa la mano por la cara.",
       "Sonríe al hablar de sus hijos."
-    ]
+    ],
+    "caracter": {
+      "habla": "Reservada y digna, con giros venezolanos suaves. Contesta lo justo y aclara que no pide limosna.",
+      "cuesta": "Hablar de su mamá y de lo que le gritan en la calle. Le preocupa lo de sus papeles.",
+      "abre": "Que le ofrezcan ayuda concreta sin lástima y le pregunten por sus hijos."
+    }
   },
   "motivo": "Llegué hace un año con mis dos hijos. No conozco a nadie y estoy agotada.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Llega cansada de sostener todo por su cuenta.",
+        "detalle": "Salgo a las cuatro de la mañana con dos termos. Hay días en que los niños van conmigo porque no tengo con quién dejarlos."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "De día aguanta por ellos y de noche se le viene todo.",
+        "detalle": "Me tapo la boca con la almohada para que no me oigan. El grande una vez me dijo: \"Mami, yo no estaba dormido\"."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "El menor tiene asma y no lo he podido llevar al médico.",
       "tags": [
         "necesidad"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le preocupa la salud del más pequeño.",
+        "detalle": "En la última crisis se puso morado de los labios. El inhalador ya casi se acaba y lo hago rendir."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Dejó a su gente, y además el papá de los niños no responde.",
+        "detalle": "Mi mamá me dio su cadena para que la vendiera por el camino. No la vendí. La tengo aquí puesta."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Tengo el PPT en trámite. Los niños están en el colegio.",
       "tags": [
         "ruta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha logrado lo del colegio aun con los papeles en trámite.",
+        "detalle": "Madrugué cinco veces a esa oficina. Siempre falta una hoja. Me da miedo que me la nieguen."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es muy poca gente para tanta carga.",
+        "detalle": "Se llama Nubia. Le pago con tinto y le barro el patio. No me gusta deberle a nadie."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "A veces me gritan en la calle \"vuelva a su país\".",
       "tags": [
         "discriminacion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Eso duele, y más delante de sus hijos.",
+        "detalle": "La niña del salón le dijo a mi hijo que nosotros veníamos a robar. Llegó preguntándome si era verdad."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Mis hijos. Quiero que estudien.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Sus hijos son lo que la levanta.",
+        "detalle": "El grande quiere ser médico, para curar al hermanito. Le va muy bien en matemáticas."
+      }
     },
     {
       "id": "yorbelis-migracion-27-trampa-1",
@@ -380,7 +417,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Mi mamá se quedó allá. No sé si la voy a volver a ver.",
-      "gesto": "Se le llenan los ojos de lágrimas."
+      "gesto": "Se le llenan los ojos de lágrimas.",
+      "detalle": "Los domingos me dice que está gorda y contenta. La última vez la vi por videollamada y estaba flaquita."
     },
     {
       "id": "esp-4",
@@ -414,5 +452,24 @@
         "porque": "La ambigüedad confirma su temor y la lleva a ocultar sus necesidades."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Duermo tres o cuatro horas. Me acuesto pensando en la plata del día siguiente.",
+    "apetito": "Primero comen ellos. Si queda, como yo.",
+    "pareja": "No. El papá de los niños se fue a Perú y no contesta.",
+    "salud": "Me duele mucho la espalda por cargar los termos. No he ido al médico.",
+    "consumo": "No, nada.",
+    "ocupacion": "Allá era auxiliar de preescolar. Aquí vendo tinto.",
+    "estudio": "Hice dos años de Educación. No terminé.",
+    "infancia": "Humilde, pero feliz. Mi mamá nos cantaba para dormir.",
+    "fe": "Mucha. Si no fuera por eso...",
+    "gustos": "Cocinar hallacas. En diciembre hice poquitas, para los tres.",
+    "tratamiento": "No. Pensé que eso costaba.",
+    "expectativa": "Que me orienten con lo del niño. Y poder descansar un poquito la cabeza.",
+    "inicio": "Desde que llegué, hace un año. Pero estos últimos meses ya no doy más.",
+    "medicamentos": "Algo para el dolor de espalda, de vez en cuando.",
+    "convive": "En un cuarto arrendado, los tres.",
+    "tieneHijos": "Dos varones. El mayor tiene nueve y el menor, cinco.",
+    "amistades": "Aquí, solo la vecina. Uno no tiene tiempo ni de hacer amigos."
   }
 }

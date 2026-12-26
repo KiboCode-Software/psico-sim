@@ -37,7 +37,12 @@
       "Se toca el pecho.",
       "Habla rápido.",
       "Revisa dónde está la puerta."
-    ]
+    ],
+    "caracter": {
+      "habla": "Conversadora y gráfica: describe lo que siente con comparaciones. Se interrumpe para revisar cómo está respirando.",
+      "cuesta": "Reconocer cuántas cosas dejó de hacer. Teme que piensen que exagera.",
+      "abre": "Que le crean que lo que siente es real aunque los exámenes salgan bien."
+    }
   },
   "motivo": "Pensé que me estaba dando un infarto en el Transcaribe. Ya me revisaron y no tengo nada.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "En ese momento de verdad creyó que se moría.",
+        "detalle": "Me bajé donde no era y me senté en el andén. Una señora me echaba aire con un cuaderno. Yo le di el teléfono de mi mamá, por si acaso."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "frecuencia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ahora vive pendiente de que le vuelva a dar.",
+        "detalle": "Me tomo el pulso todo el día. En la ducha, en la cama. Si sube un poquito, ya empiezo a sudar."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Ya no cojo bus ni voy a centros comerciales. Pido domicilio para todo y trabajo desde la casa.",
       "tags": [
         "evitacion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El miedo le ha ido achicando los espacios.",
+        "detalle": "Primero dejé el Transcaribe, después el centro comercial. La semana pasada no fui a la tienda de la esquina."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "precipitante",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Llegó con el cuerpo muy cansado y muy acelerado.",
+        "detalle": "Llevaba tres noches durmiendo dos horas. El cliente cambió todo a última hora y yo no supe decir que no."
+      }
     },
     {
       "id": "q05",
@@ -88,17 +109,25 @@
       "respuesta": "Siempre he sido nerviosa, desde el colegio.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Los nervios ya la acompañaban desde antes.",
+        "detalle": "Antes de las exposiciones vomitaba. Mi mamá es igual: si uno se demora, ya está llamando a los hospitales."
+      }
     },
     {
       "id": "q06",
       "grupo": "contexto",
       "texto": "¿Quién la acompaña en esto y cómo ha reaccionado?",
-      "respuesta": "Con mi novio. Él me acompaña a todo, pero ya se está cansando.",
+      "respuesta": "Mi novio. Él me acompaña a todo, pero ya se está cansando.",
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Él la acompaña, y a usted le preocupa que se canse.",
+        "detalle": "El viernes me dijo: \"Yo soy tu novio, no tu enfermero\". Después me pidió perdón, pero quedó dicho."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Unas cinco tazas de café al día.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es bastante, sobre todo cuando el corazón ya anda acelerado.",
+        "detalle": "La última me la tomo como a las nueve de la noche, para rendir. No había pensado que eso tuviera que ver."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Ir a la playa con mis amigas y volver a la oficina.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quiere recuperar cosas que le gustaban mucho.",
+        "detalle": "Mis amigas hacen un plan de playa cada mes. Ya ni me preguntan, me mandan las fotos."
+      }
     },
     {
       "id": "paula-panico-11-trampa-1",
@@ -378,7 +415,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Me da pena decirlo, pero ya no voy a reuniones con clientes. Les digo que estoy enferma.",
-      "gesto": "Se sonroja."
+      "gesto": "Se sonroja.",
+      "detalle": "Perdí un cliente grande por eso. Le dije que tenía gastritis."
     },
     {
       "id": "esp-4",
@@ -412,5 +450,24 @@
         "porque": "Confirma la interpretación catastrófica que alimenta el pánico."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Me da miedo dormirme y que me dé dormida. Dejo la luz del baño prendida.",
+    "apetito": "Como poquito y suave, por si es algo del estómago.",
+    "animo": "Asustada. Y con rabia, porque yo no era así.",
+    "familia": "Mis papás viven en Turbaco. Mi mamá me llama tres veces al día.",
+    "salud": "Me hicieron electro y exámenes de sangre. Todo salió bien.",
+    "consumo": "No fumo. El trago lo dejé, porque una vez me dio la crisis con un vino.",
+    "dinero": "Me defiendo con los clientes que puedo atender desde la casa.",
+    "infancia": "Muy sobreprotegida. No me dejaban ir a los paseos del colegio.",
+    "gustos": "El mar. Vivo en Cartagena y llevo meses sin pisar la playa.",
+    "tratamiento": "No. En urgencias me dijeron que buscara psicología.",
+    "expectativa": "Que esto se me quite. O por lo menos saber qué hacer cuando me da.",
+    "inicio": "Desde la vez del bus, hace cuatro meses. Desde ahí no paro de pensar en eso.",
+    "medicamentos": "No, ninguno. En urgencias me dieron algo ese día y ya.",
+    "convive": "Sola, con mi perra. Mi novio se queda conmigo casi todas las noches.",
+    "estadoCivil": "Tengo novio, hace tres años.",
+    "tieneHijos": "No. Una perra, que es como si fuera.",
+    "fe": "Le pido a la Virgen del Carmen cuando me da."
   }
 }

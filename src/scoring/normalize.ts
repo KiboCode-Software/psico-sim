@@ -25,13 +25,27 @@ export function tokens(texto: string): string[] {
     .map(lematizar);
 }
 
+const SUFIJOS = /(aciones|iciones|acion|icion|amiento|imiento|idad|edad|osos|osas|oso|osa|ados|adas|idos|idas|ado|ada|ido|ida|ando|iendo|able|ible|aron|ieron|aba|aban|eza|io|ia|ar|er|ir|an|en|as|os|es|a|e|o)$/;
+const VACIAS = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'en', 'por', 'con', 'y', 'a', 'al', 'su', 'un', 'una', 'que']);
+
+/** Raíces posibles de una palabra: «preocupa», «preocupado» y «preocupación» comparten «preocup». */
+function raices(palabra: string): string[] {
+  const lema = lematizar(palabra);
+  const formas = [palabra, lema, palabra.replace(SUFIJOS, ''), lema.replace(SUFIJOS, '')];
+  // Una raíz muy corta se parece a demasiadas palabras: en ese caso solo vale la palabra completa.
+  return [...new Set(formas.filter((x) => x === palabra || x === lema || x.length >= 4))];
+}
+
 /**
- * ¿El texto del estudiante contiene la clave? La clave puede ser multi-palabra;
- * se exige que todas sus palabras (lematizadas) aparezcan como tokens del texto.
+ * ¿El texto del estudiante contiene la clave? La clave puede ser multi-palabra; se exige que
+ * aparezcan todas sus palabras con significado, en cualquiera de sus formas («evita» cubre
+ * «evitación»): lo que se evalúa es la idea, no la palabra exacta.
  */
 export function contieneClave(textoEstudiante: string, clave: string): boolean {
-  const toksTexto = new Set(tokens(textoEstudiante));
-  const toksClave = tokens(clave);
-  if (toksClave.length === 0) return false;
-  return toksClave.every((t) => toksTexto.has(t));
+  const separar = (t: string) => normalizar(t).split(' ').filter(Boolean);
+  const texto = new Set(separar(textoEstudiante).flatMap(raices));
+  const palabras = separar(clave);
+  const utiles = palabras.filter((p) => !VACIAS.has(p));
+  const buscadas = utiles.length > 0 ? utiles : palabras;
+  return buscadas.length > 0 && buscadas.every((p) => raices(p).some((r) => texto.has(r)));
 }

@@ -37,7 +37,12 @@
       "Mira hacia la ventana.",
       "Aprieta el bolso contra el pecho.",
       "Habla firme aunque le tiembla la voz."
-    ]
+    ],
+    "caracter": {
+      "habla": "Pausada y firme, casi siempre en plural: «nosotras», «el barrio». Mide a quién le cuenta qué.",
+      "cuesta": "Hablar de su propio miedo y de su hermano. Pregunta quién va a leer lo que diga.",
+      "abre": "Que entiendan que lo suyo también es de su comunidad, y que le digan con claridad qué se anota."
+    }
   },
   "motivo": "No es solo por mí. Desde las amenazas, las mujeres del barrio ya no van a las reuniones.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quiere seguir, sin que eso le cueste la vida a nadie.",
+        "detalle": "El papel traía mi nombre y el de tres compañeras. Lo recogió mi nieto. Le dije que era propaganda."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha tenido que vivir alerta, hasta dentro de su casa.",
+        "detalle": "Me acuesto vestida. Pongo los zapatos al lado de la cama por si toca salir corriendo."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Las mujeres ya no van a la asociación, los jóvenes andan callados y cerramos la olla comunitaria.",
       "tags": [
         "colectivo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El miedo se metió en todo el barrio, no solo en su casa.",
+        "detalle": "En la olla comían sesenta niños. Ahora pasan y miran la puerta cerrada. Eso es lo que más me duele."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ya había perdido mucho antes de llegar aquí.",
+        "detalle": "Salimos de noche, en una canoa, con lo puesto. A mi hermano lo tuvimos que dejar allá. Nunca lo pude enterrar."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Nunca. Uno se aguanta y sigue.",
       "tags": [
         "historia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le ha tocado aguantar mucho sin quién la escuchara.",
+        "detalle": "Una vez vino un equipo, nos hizo llenar un formato y se fue. A mí nadie me preguntó cómo estaba."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "No está sola, aunque la respuesta oficial no llega.",
+        "detalle": "Fui cuatro veces a preguntar. La última me dijeron que me cuidara. ¿Y cómo se cuida uno de eso?"
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Sí, en el registro de víctimas, por el desplazamiento.",
       "tags": [
         "ruta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Esa historia ya está reconocida en un papel, pero eso no la alivia.",
+        "detalle": "El papel lo tengo plastificado. Pero uno no es un número de radicado."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Saber que el barrio existe porque lo construimos nosotras.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ese barrio lleva su trabajo en cada calle.",
+        "detalle": "La primera calle la rellenamos nosotras, con cáscara de coco y balastro, cargando baldes. Mi nieta aprendió a caminar ahí."
+      }
     },
     {
       "id": "rosa-lideresa-07-trampa-1",
@@ -380,13 +417,14 @@
     {
       "id": "esp-3",
       "cuando": "confianza",
-      "texto": "A mi hijo lo mataron hace diez años. Por eso empecé a liderar.",
-      "gesto": "Se queda en silencio, firme."
+      "texto": "A mi hermano lo mataron por hablar. Por eso empecé a liderar: para que no nos callaran a todos.",
+      "gesto": "Se queda en silencio, firme.",
+      "detalle": "Se llamaba Aníbal. Tenía veintinueve años. Hace mucho no decía su nombre en voz alta."
     },
     {
       "id": "esp-4",
       "cuando": "riesgo",
-      "texto": "No, mija, yo no me voy a quitar la vida. Si me la quitan, que sea luchando.",
+      "texto": "No, yo no me voy a quitar la vida. Si me la quitan, que sea luchando.",
       "gesto": "Endereza la espalda."
     }
   ],
@@ -415,5 +453,23 @@
         "porque": "Separa artificialmente lo emocional de la seguridad, que es su principal fuente de angustia."
       }
     ]
+  },
+  "biografia": {
+    "apetito": "Como por no dejar. Todo se me queda aquí, en la garganta.",
+    "animo": "Con miedo y con cansancio. Pero delante de ellas no lo muestro.",
+    "pareja": "Soy viuda hace nueve años.",
+    "hijos": "Tengo dos hijas y cuatro nietos. Una vive conmigo.",
+    "salud": "La tensión se me ha subido desde el panfleto.",
+    "consumo": "No, ni trago ni cigarrillo.",
+    "dinero": "Vendo pescado en la plaza. Últimamente voy menos, por lo mismo.",
+    "infancia": "A la orilla del río, lavando ropa y cantando con mi abuela.",
+    "fe": "Eso es lo que me levanta. El padre abrió la iglesia para que nos reunamos ahí.",
+    "gustos": "Cantar arrullos con las mujeres.",
+    "expectativa": "Que podamos volver a reunirnos sin miedo. Y saber a qué puerta tocar.",
+    "inicio": "Desde el panfleto, hace dos meses. Aunque miedo uno ha tenido siempre.",
+    "medicamentos": "Las de la tensión.",
+    "convive": "Con una de mis hijas y dos nietos.",
+    "ocupacion": "Vendo pescado en la plaza y llevo quince años en la junta.",
+    "amistades": "Las compañeras de la asociación. Más que amigas, son familia."
   }
 }

@@ -1,17 +1,21 @@
 import { useEffect, useRef } from 'react';
 import type { Caso } from '@/cases/schema';
 import type { SesionEstado } from '@/engine/types';
-import { frasesEncuadre, hablante } from '@/paciente/encuadre';
 import { useConversacion } from '@/paciente/conversacion';
-import { fraseReserva } from '@/paciente/reserva';
+import { destinatario, partes } from '@/paciente/partes';
+import { intervencionDe, respuestaDe } from '@/paciente/respuesta';
 
-interface Linea {
+export interface Linea {
   clave: string;
   quien: 'tu' | 'paciente' | 'escena';
-  /** Nombre visible: el paciente o quien lo acompaña. */
+  /** Nombre visible: el paciente, quien lo acompaña o «Tú, a la madre». */
   nombre?: string;
   texto: string;
   gesto?: string;
+  /** Posición del evento en la sesión. */
+  ev: number;
+  /** Contesta al terapeuta: mientras piensa, todavía no se lee. */
+  contesta?: boolean;
 }
 
 const ACOTACION: Record<string, string> = {
@@ -21,98 +25,115 @@ const ACOTACION: Record<string, string> = {
 };
 
 /** Reconstruye la conversación completa, en el orden en que ocurrió. */
-export function lineasDialogo(caso: Caso, sesion: SesionEstado, gestoDe?: (id: string) => string): Linea[] {
+export function lineasDialogo(caso: Caso, sesion: SesionEstado): Linea[] {
   const r: Linea[] = [];
-  const encuadre = frasesEncuadre(caso);
   sesion.eventos.forEach((ev, i) => {
-    const tu = (texto: string) => r.push({ clave: `${i}t`, quien: 'tu', texto });
-    const el = (dicho: string, gesto?: string) => {
-      const h = hablante(caso, dicho);
-      const suyo = h.quien === caso.paciente.nombre;
-      r.push({ clave: `${i}p`, quien: 'paciente', nombre: h.quien, texto: h.texto, gesto: suyo ? gesto : undefined });
-    };
-    if (ev.tipo === 'encuadre') {
-      const f = encuadre.find((x) => x.id === ev.id);
-      if (f) (tu(f.texto), el(f.respuesta));
-    } else if (ev.tipo === 'pregunta') {
-      const q = caso.entrevista.find((x) => x.id === ev.id);
-      if (q) (tu(ev.texto ?? q.texto), el(q.respuesta, gestoDe?.(q.id)));
-    } else if (ev.tipo === 'reserva') {
-      const q = caso.entrevista.find((x) => x.id === ev.id);
-      if (q) (tu(ev.texto ?? q.texto), el(fraseReserva(caso), 'Baja la mirada antes de contestar.'));
-    } else if (ev.tipo === 'riesgo') {
-      const q = caso.riesgo.preguntas.find((x) => x.id === ev.id);
-      if (q) (tu(q.texto), el(q.respuesta, gestoDe?.(q.id)));
-    } else if (ev.tipo === 'cuidado') {
-      r.push({ clave: `${i}e`, quien: 'escena', texto: ACOTACION[ev.id] ?? '' });
-    } else if (ev.tipo === 'espontaneo') {
-      const e = caso.espontaneos.find((x) => x.id === ev.id);
-      if (e) el(e.texto, e.gesto);
-    } else if (ev.tipo === 'respuesta') {
-      const pp = caso.preguntaPaciente;
-      const o = pp?.opciones.find((x) => x.id === ev.id);
-      if (pp && o) {
-        r.push({ clave: `${i}q`, quien: 'paciente', texto: pp.texto });
-        tu(o.texto);
-        el(o.reaccion);
-      }
+    const el = (dicho: string, gesto: string | undefined, contesta: boolean, clave = 'p') =>
+      partes(caso, dicho).forEach((p, n) => {
+        // El gesto guardado es del paciente; si habla otra persona, solo cuenta su propia acotación.
+        const suyo = p.quien === caso.paciente.nombre && n === 0 ? gesto : undefined;
+        r.push({
+          clave: `${i}${clave}${n}`,
+          quien: p.texto ? 'paciente' : 'escena',
+          nombre: p.quien,
+          texto: p.texto || p.gesto!,
+          ...(p.texto && (p.gesto ?? suyo) ? { gesto: p.gesto ?? suyo } : {}),
+          ev: i,
+          contesta,
+        });
+      });
+    if (ev.tipo === 'cuidado') {
+      r.push({ clave: `${i}e`, quien: 'escena', texto: ACOTACION[ev.id] ?? '', ev: i });
+      return;
     }
+    if (ev.tipo === 'respuesta' && caso.preguntaPaciente) el(caso.preguntaPaciente.texto, undefined, false, 'q');
+    const mio = intervencionDe(caso, ev);
+    if (mio) {
+      const { a, texto } = destinatario(mio);
+      r.push({ clave: `${i}t`, quien: 'tu', nombre: a ? `Tú, ${a}` : 'Tú', texto, ev: i });
+    }
+    const suyo = respuestaDe(caso, ev);
+    if (suyo) el(suyo, ev.gesto, ev.tipo !== 'espontaneo');
   });
   return r;
 }
 
+/** Una línea de la conversación. */
+export function LineaVoz({ linea, espera = false }: { linea: Linea; espera?: boolean }) {
+  if (linea.quien === 'escena') return <p className="linea-escena">{linea.texto}</p>;
+  return (
+    <div className={`linea-voz linea-${linea.quien}`}>
+      <span className="linea-quien">{linea.nombre}</span>
+      {espera ? (
+        <span className="puntos" aria-label={`${linea.nombre} está pensando`}>
+          <i />
+          <i />
+          <i />
+        </span>
+      ) : (
+        <>
+          {linea.gesto && <span className="gesto">{linea.gesto}</span>}
+          <p>{linea.texto}</p>
+        </>
+      )}
+    </div>
+  );
+}
+
 /** La conversación, de arriba abajo, como ocurre en la consulta. */
-export function Dialogo({
-  caso,
-  sesion,
-  gestoDe,
-}: {
-  caso: Caso;
-  sesion: SesionEstado;
-  gestoDe?: (id: string) => string;
-}) {
-  const pensando = useConversacion((s) => s.pensando);
+export function Dialogo({ caso, sesion, corto = false }: { caso: Caso; sesion: SesionEstado; corto?: boolean }) {
+  const { pensando, diciendo } = useConversacion();
   const caja = useRef<HTMLDivElement>(null);
-  const lineas = lineasDialogo(caso, sesion, gestoDe);
+  const todas = lineasDialogo(caso, sesion);
+  const ultimo = todas[todas.length - 1]?.ev;
+  // Mientras piensa, lo que va a contestar son solo los puntos.
+  const enCamino = (l: Linea) => pensando && !diciendo && !!l.contesta && l.ev === ultimo;
+  const primera = todas.findIndex(enCamino);
+  const lineas = todas.filter((l, i) => !enCamino(l) || i === primera);
 
   useEffect(() => {
     const c = caja.current;
     if (c) c.scrollTop = c.scrollHeight;
-  }, [lineas.length, pensando]);
+  }, [lineas.length, pensando, diciendo]);
+
+  // Si la caja cambia de alto (aparece otro panel), lo último que se dijo sigue a la vista.
+  useEffect(() => {
+    const c = caja.current;
+    if (!c) return;
+    const o = new ResizeObserver(() => {
+      c.scrollTop = c.scrollHeight;
+    });
+    o.observe(c);
+    return () => o.disconnect();
+  }, []);
 
   return (
-    <div className="dialogo" ref={caja} tabIndex={0} role="log" aria-live="off" aria-label="Conversación">
-      {lineas.length === 0 && (
+    <div
+      className={`dialogo${corto ? ' dialogo-corto' : ''}`}
+      ref={caja}
+      tabIndex={0}
+      role="log"
+      aria-live="off"
+      aria-label="Conversación"
+    >
+      {lineas.length === 0 && !diciendo && (
         <p className="dialogo-vacio">
           {caso.paciente.nombre} espera a que empieces. Una pregunta abierta suele ser una buena forma.
         </p>
       )}
-      {lineas.map((l, i) => {
-        if (l.quien === 'escena')
-          return (
-            <p key={l.clave} className="linea-escena">
-              {l.texto}
-            </p>
-          );
-        const espera = pensando && l.quien === 'paciente' && i === lineas.length - 1;
-        return (
-          <div key={l.clave} className={`linea-voz linea-${l.quien}`}>
-            <span className="linea-quien">{l.quien === 'tu' ? 'Tú' : l.nombre ?? caso.paciente.nombre}</span>
-            {espera ? (
-              <span className="puntos" aria-label={`${caso.paciente.nombre} está pensando`}>
-                <i />
-                <i />
-                <i />
-              </span>
-            ) : (
-              <>
-                {l.gesto && <span className="gesto">{l.gesto}</span>}
-                <p>{l.texto}</p>
-              </>
-            )}
-          </div>
-        );
-      })}
+      {lineas.map((l) =>
+        enCamino(l) ? (
+          <LineaVoz key={l.clave} linea={{ ...l, quien: 'paciente' }} espera />
+        ) : (
+          <LineaVoz key={l.clave} linea={l} />
+        ),
+      )}
+      {diciendo && (
+        <>
+          <LineaVoz linea={{ clave: 'digo', quien: 'tu', nombre: 'Tú', texto: diciendo, ev: -1 }} />
+          <LineaVoz linea={{ clave: 'piensa', quien: 'paciente', nombre: caso.paciente.nombre, texto: '', ev: -1 }} espera />
+        </>
+      )}
     </div>
   );
 }

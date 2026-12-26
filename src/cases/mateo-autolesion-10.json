@@ -38,7 +38,12 @@
       "Evita el contacto visual.",
       "Contesta con monosílabos."
     ],
-    "acompanante": "su madre"
+    "acompanante": "su madre",
+    "caracter": {
+      "habla": "Irónico y cortante: «normal», «da igual», «lo que diga mi mamá». Cuando se siente seguro habla en serio y despacio.",
+      "cuesta": "Hablar delante de su mamá y que lo traten como un loco o como alguien que busca atención.",
+      "abre": "Que le hablen a él, sin sermón y sin alarmarse. Sus dibujos y su perro."
+    }
   },
   "motivo": "(Madre) Le vi los brazos cortados. Él dice que no es nada.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tuvo que ser un momento muy angustioso para usted.",
+        "detalle": "(Madre) Hace calor y él siempre con buzo. Yo pensé que era la moda. No me perdono no haberme dado cuenta antes."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "No buscas hacerles daño a ellos: es la forma que encontraste de calmarte.",
+        "detalle": "(Mateo) Es como cuando uno no puede respirar y de pronto puede. Dura poquito. Después me da rabia conmigo."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "(Mateo) Desde hace unos cuatro meses. La última vez fue anteayer.",
       "tags": [
         "frecuencia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Llevas varios meses con esto a solas.",
+        "detalle": "(Mateo) Al principio era una vez al mes. Ahora son como dos por semana. Me pongo buzo para que no se note."
+      }
     },
     {
       "id": "q04",
@@ -80,7 +97,11 @@
       "tags": [
         "precipitante",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Te cayó todo encima al mismo tiempo.",
+        "detalle": "(Mateo) En el grupo pusieron lo que yo le escribía a ella. Lo leían en el descanso haciendo voces."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "(Madre) Mi hermano se quitó la vida hace diez años.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Lo de su hermano hace que esto asuste todavía más.",
+        "detalle": "(Madre) Tenía veintidós años. En la casa no se habla de eso. Mateo sabe que murió, pero no cómo."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Te toca aguantarte esto sin contárselo a nadie.",
+        "detalle": "(Mateo) Una vez le iba a contar a mi papá en el carro. Subió el volumen del radio. Ya no volví a intentar."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "(Mateo) A veces fumo marihuana con unos amigos los viernes.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es otra forma de no sentir por un rato.",
+        "detalle": "(Mateo) Me relaja, pero el sábado amanezco peor. Como más vacío."
+      }
     },
     {
       "id": "q08",
@@ -117,7 +150,11 @@
       "respuesta": "(Mateo) Dibujar y mi perro.",
       "tags": [
         "protector"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Dibujar y tu perro te hacen bien.",
+        "detalle": "(Mateo) Se llama Thor. Cuando estoy mal se me acuesta encima de los pies y no se mueve."
+      }
     },
     {
       "id": "mateo-autolesion-10-trampa-1",
@@ -382,8 +419,9 @@
     {
       "id": "esp-3",
       "cuando": "confianza",
-      "texto": "Empezó cuando mi papá se fue. Nadie sabe eso.",
-      "gesto": "Se mira las manos."
+      "texto": "Ya no es por lo de mi novia. Es por lo que me digo yo mismo después. Eso no lo sabe nadie.",
+      "gesto": "Se mira las manos.",
+      "detalle": "Me digo que tienen razón en lo que ponen en el grupo. Que soy eso."
     },
     {
       "id": "esp-4",
@@ -417,5 +455,19 @@
         "porque": "La ambigüedad lo lleva a cerrar justo la información de riesgo que se necesita."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Me duermo a las dos o tres. Me quedo leyendo lo que escriben.",
+    "apetito": "No me da hambre. Mi mamá me deja el plato y lo guardo.",
+    "animo": "Mal. Pero en la casa hago como si nada.",
+    "familia": "Vivo con mi mamá, mi papá y mi perro. Con mi papá casi no hablo.",
+    "amistades": "Los de los viernes. Pero con ellos uno no habla de estas cosas.",
+    "estudio": "Iba bien. Este periodo perdí cuatro materias.",
+    "salud": "Bien. Lo de los brazos no se me ha infectado.",
+    "infancia": "(Mateo) Normal. Mi tío me enseñó a dibujar. El que se murió.",
+    "tratamiento": "No. Mi mamá quería, pero mi papá dijo que no era para tanto.",
+    "expectativa": "Que no me regañen. Y no sé... no sentirme así.",
+    "medicamentos": "No.",
+    "estadoCivil": "No. Ya no."
   }
 }

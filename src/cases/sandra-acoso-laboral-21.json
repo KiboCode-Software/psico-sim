@@ -37,7 +37,12 @@
       "Contiene el llanto.",
       "Aprieta un pañuelo.",
       "Baja la voz al hablar del jefe."
-    ]
+    ],
+    "caracter": {
+      "habla": "Ordenada, con fechas y pruebas, como si presentara un informe. Se le corta la voz con los insultos.",
+      "cuesta": "Contar las humillaciones y lo que se negó a firmar. Teme que alguien de la empresa se entere.",
+      "abre": "Que le aseguren qué es confidencial y no le pregunten qué hizo ella para que la trataran así."
+    }
   },
   "motivo": "Mi jefe me grita delante de todos y me quitó todas mis funciones. Ya no aguanto.",
   "maxPreguntas": 20,
@@ -50,17 +55,25 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La humilla delante de todos y además la dejó sin nada que hacer.",
+        "detalle": "Me puso el escritorio al lado del baño, sin computador. Llevo un cuaderno y hago como que escribo, para que no me vean quieta."
+      }
     },
     {
       "id": "q02",
       "grupo": "motivo",
-      "texto": "Sandra, ¿Cómo le ha afectado esto en el cuerpo y en el sueño?",
+      "texto": "Sandra, ¿cómo le ha afectado esto en el cuerpo y en el sueño?",
       "respuesta": "Lloro antes de entrar, tengo gastritis y no duermo.",
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Su cuerpo se resiste a entrar cada mañana.",
+        "detalle": "Me quedo en el parqueadero hasta las ocho en punto. Me lavo la cara con el agua de la botella y subo."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Desde que me negué a firmar unos soportes que no cuadraban, hace cinco meses.",
       "tags": [
         "inicio"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Cumplir con su deber le salió muy caro.",
+        "detalle": "Eran como catorce millones en facturas repetidas. Le dije que yo no podía firmar eso. Al otro día ya no me saludó."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tenía un trabajo que hacía bien y por el que la reconocían.",
+        "detalle": "A mí me buscaban de otras áreas para cuadrar los cierres. Ahora las mismas personas miran para otro lado."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Una compañera renunció el año pasado por lo mismo.",
       "tags": [
         "patron"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "No es la primera vez que él lo hace.",
+        "detalle": "Se llama Adriana. Me la encontré en el centro y me dijo: \"Salga de ahí antes de que la acabe\". Me puse fría."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "barrera",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Necesita ese trabajo, y eso la tiene callada.",
+        "detalle": "El arriendo, el colegio, el mercado... todo sale de mi sueldo. Si me echan, no llego ni al mes."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Correos donde me quita funciones y dos compañeros que han visto los gritos.",
       "tags": [
         "pruebas"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha guardado lo que ha pasado, y eso puede servirle.",
+        "detalle": "Tengo una libreta con las fechas. Empecé a anotar porque sentía que me estaba volviendo loca."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Que pare. Y conservar mi trabajo.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quiere que pare sin tener que perder lo que construyó.",
+        "detalle": "Yo no quiero verlo preso ni nada. Quiero volver a hacer mi trabajo y que me hablen como a una persona."
+      }
     },
     {
       "id": "sandra-acoso-laboral-21-trampa-1",
@@ -379,7 +416,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Tengo guardados los correos donde me quita las funciones. Los imprimí.",
-      "gesto": "Abre un poco la carpeta."
+      "gesto": "Abre un poco la carpeta.",
+      "detalle": "Los tengo en la casa de mi hermana, por si acaso. En la mía me da miedo."
     },
     {
       "id": "esp-4",
@@ -413,5 +451,23 @@
         "porque": "La frialdad confirma su miedo a no ser creída."
       }
     ]
+  },
+  "biografia": {
+    "apetito": "Por la gastritis como puras sopas. He bajado seis kilos.",
+    "animo": "Humillada. Y muy cansada.",
+    "familia": "Vivo con mis dos hijos. Mi hermana vive cerca.",
+    "pareja": "Separada hace cinco años. Él no responde por los niños.",
+    "hijos": "Dos, de ocho y de trece. El grande ya se dio cuenta.",
+    "amistades": "Tenía amigas en la oficina. Ahora les da miedo que las vean conmigo.",
+    "consumo": "No tomo. Café tampoco, por el estómago.",
+    "infancia": "Mi papá gritaba así. Cuando mi jefe levanta la voz, yo me vuelvo de seis años.",
+    "fe": "Rezo en el bus antes de llegar.",
+    "gustos": "Me gustaba coser. Le hacía la ropa a la niña.",
+    "tratamiento": "No. En la EPS me trataron la gastritis, nada más.",
+    "expectativa": "Saber qué puedo hacer sin quedarme sin trabajo.",
+    "estudio": "Soy técnica en contabilidad. Me faltan dos semestres para el título.",
+    "medicamentos": "Omeprazol, para la gastritis.",
+    "salud": "La gastritis. Me empezó con todo esto.",
+    "dinero": "Vivo de mi sueldo. No tengo de dónde más."
   }
 }

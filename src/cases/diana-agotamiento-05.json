@@ -37,7 +37,12 @@
       "Revisa el celular.",
       "Se masajea las sienes.",
       "Suspira largo."
-    ]
+    ],
+    "caracter": {
+      "habla": "Práctica y acelerada, como si estuviera en una reunión. Enumera problemas y mira la hora.",
+      "cuesta": "Hablar de cómo trata a sus hijos y de que ya casi no habla con su esposo.",
+      "abre": "Que le reconozcan el esfuerzo sin darle otra tarea más."
+    }
   },
   "motivo": "Llego a la casa sin ganas de nada. Siento que el trabajo me está acabando.",
   "maxPreguntas": 20,
@@ -50,17 +55,25 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El ascenso llegó, pero nadie le bajó la carga ni le mostró cómo hacerlo.",
+        "detalle": "En Gestión humana me vieron llorar en el baño. Me dio una vergüenza... yo soy la que siempre resuelve."
+      }
     },
     {
       "id": "q02",
       "grupo": "motivo",
-      "texto": "Diana, ¿Cómo es una jornada suya como coordinadora, desde que entra hasta que sale?",
+      "texto": "Diana, ¿cómo es una jornada suya como coordinadora, desde que entra hasta que sale?",
       "respuesta": "Entro a las siete y salgo después de las nueve. Atiendo quejas de clientes, de mi jefe y del equipo. Almuerzo frente al computador.",
       "tags": [
         "carga",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le toca responderle a todo el mundo, y su propio almuerzo queda de último.",
+        "detalle": "Tengo tres chats del trabajo. El último mensaje de mi jefe anoche fue a las once y cuarenta, y lo contesté."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Dolor de cabeza casi diario, me irrito con todos y el domingo en la tarde ya estoy angustiada.",
       "tags": [
         "sintoma"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "El cuerpo le está avisando desde hace rato.",
+        "detalle": "El domingo desde las cuatro me empieza un nudo aquí, en el estómago. Mis hijos ya saben que a esa hora no me hablen."
+      }
     },
     {
       "id": "q04",
@@ -79,16 +96,24 @@
       "tags": [
         "precipitante",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pasó de algo que dominaba a algo que nadie le enseñó.",
+        "detalle": "Tenía la placa de mejor asesora del año. Ahora siento que se equivocaron conmigo y que un día se van a dar cuenta."
+      }
     },
     {
       "id": "q05",
       "grupo": "historia",
       "texto": "Con este desgaste, ¿ha tenido que incapacitarse o faltar al trabajo?",
-      "respuesta": "Dos este trimestre, por migraña.",
+      "respuesta": "Sí, dos veces este trimestre, por migraña.",
       "tags": [
         "ausentismo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Dos veces en tres meses el cuerpo la obligó a parar.",
+        "detalle": "La segunda vez me llevé el computador a la cama. Con la luz apagada, contestando correos."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "clima",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Le toca sola con el equipo por un lado y con las metas por el otro.",
+        "detalle": "Antes almorzaba con ellos. Ahora entro a la cafetería y se callan."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Mi esposo me ayuda con los niños, pero ya casi no hablamos.",
       "tags": [
         "red"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tiene ayuda en la casa, pero se han ido alejando.",
+        "detalle": "Mi esposo me dijo que tiene una compañera de apartamento, no una esposa. Me dolió porque es cierto."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Tener horarios claros y que alguien me enseñe a manejar el equipo.",
       "tags": [
         "recursos"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pide cosas concretas: un horario y alguien que la oriente.",
+        "detalle": "Nunca lo he pedido. Siento que si lo pido es como aceptar que no pude."
+      }
     },
     {
       "id": "diana-agotamiento-05-trampa-1",
@@ -377,7 +414,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Le grito a mis hijos por cualquier cosa. Me siento horrible después.",
-      "gesto": "Se tapa la boca con la mano."
+      "gesto": "Se tapa la boca con la mano.",
+      "detalle": "Ayer el pequeño me preguntó si estaba brava con él. Tiene seis años. No supe qué decirle."
     },
     {
       "id": "esp-4",
@@ -411,5 +449,24 @@
         "porque": "Una respuesta evasiva confirma su temor y frena la apertura."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Me duermo rendida, pero a las tres abro el ojo y empiezo a hacer listas.",
+    "apetito": "Como a la carrera, y en la noche todo lo que no comí en el día.",
+    "hijos": "Tengo dos, de seis y de diez años.",
+    "amistades": "Mis amigas ya ni me invitan. Siempre les cancelo.",
+    "consumo": "Trago no. Café, unas cinco tazas.",
+    "dinero": "Me subieron un poco el sueldo y ya nos metimos en un crédito. Por eso no puedo soltar el cargo así no más.",
+    "gustos": "Bailar. Hace como un año que no salgo.",
+    "infancia": "Mi mamá trabajaba todo el día y nunca se quejaba. Yo aprendí eso.",
+    "tratamiento": "No, es la primera vez. Siempre pensé que yo podía con todo.",
+    "expectativa": "Llegar a mi casa y tener algo para darles a mis hijos.",
+    "inicio": "Desde el ascenso, hace seis meses. Al principio pensé que era mientras me acomodaba.",
+    "medicamentos": "Algo para el dolor de cabeza, casi todos los días.",
+    "convive": "Con mi esposo y mis dos hijos.",
+    "estadoCivil": "Casada, hace doce años.",
+    "salud": "La migraña. De resto, bien, creo. Hace rato no me hago exámenes.",
+    "animo": "Agotada. Lloro por bobadas y después me da rabia.",
+    "fe": "Voy a misa cuando el trabajo me deja. O sea, casi nunca."
   }
 }

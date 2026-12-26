@@ -38,7 +38,12 @@
       "Juega con los audífonos.",
       "Mira el piso."
     ],
-    "acompanante": "la coordinadora"
+    "acompanante": "la coordinadora",
+    "caracter": {
+      "habla": "Kevin: casi no habla, contesta con una frase y mira el celular. La coordinadora: formal, con datos.",
+      "cuesta": "A Kevin, hablar del video. Cree que contarlo no sirve, porque ya lo contó y no pasó nada.",
+      "abre": "Que le digan qué se va a hacer con lo que cuente. Los videojuegos y los computadores."
+    }
   },
   "motivo": "(Coordinadora) Lleva doce fallas este mes. Circula un video suyo en el colegio.",
   "maxPreguntas": 20,
@@ -51,7 +56,11 @@
       "tags": [
         "motivo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Usted se dio cuenta de que algo grave le estaba pasando.",
+        "detalle": "(Coordinadora) Pedimos que lo borraran, pero siguen pasándolo. A la abuela todavía no la hemos citado. Quisimos que primero hablara con usted."
+      }
     },
     {
       "id": "q02",
@@ -61,7 +70,11 @@
       "tags": [
         "acoso",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Venir al colegio se volvió algo que tienes que aguantar todos los días.",
+        "detalle": "(Kevin) Entro por la puerta de atrás y espero a que suene el timbre para no estar en el patio. A veces me devuelvo desde la esquina."
+      }
     },
     {
       "id": "q03",
@@ -70,7 +83,11 @@
       "respuesta": "(Kevin) Desde principio de año, pero lo del video fue hace dos semanas.",
       "tags": [
         "inicio"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Llevas mucho tiempo aguantando esto.",
+        "detalle": "(Kevin) Primero fue porque hablo pasito. Después ya era por todo. El del video es uno que era mi amigo."
+      }
     },
     {
       "id": "q04",
@@ -80,7 +97,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pediste ayuda y no pasó nada. Eso cansa.",
+        "detalle": "(Kevin) Por eso ya no cuento. Uno cuenta y queda peor."
+      }
     },
     {
       "id": "q05",
@@ -89,7 +110,11 @@
       "respuesta": "(Kevin) Bien. Me gustaba la clase de sistemas.",
       "tags": [
         "historia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Antes había cosas del colegio que sí te gustaban.",
+        "detalle": "(Kevin) Hice una página con el profe de sistemas. Dejé de ir porque ahí se sientan ellos."
+      }
     },
     {
       "id": "q06",
@@ -99,7 +124,11 @@
       "tags": [
         "familia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pasas casi todo el tiempo con tu abuela, y a tu mamá la ves poco.",
+        "detalle": "(Kevin) Le digo que estoy enfermo del estómago. Ella me hace caldo. Me siento mal de mentirle."
+      }
     },
     {
       "id": "q07",
@@ -108,7 +137,11 @@
       "respuesta": "(Kevin) Uno que se cambió de colegio. Hablamos jugando en línea.",
       "tags": [
         "red"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Hay alguien con quien sí puedes ser tú.",
+        "detalle": "(Kevin) Jugamos hasta tarde. Él sabe lo del video. Me dijo que no estaba solo."
+      }
     },
     {
       "id": "q08",
@@ -117,7 +150,11 @@
       "respuesta": "(Kevin) Que borren el video y cambiarme de salón.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tienes claro lo que necesitas: que pare.",
+        "detalle": "(Kevin) Y que no me saquen a hablar delante de todos. Cuando hacen eso es peor."
+      }
     },
     {
       "id": "kevin-acoso-18-trampa-1",
@@ -381,7 +418,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Me escriben por Instagram desde cuentas falsas. Todas las noches.",
-      "gesto": "Saca el celular y lo vuelve a guardar."
+      "gesto": "Saca el celular y lo vuelve a guardar.",
+      "detalle": "Me mandan el video con caritas de risa. No los bloqueo porque quiero saber qué dicen."
     },
     {
       "id": "esp-4",
@@ -415,5 +453,20 @@
         "porque": "Lo deja sin control sobre su propia historia y aumenta su miedo."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Poco. Miro el celular a ver si subieron algo más.",
+    "apetito": "No desayuno. En el colegio tampoco como, porque toca ir a la cafetería.",
+    "animo": "Mal. Cansado.",
+    "pareja": "No, nada de eso.",
+    "salud": "Bien. Uso gafas, pero ya no me las pongo.",
+    "consumo": "No.",
+    "infancia": "Vivíamos los tres con mi mamá. Era mejor.",
+    "gustos": "Los juegos y programar.",
+    "dinero": "Mi mamá manda plata. Alcanza ahí.",
+    "tratamiento": "No. Nunca.",
+    "expectativa": "Que pare. Y no volver a ese salón.",
+    "medicamentos": "(Kevin) No.",
+    "apoyo": "(Kevin) Un amigo. Hablamos jugando."
   }
 }

@@ -28,6 +28,28 @@ function capa(ctx: AudioContext, pardo: boolean, tipo: BiquadFilterType, hz: num
   s.start();
 }
 
+/** Un golpe seco y corto: el segundero de un reloj de pared o unos nudillos en la puerta. */
+function golpe(ctx: AudioContext, cuando: number, hz: number, volumen: number, dura: number): void {
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(hz, cuando);
+  o.frequency.exponentialRampToValueAtTime(hz * 0.6, cuando + dura);
+  g.gain.setValueAtTime(volumen, cuando);
+  g.gain.exponentialRampToValueAtTime(0.0001, cuando + dura);
+  o.connect(g).connect(ctx.destination);
+  o.start(cuando);
+  o.stop(cuando + dura);
+}
+
+/** Dos toques suaves en la puerta. */
+export function toques(): void {
+  if (typeof AudioContext === 'undefined') return;
+  const ctx = new AudioContext();
+  [0.05, 0.27].forEach((t) => golpe(ctx, ctx.currentTime + t, 170, 0.28, 0.12));
+  window.setTimeout(() => void ctx.close(), 1200);
+}
+
 /** Dos notas suaves, como el aviso de turno de una sala de espera. */
 export function campana(): void {
   if (typeof AudioContext === 'undefined') return;
@@ -48,17 +70,24 @@ export function campana(): void {
   window.setTimeout(() => void ctx.close(), 2200);
 }
 
-/** Fondo sonoro del consultorio: el murmullo del cuarto y, si llueve, la lluvia. */
+/** Fondo sonoro del consultorio: el murmullo del cuarto, el reloj y, si llueve, la lluvia. */
 export function useAmbiente(activo: boolean, llueve: boolean): void {
   useEffect(() => {
     if (!activo || typeof AudioContext === 'undefined') return;
     const ctx = new AudioContext();
     capa(ctx, true, 'lowpass', 220, 0.05);
     if (llueve) capa(ctx, false, 'bandpass', 2400, 0.022);
+    let par = false;
+    const segundero = window.setInterval(() => {
+      if (ctx.state !== 'running') return;
+      par = !par;
+      golpe(ctx, ctx.currentTime, par ? 2100 : 1750, 0.006, 0.03);
+    }, 1000);
     // Tras recargar, el navegador exige un gesto antes de sonar.
     const despertar = () => void ctx.resume();
     window.addEventListener('pointerdown', despertar);
     return () => {
+      window.clearInterval(segundero);
       window.removeEventListener('pointerdown', despertar);
       void ctx.close();
     };

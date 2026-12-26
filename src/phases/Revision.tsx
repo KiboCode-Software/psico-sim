@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { useStore } from '@/app/store';
 import type { Caso } from '@/cases/schema';
 import type { SesionEstado, NotaCompetencias } from '@/engine/types';
+import { LineaVoz, lineasDialogo } from '@/centro/Dialogo';
+import { comentariosSesion } from '@/scoring/comentarios';
 import { balanceRelacion, calcularNota, type DetalleScoring, type MomentoRelacion } from '@/scoring/scoring';
 import { LineasAyuda } from '@/centro/Dialogos';
 import { Art } from '@/art/Art';
@@ -45,6 +47,7 @@ export function Revision({ caso, sesion }: { caso: Caso; sesion: SesionEstado })
   const pestanas = [
     { id: 'resultado', nombre: 'Resultado' },
     { id: 'relacion', nombre: 'Relación' },
+    { id: 'transcripcion', nombre: t.revision.transcripcion },
     { id: 'formulacion', nombre: 'Formulación' },
     { id: 'plan', nombre: 'Riesgo y plan' },
     { id: 'pistas', nombre: t.revision.pistas },
@@ -116,6 +119,8 @@ export function Revision({ caso, sesion }: { caso: Caso; sesion: SesionEstado })
         )}
 
         {pestana === 'relacion' && <Relacion caso={caso} sesion={sesion} />}
+
+        {pestana === 'transcripcion' && <Transcripcion caso={caso} sesion={sesion} />}
 
         {pestana === 'formulacion' && (
           <>
@@ -226,6 +231,7 @@ const MOMENTO: Record<MomentoRelacion['tipo'], string> = {
   trampa: 'Sonaba bien, pero…',
   cuidado: 'Gesto de cuidado',
   pregunta_paciente: 'Pregunta del paciente',
+  escucha: 'Escucha',
   cierre: 'Despedida',
 };
 
@@ -290,6 +296,34 @@ function Autocuidado({ nombre }: { nombre: string }) {
       {como === t.cuidado.comoQuedas.length - 1 && <LineasAyuda />}
       <p className="muted">{t.cuidado.revisionPrivado}</p>
     </div>
+  );
+}
+
+/** La sesión de corrido, con un comentario solo donde la relación cambió. */
+function Transcripcion({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
+  const lineas = useMemo(() => lineasDialogo(caso, sesion), [caso, sesion]);
+  const comentarios = useMemo(() => comentariosSesion(sesion, caso), [caso, sesion]);
+  if (lineas.length === 0) return <p className="muted">No hubo conversación en esta sesión.</p>;
+  return (
+    <>
+      <p className="muted">{t.revision.transcripcionNota}</p>
+      {sesion.eventos.some((e) => e.ia) && <p className="muted">{t.revision.transcripcionIA}</p>}
+      <ol className="transcripcion">
+        {lineas.map((l, i) => {
+          const nuevo = l.ev !== lineas[i - 1]?.ev;
+          const ultima = l.ev !== lineas[i + 1]?.ev;
+          const c = ultima ? comentarios.get(l.ev) : undefined;
+          return (
+            <li key={l.clave}>
+              <span className="tr-min">{nuevo ? `${sesion.eventos[l.ev].t} min` : ''}</span>
+              <LineaVoz linea={l} />
+              {ultima && sesion.eventos[l.ev].ia && <span className="tr-ia">IA</span>}
+              {c && <p className={`tr-nota tr-${c.tono}`}>{c.texto}</p>}
+            </li>
+          );
+        })}
+      </ol>
+    </>
   );
 }
 

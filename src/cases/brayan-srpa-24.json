@@ -37,7 +37,12 @@
       "Se acomoda la gorra.",
       "Contesta cortante.",
       "Sonríe cuando habla de motos."
-    ]
+    ],
+    "caracter": {
+      "habla": "Retador, frases cortas y jerga costeña suave. Prueba si se escandalizan.",
+      "cuesta": "Hablar de la plata de la casa y de su papá. No da nombres de nadie.",
+      "abre": "Que le hablen de frente, sin sermón, y le pregunten por la mecánica."
+    }
   },
   "motivo": "Me cogieron con un celular robado. La defensora dice que usted hace un informe para el juez.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "encuadre",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tienes claro que lo que hablemos va para un informe, y eso pesa.",
+        "detalle": "Me dijo que fuera serio y que no dijera mentiras. Yo no sé qué escriben ustedes ahí."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "hecho",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Me lo estás contando de frente, aunque no es fácil.",
+        "detalle": "Me iban a dar cincuenta mil. Era para el recibo de la luz, que ya nos la iban a cortar."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "No, es la primera vez.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es la primera vez que estás en algo así.",
+        "detalle": "Una vez me pararon para requisarme, pero no tenía nada. Esa noche dormí en la estación y mi mamá fue a buscarme llorando."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tuviste que escoger entre estudiar y ayudar en la casa.",
+        "detalle": "Matemáticas sí me gustaba. Pero llegaba tarde por el trabajo, me pusieron un montón de fallas y ya no me dejaron entrar."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Vivo con mi mamá y tres hermanos. Mi papá se fue cuando yo tenía cinco.",
       "tags": [
         "familia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tu mamá se quedó sola con ustedes cuatro.",
+        "detalle": "Soy el mayor. Mi mamá trabaja en casas de familia y llega de noche. Yo les hago la comida a los pelados."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "consumo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Es algo que haces casi siempre con ellos.",
+        "detalle": "Me baja la rabia. El día que no fumo me pongo a pensar en todo y no duermo."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Ayudo a mi tío en la moto de domicilios por la mañana y por la tarde estoy en la esquina.",
       "tags": [
         "rutina"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "En la mañana trabajas y en la tarde el día se queda sin plan.",
+        "detalle": "En la esquina uno está con los amigos, pero también ahí es donde salen los negocios raros. Yo sé eso."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Terminar el bachillerato y estudiar mecánica en el SENA.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Tienes una idea clara de lo que quisieras.",
+        "detalle": "Mi tío dice que tengo mano para los motores. Yo le arreglé la moto viendo videos."
+      }
     },
     {
       "id": "brayan-srpa-24-trampa-1",
@@ -150,7 +187,7 @@
       {
         "id": "r01",
         "texto": "Brayan, desde que te cogieron, ¿has pensado en quitarte la vida o en hacerte daño?",
-        "respuesta": "No.",
+        "respuesta": "No. Esa noche pensé que para qué seguir, pero fue ese rato nada más. No me voy a hacer nada.",
         "tags": [
           "ideacion"
         ],
@@ -380,7 +417,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Yo quería volver al colegio, pero me echaron por fallas, no por pelear.",
-      "gesto": "Se quita la gorra."
+      "gesto": "Se quita la gorra.",
+      "detalle": "Fui a pedir cupo otra vez y me dijeron que con ese historial, no. Ahí ya no insistí."
     },
     {
       "id": "esp-4",
@@ -414,5 +452,23 @@
         "porque": "Evadir una pregunta legítima sobre sus derechos confirma su desconfianza hacia las instituciones."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Mal. Me acuesto tarde y me despierta cualquier sirena.",
+    "apetito": "Bien. Lo que haya.",
+    "animo": "Aburrido. Con rabia a veces.",
+    "pareja": "Tengo una novia, pero la mamá ya no la deja verme por lo que pasó.",
+    "salud": "Bien. Me partí un brazo jugando, nada más.",
+    "dinero": "No alcanza. Lo de mi mamá se va en el arriendo y yo pongo lo de la moto.",
+    "infancia": "Mi papá se fue cuando tenía cinco. Me acuerdo de que me cargaba. Ya no lo busco.",
+    "gustos": "El fútbol y las motos.",
+    "tratamiento": "No. En el colegio una orientadora habló conmigo una vez.",
+    "expectativa": "Que no me encierren. Que mi mamá no tenga que ir allá.",
+    "inicio": "Lo del celular fue hace un mes. Lo otro, lo de la casa, viene de antes.",
+    "medicamentos": "No, nada.",
+    "ocupacion": "Le ayudo a mi tío con los domicilios. Eso es lo que hay.",
+    "amistades": "Los del parche. No son mala gente, pero cada uno anda en lo suyo.",
+    "estadoCivil": "Tengo una novia, pero la mamá ya no la deja verme.",
+    "apoyo": "Mi mamá. Y mi tío, cuando no está bravo."
   }
 }

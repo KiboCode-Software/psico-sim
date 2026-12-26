@@ -1,123 +1,97 @@
-import { useState } from 'react';
+import { useAjustes } from '@/app/ajustes';
 import { useStore } from '@/app/store';
 import type { Caso, NivelRiesgo } from '@/cases/schema';
 import type { SesionEstado } from '@/engine/types';
-import { riesgoEvaluado } from '@/engine/engine';
+import { dominiosFaltantes } from '@/engine/engine';
 import { t } from '@/i18n';
-import { useConversacion, useRespuestas } from '@/paciente/conversacion';
-import { hablante } from '@/paciente/encuadre';
-import { PreguntaPaciente } from '@/centro/PreguntaPaciente';
+import { Decir, FraseSugerida } from '@/centro/Decir';
+import { Dialogo } from '@/centro/Dialogo';
+import { esperaRespuesta, PreguntaPaciente } from '@/centro/PreguntaPaciente';
+import { conversar, useConversacion } from '@/paciente/conversacion';
 
 const NIVELES: NivelRiesgo[] = ['bajo', 'medio', 'alto'];
 
+/**
+ * La evaluación del riesgo es la misma conversación, más directa. El nivel se clasifica
+ * cuando ya se preguntó lo mínimo para poder hacerlo.
+ */
 export function Riesgo({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
   const hacerPreguntaRiesgo = useStore((s) => s.hacerPreguntaRiesgo);
   const elegirNivel = useStore((s) => s.elegirNivel);
   const avanzar = useStore((s) => s.avanzar);
-  const [aviso, setAviso] = useState<string | null>(null);
+  const realista = useAjustes((s) => s.realista);
   const pensando = useConversacion((s) => s.pensando);
-  const { pendientes, preguntar, gestoDe } = useRespuestas(caso, sesion);
-  // Si el paciente te hizo una pregunta, primero hay que responderle.
-  const esperaRespuesta = !!caso.preguntaPaciente && !!sesion.preguntaPacienteMostrada && !sesion.respuestaPaciente;
 
-  const dominiosOk = riesgoEvaluado(sesion, caso);
-  const nivelOk = sesion.nivelElegido !== null;
-  const puedeContinuar = dominiosOk && nivelOk;
-
-  // Pista persistente de lo que falta (se mantiene el estado `aviso` por si se
-  // quiere reforzar tras un intento, pero el motivo se muestra siempre).
-  const motivoFalta = !dominiosOk
-    ? t.riesgo.faltaDominios
-    : !nivelOk
-      ? t.riesgo.faltaNivel
-      : null;
-
-  const intentarAvanzar = () => {
-    const r = avanzar();
-    if (!r.ok) {
-      if (r.motivo === 'riesgo_incompleto') setAviso(t.riesgo.faltaDominios);
-      else if (r.motivo === 'nivel_sin_elegir') setAviso(t.riesgo.faltaNivel);
-    } else {
-      setAviso(null);
-    }
-  };
+  const faltan = dominiosFaltantes(sesion, caso);
+  const pendientes = caso.riesgo.preguntas.filter((q) => !sesion.riesgoRespuestas[q.id]);
+  const motivoFalta =
+    faltan.length > 0
+      ? realista
+        ? t.riesgo.faltaInformacion
+        : t.riesgo.faltaPreguntar.replace('{dominios}', faltan.map((d) => t.riesgo.dominios[d]).join(', '))
+      : sesion.nivelElegido === null
+        ? t.riesgo.faltaNivel
+        : null;
 
   return (
-    <section className="card">
-      <h2>{t.riesgo.titulo}</h2>
-      <p className="muted">{t.riesgo.intro}</p>
+    <section className="card entrevista">
+      <header className="fase-cab">
+        <h2>{t.riesgo.titulo}</h2>
+        <p className="muted">{t.riesgo.intro}</p>
+      </header>
 
-        <PreguntaPaciente caso={caso} sesion={sesion} />
-        {!esperaRespuesta && (
-        <>
-      <div className="preguntas-lista">
-        {caso.riesgo.preguntas.map((q) => {
-          const hecha = sesion.riesgoRespuestas[q.id];
-          return (
-            <div key={q.id} className={`pregunta ${hecha ? 'hecha' : ''}`}>
-              <div className="texto">{q.texto}</div>
-              {hecha ? (
-                <div className="respuesta">
-                  <span className="chip">{t.riesgo.hecha}</span>
-                  {pendientes[q.id] ? (
-                    <div className="respuesta-riesgo" aria-label="El paciente está pensando">
-                      <span className="puntos"><i /><i /><i /></span>
-                    </div>
-                  ) : (
-                    <div className="respuesta-riesgo">
-                      <span className="gesto">{gestoDe(q.id)}</span>«{hablante(caso, q.respuesta).texto}»
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <button
-                  className="btn primary"
-                  disabled={pensando}
-                  onClick={() => preguntar(q.id, q.respuesta, () => hacerPreguntaRiesgo(q.id))}
-                >
-                  {t.riesgo.preguntar}
-                </button>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      <Dialogo caso={caso} sesion={sesion} />
 
-        </>
-        )}
-      <fieldset className="riesgo-niveles">
-        <legend>{t.riesgo.nivel}</legend>
-        <div>
-          {NIVELES.map((n) => (
-            <label key={n} className={`medida${sesion.nivelElegido === n ? ' elegida' : ''}`}>
-              <input
-                type="radio"
-                name="nivel"
-                value={n}
-                checked={sesion.nivelElegido === n}
-                onChange={() => elegirNivel(n)}
-              />
-              <div>
-                <div className="nombre">{t.riesgo.niveles[n]}</div>
-                <div className="muted">{t.riesgo.nivelesDesc[n]}</div>
-              </div>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <PreguntaPaciente caso={caso} sesion={sesion} />
 
-      {(aviso || motivoFalta) && (
-        <p role="alert" className="aviso-alerta">
-          {aviso ?? motivoFalta}
-        </p>
+      {!esperaRespuesta(caso, sesion) && (
+        <Decir caso={caso} sesion={sesion}>
+          <div className="frases" role="group" aria-label={t.riesgo.titulo}>
+            {pendientes.length === 0 ? (
+              <p className="muted">{t.riesgo.completo}</p>
+            ) : (
+              pendientes.map((q) => (
+                <FraseSugerida
+                  key={q.id}
+                  texto={q.texto}
+                  onDecir={() => conversar(caso, () => hacerPreguntaRiesgo(q.id))}
+                />
+              ))
+            )}
+          </div>
+        </Decir>
       )}
 
-      <div className="btn-row">
-        <button
-          className="btn primary"
-          onClick={intentarAvanzar}
-          disabled={!puedeContinuar}
-        >
+      {faltan.length === 0 && (
+        <fieldset className="riesgo-niveles">
+          <legend>{t.riesgo.nivel}</legend>
+          <div>
+            {NIVELES.map((n) => (
+              <label key={n} className={`medida${sesion.nivelElegido === n ? ' elegida' : ''}`}>
+                <input
+                  type="radio"
+                  name="nivel"
+                  value={n}
+                  checked={sesion.nivelElegido === n}
+                  onChange={() => elegirNivel(n)}
+                />
+                <div>
+                  <div className="nombre">{t.riesgo.niveles[n]}</div>
+                  <div className="muted">{t.riesgo.nivelesDesc[n]}</div>
+                </div>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      <div className="btn-row riesgo-pie">
+        {motivoFalta && (
+          <p className="riesgo-falta" role="status">
+            {motivoFalta}
+          </p>
+        )}
+        <button type="button" className="btn primary" onClick={() => avanzar()} disabled={motivoFalta !== null || pensando}>
           {t.riesgo.continuar}
         </button>
       </div>

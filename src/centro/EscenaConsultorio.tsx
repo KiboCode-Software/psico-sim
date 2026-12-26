@@ -1,24 +1,15 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import type { Estilo } from '@/cases/schema';
 import type { Caso } from '@/cases/schema';
 import type { SesionEstado } from '@/engine/types';
 import { Retrato } from '@/paciente/Retrato';
-import { useConversacion } from '@/paciente/conversacion';
+import { ritmoHabla, useConversacion } from '@/paciente/conversacion';
 import { estadoAnimico, expresionDe, type Expresion } from '@/paciente/mood';
 import { llueveEn, momentoDelDia, useAhora, useVivo } from '@/paciente/vivo';
 import { useAjustes } from '@/app/ajustes';
-import { hablante } from '@/paciente/encuadre';
-import { EXPRESIONES, fotoConsultorio, fotosPaciente } from '@/paciente/fotos';
+import { saludoDe } from '@/paciente/escucha';
+import { EXPRESIONES, fotoConsultorio, fotosPaciente, fotoSillon } from '@/paciente/fotos';
+import { partes } from '@/paciente/partes';
 import { callar, hablar } from '@/paciente/voz';
-
-const LETRAS_POR_SEGUNDO: Record<Estilo, number> = {
-  expresivo: 60,
-  ansioso: 64,
-  colaborador: 48,
-  defensivo: 42,
-  reservado: 32,
-  abatido: 26,
-};
 
 const reducido = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -64,26 +55,40 @@ export function EscenaConsultorio({
   const momento = momentoDelDia(ahora);
   const llueve = llueveEn(ahora);
   const voz = useAjustes((s) => s.voz);
-  const { pensando, ultima, reiniciar } = useConversacion();
+  const { pensando, ultima, reiniciar, soltar } = useConversacion();
 
   useEffect(() => {
     reiniciar();
   }, [sesion.sesionId, reiniciar]);
+
+  // Mientras formulas y planeas ya no está contestando: lo último que dijo no se queda flotando.
+  const conversa = ['llegada', 'entrevista', 'riesgo'].includes(sesion.fase);
+  useEffect(() => {
+    if (!conversa) soltar();
+  }, [conversa, sesion.fase, soltar]);
 
   useEffect(() => {
     if (voz && ultima) hablar(caso, ultima.texto);
     return callar;
   }, [voz, ultima, caso]);
 
-  const dicho = pensando ? null : ultima ? ultima.texto : sesion.fase === 'llegada' ? caso.motivo : null;
-  const h = dicho ? hablante(caso, dicho) : null;
-  const burbuja = h && (h.quien === caso.paciente.nombre ? h.texto : `${h.quien}: ${h.texto}`);
-  const { visible, escribiendo } = useTipeo(burbuja, LETRAS_POR_SEGUNDO[caso.personalidad.estilo]);
+  // Al entrar saluda; el motivo ya está en la remisión y nadie lo recita al sentarse.
+  const saluda = sesion.fase === 'llegada' && sesion.eventos.length === 0;
+  const dicho = pensando ? null : ultima ? ultima.texto : saluda ? saludoDe(caso) : null;
+  const burbuja = dicho
+    ? partes(caso, dicho)
+        .filter((p) => p.texto)
+        .map((p) => (p.quien === caso.paciente.nombre ? p.texto : `${p.quien}: ${p.texto}`))
+        .join(' ')
+    : null;
+  const { visible, escribiendo } = useTipeo(burbuja, ritmoHabla(caso, voz));
   const respiracion = `${Math.max(2.2, 5.4 - vivo.ansiedad * 0.03).toFixed(2)}s`;
   const nino = caso.paciente.edad < 13;
 
   const variantes = fotosPaciente(caso);
   const fotos = { fondo: fotoConsultorio(caso.ficha.especialidad), cuerpo: variantes.neutral, variantes };
+  const sillon = fotoSillon(caso.ficha.especialidad);
+  const seFue = sesion.fase === 'revision' && !!sillon;
   const expresion = expresionDe(estado);
   const expresionVisible: Expresion = fotos.variantes[expresion] ? expresion : 'neutral';
   const globo = (pensando || burbuja) && (
@@ -108,7 +113,11 @@ export function EscenaConsultorio({
     return (
       <section
         className={`escena escena-foto momento-${momento}${llueve ? ' llueve' : ''}${inmersiva ? ' escena-inm' : ''}`}
-        aria-label={`Consultorio: ${caso.paciente.nombre} ${caso.paciente.sexo === 'F' ? 'sentada' : 'sentado'} frente a usted`}
+        aria-label={
+          seFue
+            ? `Consultorio: ${caso.paciente.nombre} ya se fue y el sillón está vacío`
+            : `Consultorio: ${caso.paciente.nombre} ${caso.paciente.sexo === 'F' ? 'sentada' : 'sentado'} frente a ti`
+        }
       >
         <img className="ef-relleno" src={fotos.fondo} alt="" aria-hidden="true" draggable={false} />
         <div className="escena-cuarto">
@@ -123,7 +132,9 @@ export function EscenaConsultorio({
             className={`ef-paciente estilo-${caso.personalidad.estilo}${nino ? ' nino' : ''}`}
             style={{ '--respiracion': respiracion } as CSSProperties}
           >
-            <div className="respira">
+            {/* Al terminar, el sillón queda vacío. La foto del paciente sigue dando el ancho. */}
+            {seFue && <img className="ef-sillon" src={sillon} alt="" draggable={false} />}
+            <div className={`respira${seFue ? ' se-fue' : ''}`}>
               {EXPRESIONES.filter((ex) => fotos.variantes[ex]).map((ex) => (
                 <img
                   key={ex}

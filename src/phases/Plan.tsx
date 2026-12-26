@@ -1,12 +1,14 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useStore } from '@/app/store';
 import type { Caso } from '@/cases/schema';
 import type { SesionEstado } from '@/engine/types';
 import { costePlan } from '@/engine/engine';
 import { RELOJ_MAX } from '@/engine/types';
 import { t } from '@/i18n';
-import { opcionesCierre, type OpcionCierre } from '@/paciente/cierre';
-import { useConversacion } from '@/paciente/conversacion';
+import { opcionesCierre } from '@/paciente/cierre';
+import { conversar, decirEnEscena, useConversacion } from '@/paciente/conversacion';
+import { esMenor } from '@/paciente/encuadre';
+import { Dialogo } from '@/centro/Dialogo';
 import { barajar } from '@/util/barajar';
 
 export function Plan({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
@@ -89,41 +91,26 @@ function Cierre({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
   const pensando = useConversacion((s) => s.pensando);
   const opciones = useMemo(() => barajar(opcionesCierre(caso), `${sesion.sesionId}c`), [caso, sesion.sesionId]);
   const elegida = opciones.find((o) => o.id === sesion.cierre);
+  const pregunta = esMenor(caso) ? t.cierre.preguntaMenor : t.cierre.pregunta;
 
-  const decir = (o: OpcionCierre) => {
-    cerrarSesion(o.id);
-    const conv = useConversacion.getState();
-    conv.pensar();
-    window.setTimeout(() => conv.responder({ texto: o.respuesta, gesto: 'Se prepara para irse.' }), 1100);
-  };
+  // Mientras ordenabas tus notas, la persona esperaba. Quiere saber en qué quedaron.
+  useEffect(() => {
+    if (!useStore.getState().sesion?.cierre) decirEnEscena(caso, pregunta, 'Te mira y espera.');
+  }, [caso, pregunta]);
 
   return (
     <section className="card">
       <h2>{t.cierre.titulo}</h2>
       <p className="muted">{t.cierre.intro.replace('{nombre}', caso.paciente.nombre)}</p>
       {elegida ? (
-        <div className="dialogo dialogo-corto">
-          <div className="linea-voz linea-tu">
-            <span className="linea-quien">Tú</span>
-            <p>{elegida.texto}</p>
-          </div>
-          <div className="linea-voz linea-paciente">
-            <span className="linea-quien">{caso.paciente.nombre}</span>
-            {pensando ? (
-              <span className="puntos">
-                <i />
-                <i />
-                <i />
-              </span>
-            ) : (
-              <p>{elegida.respuesta}</p>
-            )}
-          </div>
-        </div>
+        <Dialogo caso={caso} sesion={{ ...sesion, eventos: sesion.eventos.filter((e) => e.tipo === 'cierre') }} corto />
       ) : (
         <div className="frases">
+          <p className="cierre-pregunta">
+            {caso.paciente.nombre}: «{pregunta}»
+          </p>
           {opciones.map((o) => (
-            <button key={o.id} type="button" className="frase" onClick={() => decir(o)}>
+            <button key={o.id} type="button" className="frase" onClick={() => conversar(caso, () => cerrarSesion(o.id))}>
               <span>{o.texto}</span>
             </button>
           ))}

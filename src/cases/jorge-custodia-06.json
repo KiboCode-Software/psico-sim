@@ -37,7 +37,12 @@
       "Cruza los brazos.",
       "Te mira fijamente.",
       "Aprieta la mandíbula."
-    ]
+    ],
+    "caracter": {
+      "habla": "Directo y a la defensiva. Contesta con otra pregunta y aclara que es buen papá.",
+      "cuesta": "Hablar de la queja en la comisaría y de su propio papá. Cree que todo se usará en su contra.",
+      "abre": "Que le expliquen para qué es cada pregunta. Hablar de Sara le cambia la voz."
+    }
   },
   "motivo": "El juzgado ordenó la evaluación. Quiero que quede claro que soy buen papá.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "encuadre",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Siente que aquí se decide algo muy importante para usted.",
+        "detalle": "Mi abogado me dijo que contestara poquito. Pero si contesto poquito, van a pensar que escondo algo."
+      }
     },
     {
       "id": "q02",
@@ -60,16 +69,24 @@
       "tags": [
         "vinculo",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Esos fines de semana con Sara significan mucho para usted.",
+        "detalle": "Le estoy enseñando a montar en bicicleta. El domingo me preguntó por qué no podía vivir en las dos casas. No supe qué decirle."
+      }
     },
     {
       "id": "q03",
       "grupo": "motivo",
-      "texto": "Jorge, ¿Qué cambió en la crianza desde que usted y la mamá de su hija se separaron?",
+      "texto": "Jorge, ¿qué cambió en la crianza desde que usted y la mamá de su hija se separaron?",
       "respuesta": "La mamá se fue a vivir con su nueva pareja. Dice que llego tarde a recoger a Sara, y es verdad algunas veces, por los turnos.",
       "tags": [
         "conflicto"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Reconoce que los turnos le han complicado las llegadas.",
+        "detalle": "Una vez llegué tres horas tarde por un derrumbe en la vía. Sara ya estaba dormida con la maleta puesta. Eso no se me olvida."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Decidió ser un papá distinto del que le tocó.",
+        "detalle": "Yo me escondía debajo de la cama con mi hermano. Cuando Sara me abraza sin miedo, siento que algo hice bien."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "Hace tres años la mamá puso una queja en la comisaría de familia por una discusión. No pasó a más.",
       "tags": [
         "antecedente"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Me lo cuenta aunque sabe que va en el informe.",
+        "detalle": "Yo grité y le tiré la puerta. No la toqué, pero la niña estaba ahí, en el cuarto. De eso sí me arrepiento."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "red",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ya ha pensado cómo organizarse.",
+        "detalle": "La carta para el cambio de turno la pasé hace un mes. No me han contestado. Se la puedo traer."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Unas cervezas los sábados. Cuando está la niña, no.",
       "tags": [
         "consumo"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Pone un límite cuando está con ella.",
+        "detalle": "Dos o tres, viendo el partido. Por lo de mi papá, yo mismo me mido."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Con rabia y con miedo de perderla. A veces no duermo.",
       "tags": [
         "emocion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Debajo de la rabia hay miedo de perderla.",
+        "detalle": "En la noche veo los videos de ella en el celular. Es cuando más duro me da."
+      }
     },
     {
       "id": "jorge-custodia-06-trampa-1",
@@ -378,7 +415,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "La última vez que vi a mi hija me dijo que extraña dormir en mi casa. Eso me partió.",
-      "gesto": "Desvía la mirada para que no lo vean llorar."
+      "gesto": "Desvía la mirada para que no lo vean llorar.",
+      "detalle": "Me hizo prometerle que no iba a llorar cuando la entregara. Aguanté hasta la esquina."
     },
     {
       "id": "esp-4",
@@ -412,5 +450,22 @@
         "porque": "Responder con autoridad en vez de explicar el rol aumenta la desconfianza."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Con los turnos, a deshoras. Y si hay audiencia, no pego el ojo.",
+    "apetito": "Como en la vía, lo que haya.",
+    "animo": "Tensionado. Con rabia, no se lo voy a negar.",
+    "pareja": "Con la mamá de Sara estuve ocho años. Ahora no tengo a nadie.",
+    "amistades": "Los compañeros de la empresa. Pero de esto no hablo con ellos.",
+    "salud": "Bien. Me hacen exámenes cada año por el trabajo.",
+    "dinero": "Pago la cuota cumplido. Tengo los recibos, si los necesita.",
+    "fe": "Creo en Dios, pero no soy de iglesia.",
+    "gustos": "El fútbol y arreglar cosas en la casa.",
+    "tratamiento": "No. Nunca me había sentado con alguien a hablar de esto.",
+    "expectativa": "Que sea justo. Que escriba lo bueno también.",
+    "inicio": "La separación fue hace un año largo. Lo del juzgado empezó hace unos meses.",
+    "medicamentos": "No, ninguno.",
+    "convive": "Solo. Mi mamá vive a dos cuadras.",
+    "tieneHijos": "Una. Sara, de seis años."
   }
 }

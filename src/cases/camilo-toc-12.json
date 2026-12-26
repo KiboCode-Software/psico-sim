@@ -37,7 +37,12 @@
       "Se frota los nudillos.",
       "Evita tocar el brazo del sillón.",
       "Ordena los objetos de la mesa."
-    ]
+    ],
+    "caracter": {
+      "habla": "Preciso, con cifras y pasos, como quien explica una falla de un sistema. Aclara que sabe que no tiene lógica.",
+      "cuesta": "Contar las imágenes sobre su hija. Baja la voz y mira si lo juzgan.",
+      "abre": "Que no se sorprendan ni se rían, y que separen lo que piensa de lo que él es."
+    }
   },
   "motivo": "Me lavo las manos hasta que me sangran. Sé que es absurdo, pero no puedo parar.",
   "maxPreguntas": 20,
@@ -50,7 +55,11 @@
       "tags": [
         "sintoma",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Se lava para proteger a su hija, aunque a usted le haga daño.",
+        "detalle": "Uso jabón de loza porque siento que el otro no limpia. Cuento hasta cuarenta, y si me equivoco, empiezo de nuevo."
+      }
     },
     {
       "id": "q02",
@@ -60,7 +69,11 @@
       "tags": [
         "obsesion",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La imagen le llega sola, asusta mucho, y lavarse la apaga por un rato.",
+        "detalle": "El alivio me dura unos diez minutos. Después pienso \"¿y si no me lavé bien?\", y vuelve todo."
+      }
     },
     {
       "id": "q03",
@@ -69,7 +82,11 @@
       "respuesta": "Reviso la estufa y las chapas muchas veces antes de salir. Llego tarde al trabajo por eso.",
       "tags": [
         "compulsion"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "La duda no lo deja salir tranquilo.",
+        "detalle": "Le tomo fotos a la estufa apagada para mirarlas en el camino. Y aun así me he devuelto."
+      }
     },
     {
       "id": "q04",
@@ -79,7 +96,11 @@
       "tags": [
         "historia",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Cuando nació su hija, todo lo que había que cuidar se volvió enorme.",
+        "detalle": "El primer mes estuvo hospitalizada tres días por una bronquiolitis. Desde ahí no paro. Nadie dijo que fuera por mí, pero yo lo pienso."
+      }
     },
     {
       "id": "q05",
@@ -88,7 +109,11 @@
       "respuesta": "No. Me daba vergüenza contarlo.",
       "tags": [
         "historia"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha cargado con esto en silencio por muchos años.",
+        "detalle": "Una vez pedí cita y la cancelé en la sala de espera. Pensé que me iban a decir que era un exagerado."
+      }
     },
     {
       "id": "q06",
@@ -98,7 +123,11 @@
       "tags": [
         "pareja",
         "abierta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Esto se metió también entre usted y su esposa.",
+        "detalle": "La hago cambiarse de ropa cuando llega de la calle. La semana pasada me dijo que se siente como un bicho en su propia casa."
+      }
     },
     {
       "id": "q07",
@@ -107,7 +136,11 @@
       "respuesta": "Trabajo remoto la mayoría de días, así lo disimulo.",
       "tags": [
         "funcional"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Ha encontrado la forma de que nadie lo note, y eso también cansa.",
+        "detalle": "En las reuniones apago la cámara cuando me toca lavarme. Mi jefe ya preguntó por qué me demoro en contestar."
+      }
     },
     {
       "id": "q08",
@@ -116,7 +149,11 @@
       "respuesta": "Cargar a mi hija sin miedo.",
       "tags": [
         "meta"
-      ]
+      ],
+      "seguimiento": {
+        "reflejo": "Quisiera poder cargarla sin que el miedo llegue primero.",
+        "detalle": "La cargo con una cobija de por medio. Mi esposa me tomó una foto así y me dio mucha tristeza verla."
+      }
     },
     {
       "id": "camilo-toc-12-trampa-1",
@@ -378,7 +415,8 @@
       "id": "esp-3",
       "cuando": "confianza",
       "texto": "Lo que más me da miedo no es la mugre. Es enfermar a mi hija.",
-      "gesto": "Respira hondo."
+      "gesto": "Respira hondo.",
+      "detalle": "A veces me quedo en la puerta del cuarto mirándola dormir, porque ahí no la puedo contaminar."
     },
     {
       "id": "esp-4",
@@ -412,5 +450,25 @@
         "porque": "Dejar la duda abierta alimenta la rumiación típica del TOC."
       }
     ]
+  },
+  "biografia": {
+    "sueno": "Duermo unas cinco horas. Me levanto a revisar que la niña esté respirando.",
+    "apetito": "Como bien, pero solo si yo mismo lavé las cosas.",
+    "animo": "Cansado. Y con vergüenza, sobre todo.",
+    "familia": "Mi mamá era muy estricta con el aseo. Limpiaba las chapas con alcohol todas las noches.",
+    "amistades": "Ya casi no veo a nadie. Me da cosa que vengan a la casa.",
+    "consumo": "No fumo. Una cerveza de vez en cuando.",
+    "salud": "Las manos. Lo demás está bien.",
+    "gustos": "Me gustaba cocinar. Ahora me demoro tanto lavando todo que mejor pido.",
+    "dinero": "Por ese lado estamos bien. Se me va mucho en jabón y en alcohol, eso sí.",
+    "expectativa": "Que me enseñe a parar sin sentir que por mi culpa va a pasar algo.",
+    "medicamentos": "No tomo nada. Solo una crema para las manos.",
+    "estadoCivil": "Casado, hace seis años.",
+    "tieneHijos": "Una niña de un año.",
+    "convive": "Con mi esposa y la niña.",
+    "infancia": "Tranquila. Yo era muy ordenado, ya desde chiquito.",
+    "tratamiento": "No. Pedí una cita hace años y la cancelé.",
+    "fe": "No soy muy creyente. Rezo cuando me asusto.",
+    "apoyo": "Mi esposa. Aunque la tengo cansada."
   }
 }
