@@ -252,20 +252,20 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "perdidas",
+      "pérdidas",
       "emergencia",
-      "estres"
+      "estrés"
     ],
     "clavesPredisponentes": [
       "inundaciones previas"
     ],
     "clavesPrecipitantes": [
-      "inundacion"
+      "inundación"
     ],
     "clavesMantenedores": [
       "hacinamiento",
       "incertidumbre",
-      "falta de informacion"
+      "falta de información"
     ],
     "clavesProtectoras": [
       "fe",
@@ -282,7 +282,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Escuchar, calmar y atender necesidades."
+        "descripcion": "Escuchar, calmar y atender necesidades.",
+        "efecto": "Usted se sentó con nosotros sin afán. Mi señora habló por primera vez desde la creciente."
       },
       {
         "id": "m02",
@@ -290,7 +291,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Medicamentos perdidos y una persona que no come ni duerme."
+        "descripcion": "Medicamentos perdidos y una persona que no come ni duerme.",
+        "efecto": "La brigada nos vio a los dos. Ya tengo las pastillas de la tensión, y a ella la están mirando."
       },
       {
         "id": "m03",
@@ -298,7 +300,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Rutina y protección para la infancia."
+        "descripcion": "Rutina y protección para la infancia.",
+        "efecto": "Los pelados tienen horario y juegos. El albergue suena distinto cuando ellos se ríen."
       },
       {
         "id": "m04",
@@ -306,7 +309,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Recuperar la capacidad colectiva que ya tienen."
+        "descripcion": "Recuperar la capacidad colectiva que ya tienen.",
+        "efecto": "Armamos comités: cocina, aseo y vigilancia. Otra vez parecemos vereda."
       },
       {
         "id": "m05",
@@ -314,7 +318,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Atento al estado de la esposa."
+        "descripcion": "Atento al estado de la esposa.",
+        "efecto": "Quedamos en qué mirar de mi señora. Un día no quiso levantarse y supe a quién avisar.",
+        "falta": "No supe qué mirar de mi señora. Cuando avisé, ya llevaba tres días sin comer."
       },
       {
         "id": "m06",
@@ -322,7 +328,8 @@
         "coste": 10,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "El relato forzado puede empeorar el impacto."
+        "descripcion": "El relato forzado puede empeorar el impacto.",
+        "efecto": "Nos sentaron a todos a contar lo del agua. Una vecina se desmayó. Mi señora no volvió a salir del salón."
       },
       {
         "id": "m07",
@@ -330,7 +337,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La incertidumbre aumenta la angustia."
+        "descripcion": "La incertidumbre aumenta la angustia.",
+        "efecto": "Vino alguien de la alcaldía con los papeles y las fechas. Malo o bueno, ya se sabe."
       },
       {
         "id": "m08",
@@ -338,7 +346,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Las reacciones son esperables en la fase aguda."
+        "descripcion": "Las reacciones son esperables en la fase aguda.",
+        "efecto": "A mi señora le pusieron un nombre de enfermedad. Desde eso la gente le habla pasito."
       }
     ]
   },
@@ -471,5 +480,46 @@
     "ocupacion": "Siembro arroz y yuca, y tenía mis vaquitas. Eso ha sido toda la vida.",
     "amistades": "En el albergue casi todos somos conocidos. Compadres de años.",
     "fe": "Mucha. Si no, ¿de qué se agarra uno?"
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejorcito. El río ya bajó, y uno con él. Mi señora comió dos veces ayer.",
+        "cambio": "Que otra vez pienso en qué sembrar. Eso es buena señal en un campesino.",
+        "entorno": "Entre todos cocinamos. Nadie se queda sin plato."
+      },
+      "igual": {
+        "como": "Ahí, como el agua empozada. Ni sube ni baja.",
+        "cambio": "Que ya no me despierto con el ruido. No todas las noches.",
+        "entorno": "La gente está cansada de estar junta. Hay roces."
+      },
+      "empeora": {
+        "como": "Mal. Mi señora no se levanta de la colchoneta, y a mí se me sube la tensión.",
+        "cambio": "Que ya no hablo del río. No quiero ni oírlo.",
+        "entorno": "Hay familias que se fueron sin despedirse. Nos estamos quedando solos."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Volvimos a la parcela con un techito. Sembramos plátano, que es agradecido.",
+        "cambio": "Miro el cielo y no se me aprieta el pecho siempre.",
+        "entorno": "La vereda hizo un plan por si el río vuelve. Cada quien sabe qué le toca."
+      },
+      "igual": {
+        "como": "Seguimos en la escuela. Dicen que el otro mes, y así llevan.",
+        "cambio": "Uno se acostumbra. No sé si eso es bueno.",
+        "entorno": "Los que quedamos nos tenemos confianza."
+      },
+      "empeora": {
+        "como": "A mi señora la tuvieron que hospitalizar. Yo no supe ver.",
+        "cambio": "Que me siento viejo. Antes no me sentía.",
+        "entorno": "Mis hijos quieren que venda lo que quedó y me vaya a la ciudad."
+      }
+    },
+    "final": {
+      "mejora": "La vereda volvió a sus parcelas con un comité de emergencias propio. Efraín y su esposa recogieron la primera cosecha de plátano.",
+      "igual": "Efraín y su esposa siguen esperando la reubicación. La comunidad se sostiene, aunque varias familias se fueron.",
+      "empeora": "Efraín se mudó a la ciudad con un hijo mientras su esposa se recupera. La vereda se dispersó antes de poder organizarse."
+    }
   }
 }

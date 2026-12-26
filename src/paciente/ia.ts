@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 import type { Caso } from '@/cases/schema';
-import type { SesionEstado } from '@/engine/types';
+import type { Idea, SesionEstado } from '@/engine/types';
+import { puntuarFormulacion } from '@/scoring/scoring';
 import { useAjustes } from '@/app/ajustes';
 import { esFiel } from './fidelidad';
+import { hablaDeSiMismo } from './interpretar';
 import { estadoAnimico } from './mood';
 import { intervencionDe, respuestaDe } from './respuesta';
 
@@ -55,7 +57,6 @@ export function historial(caso: Caso, sesion: SesionEstado, hasta = sesion.event
 export interface Contestacion {
   guion: string | null;
   dice: string;
-  gesto: string;
 }
 
 /**
@@ -84,6 +85,7 @@ export async function pedirRespuesta(
           [...sesion.preguntasHechas, ...Object.keys(sesion.riesgoRespuestas)].map((id) => [id, sesion.profundidad?.[id] ?? 1]),
         ),
         historial: antes,
+        ...(sesion.seguimiento ? { seguimiento: sesion.seguimiento } : {}),
       }),
     });
     if (!respuesta.ok) throw new Error(String(respuesta.status));
@@ -92,7 +94,6 @@ export async function pedirRespuesta(
     r = {
       guion: typeof x.guion === 'string' ? x.guion : null,
       dice: x.dice.trim().replace(/^[«"“]+|[»"”]+$/g, '').trim(),
-      gesto: typeof x.gesto === 'string' && x.gesto.length <= 90 ? x.gesto.trim() : '',
     };
   } catch {
     useIA.setState({ fallo: true });
@@ -102,6 +103,36 @@ export async function pedirRespuesta(
   // Si reconoció una parte del guion, sus palabras se revisan contra esa parte, no aquí.
   if (r.guion && !base) return r;
   return esFiel(caso, r.dice, { base, dichoAntes: dichoHasta(texto, antes) }) ? r : null;
+}
+
+/**
+ * Busca en la formulación las ideas que el estudiante dijo con otras palabras y que el
+ * diccionario de sinónimos no reconoció. Si no contesta, la nota sale solo con el diccionario.
+ */
+export async function reconocerFormulacion(caso: Caso, sesion: SesionEstado): Promise<Idea[] | null> {
+  if (!useAjustes.getState().ia) return null;
+  // Al retomar una sesión guardada en esta fase todavía no se ha preguntado si hay IA.
+  await useIA.getState().consultar();
+  if (!iaActiva()) return null;
+  const formulacion = puntuarFormulacion(sesion, caso).detalle.flatMap((d) => {
+    const texto = sesion.formulacion[d.categoria].trim().slice(0, 1200);
+    // Lo que suene a que habla de sí mismo no sale del equipo.
+    return texto && !hablaDeSiMismo(texto) && d.clavesFaltantes.length > 0 ? [{ categoria: d.categoria, texto, faltan: d.clavesFaltantes }] : [];
+  });
+  if (formulacion.length === 0) return null;
+  try {
+    const respuesta = await fetch(RUTA, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      signal: AbortSignal.timeout(ESPERA_MAX),
+      body: JSON.stringify({ caso: caso.id, formulacion }),
+    });
+    if (!respuesta.ok) return null;
+    const { ideas } = (await respuesta.json()) as { ideas?: Idea[] };
+    return Array.isArray(ideas) ? ideas : null;
+  } catch {
+    return null;
+  }
 }
 
 const dichoHasta = (texto: string, antes: Array<{ t: string }>) => `${texto} ${antes.map((h) => h.t).join(' ')}`;

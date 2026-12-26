@@ -256,7 +256,7 @@
       "reintegro laboral"
     ],
     "clavesPredisponentes": [
-      "lesion lumbar"
+      "lesión lumbar"
     ],
     "clavesPrecipitantes": [
       "incapacidad",
@@ -268,7 +268,7 @@
     ],
     "clavesProtectoras": [
       "esposa",
-      "companeros",
+      "compañeros",
       "hija"
     ]
   },
@@ -280,7 +280,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La recomendación médica es obligatoria."
+        "descripcion": "La recomendación médica es obligatoria.",
+        "efecto": "Los de seguridad y salud fueron a la bodega con la hoja del médico. Ahora sí la leyeron."
       },
       {
         "id": "m02",
@@ -288,7 +289,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Reduce el riesgo físico y el miedo."
+        "descripcion": "Reduce el riesgo físico y el miedo.",
+        "efecto": "Entré suave: inventario y escáner. Nada de más de diez kilos."
       },
       {
         "id": "m03",
@@ -296,7 +298,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Aclara expectativas y frena el trato despectivo."
+        "descripcion": "Aclara expectativas y frena el trato despectivo.",
+        "efecto": "Nos sentamos con el supervisor. Se le bajaron los humos cuando vio la recomendación firmada."
       },
       {
         "id": "m04",
@@ -304,7 +307,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Prevenir nuevas lesiones."
+        "descripcion": "Prevenir nuevas lesiones.",
+        "efecto": "Reportamos lo del montacargas. Mandaron uno alquilado mientras compran."
       },
       {
         "id": "m05",
@@ -312,7 +316,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Afrontamiento personal."
+        "descripcion": "Afrontamiento personal.",
+        "efecto": "Cuando me da miedo cargar, paro, respiro y pido ayuda. Antes me hacía el fuerte."
       },
       {
         "id": "m06",
@@ -320,7 +325,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Revisar cómo va el reintegro."
+        "descripcion": "Revisar cómo va el reintegro.",
+        "efecto": "Quedamos en revisar a las dos semanas. Me sirvió, porque a la primera casi tiro la toalla.",
+        "falta": "Nadie volvió a preguntar cómo iba. Me tocó arreglármelas en el turno."
       },
       {
         "id": "m07",
@@ -328,7 +335,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Ignora la restricción médica y expone su salud."
+        "descripcion": "Ignora la restricción médica y expone su salud.",
+        "efecto": "Cargué igual que todos, como me dijo. Al tercer día no me pude levantar."
       },
       {
         "id": "m08",
@@ -336,7 +344,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No resuelve el problema y no es tu competencia."
+        "descripcion": "No resuelve el problema y no es tu competencia.",
+        "efecto": "Pedí otra incapacidad y no me la dieron. Quedé como el que no quiere trabajar."
       }
     ]
   },
@@ -468,5 +477,46 @@
     "medicamentos": "Lo que me formuló el médico para el dolor. Ya casi no lo necesito.",
     "convive": "Con mi esposa y mi hija.",
     "estadoCivil": "Casado, hace cuatro años."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Bien. Completé la semana entera, los cinco turnos.",
+        "cambio": "La espalda molesta, pero ya no me asusta cada tirón.",
+        "entorno": "Los compañeros me pasan lo liviano sin que yo diga nada."
+      },
+      "igual": {
+        "como": "Ahí. Todavía no me dicen en qué puesto quedo.",
+        "cambio": "Duermo mejor. El dolor sigue igual.",
+        "entorno": "El supervisor no me saluda, pero ya no molesta."
+      },
+      "empeora": {
+        "como": "Mal. Me tienen en lo pesado otra vez y me duele todo.",
+        "cambio": "Que me levanto pensando en renunciar.",
+        "entorno": "El supervisor me dice «el enfermito» delante de todos."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Quedé fijo en despachos. Muevo papeles, no cajas. Quién lo diría.",
+        "cambio": "Cargué a mi hija en los hombros. Con cuidado, pero la cargué.",
+        "entorno": "El supervisor me pidió que le explicara a un nuevo cómo levantar."
+      },
+      "igual": {
+        "como": "Me rotan. Una semana bien y otra en lo mismo de antes.",
+        "cambio": "Ya sé decir «eso no lo puedo cargar».",
+        "entorno": "Mi esposa quiere que busque otra cosa."
+      },
+      "empeora": {
+        "como": "Me volví a lesionar. Estoy otra vez en incapacidad.",
+        "cambio": "Que ya no me creo capaz de volver.",
+        "entorno": "En la casa estamos apretados de plata. Eso pesa más que las cajas."
+      }
+    },
+    "final": {
+      "mejora": "Mauricio completó seis meses sin recaídas. La bodega tiene montacargas y un protocolo para quienes regresan de una incapacidad.",
+      "igual": "Mauricio sigue trabajando, con molestias. La empresa cumple las restricciones a medias.",
+      "empeora": "Mauricio tiene una segunda lesión, más seria que la primera. Un reintegro planeado la habría evitado."
+    }
   }
 }

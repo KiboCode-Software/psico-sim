@@ -254,22 +254,22 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "inatencion",
+      "inatención",
       "hiperactividad"
     ],
     "clavesPredisponentes": [
-      "inquieto desde el jardin"
+      "inquieto desde el jardín"
     ],
     "clavesPrecipitantes": [
-      "separacion"
+      "separación"
     ],
     "clavesMantenedores": [
-      "reganos",
+      "regaños",
       "burlas"
     ],
     "clavesProtectoras": [
       "abuela",
-      "futbol"
+      "fútbol"
     ]
   },
   "plan": {
@@ -280,7 +280,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Escalas o registros del aula para comparar contextos."
+        "descripcion": "Escalas o registros del aula para comparar contextos.",
+        "efecto": "(Madre) La profesora llenó unos registros. Resulta que en las mañanas se concentra mejor que en las tardes."
       },
       {
         "id": "m02",
@@ -288,7 +289,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Problemas auditivos o de sueño pueden parecer inatención."
+        "descripcion": "Problemas auditivos o de sueño pueden parecer inatención.",
+        "efecto": "(Madre) Pediatría le revisó el oído. Tenía un tapón en el derecho. ¡Y uno regañándolo por no hacer caso!"
       },
       {
         "id": "m03",
@@ -296,7 +298,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Ajustes razonables que ayudan aunque no haya diagnóstico."
+        "descripcion": "Ajustes razonables que ayudan aunque no haya diagnóstico.",
+        "efecto": "(Madre) Lo sentaron adelante y le parten las tareas en pedacitos. Ya termina algunas."
       },
       {
         "id": "m04",
@@ -304,7 +307,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Reduce el conflicto diario en casa."
+        "descripcion": "Reduce el conflicto diario en casa.",
+        "efecto": "(Madre) Tenemos horario en la nevera y puntos por cada paso. De dos horas de pelea pasamos a cuarenta minutos."
       },
       {
         "id": "m05",
@@ -312,7 +316,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La convivencia escolar es parte del caso."
+        "descripcion": "La convivencia escolar es parte del caso.",
+        "efecto": "(Madre) Orientación habló con el curso. Ya no le dicen «el loquito», por lo menos no delante de los profesores."
       },
       {
         "id": "m06",
@@ -320,7 +325,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Cambios de ánimo, aislamiento o frases de desesperanza."
+        "descripcion": "Cambios de ánimo, aislamiento o frases de desesperanza.",
+        "efecto": "(Madre) Estoy pendiente de sus frases. Dijo que nadie lo quería, y esta vez me senté a oírlo.",
+        "falta": "(Madre) No sabía en qué fijarme. La abuela lo encontró llorando debajo de la cama."
       },
       {
         "id": "m07",
@@ -328,7 +335,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "La prescripción no es competencia del psicólogo y requiere valoración."
+        "descripcion": "La prescripción no es competencia del psicólogo y requiere valoración.",
+        "efecto": "(Madre) Pregunté por el medicamento que usted dijo. La pediatra se molestó: que eso no se decide así."
       },
       {
         "id": "m08",
@@ -336,7 +344,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Una sola sesión no basta para un diagnóstico."
+        "descripcion": "Una sola sesión no basta para un diagnóstico.",
+        "efecto": "(Madre) En el colegio ya lo llaman «el niño con TDAH». Y nadie le ha hecho ninguna prueba."
       }
     ]
   },
@@ -466,5 +475,46 @@
     "inicio": "(Madre) Siempre ha sido inquieto. Pero este año es cuando más se quejan.",
     "medicamentos": "(Madre) No, ninguno.",
     "apoyo": "(Madre) Mi mamá. Por las tardes ella lo recoge."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "(Madre) Mejor. Hubo una semana entera sin notas de la profesora. Guardé el cuaderno de recuerdo.",
+        "cambio": "(Samuel) Terminé un dibujo. ¡Entero! ¿Quieres verlo?",
+        "entorno": "(Madre) El papá está siguiendo el mismo horario en su casa. Eso ayudó."
+      },
+      "igual": {
+        "como": "(Madre) Igual. Unos días termina y otros se para veinte veces.",
+        "cambio": "(Madre) Pide ayuda antes de botar el lápiz.",
+        "entorno": "(Madre) La profesora pone de su parte, pero son treinta y cinco niños."
+      },
+      "empeora": {
+        "como": "(Madre) Peor. Lo suspendieron un día por empujar a un niño.",
+        "cambio": "(Samuel) Ya no quiero jugar fútbol.",
+        "entorno": "(Madre) El papá dice que es culpa mía. Yo ya no sé."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "(Madre) Pasó todas las materias. Se sigue moviendo, pero ya sabe cuándo puede moverse.",
+        "cambio": "(Samuel) La profe me puso de ayudante. Yo reparto las guías, corriendo.",
+        "entorno": "(Madre) Lo invitaron a un cumpleaños. El primero del año."
+      },
+      "igual": {
+        "como": "(Madre) Avanza en la casa. En el colegio, según el profesor.",
+        "cambio": "(Madre) Ya no dice que es malo. Dice que es rápido.",
+        "entorno": "(Madre) Terminamos la evaluación el otro mes. Falta esperar."
+      },
+      "empeora": {
+        "como": "(Madre) Lo cambié de colegio. En el nuevo empezó igual.",
+        "cambio": "(Madre) Se volvió callado. Y él no es así.",
+        "entorno": "(Madre) Peleamos todas las tardes. Los dos terminamos llorando."
+      }
+    },
+    "final": {
+      "mejora": "Samuel terminó el año con ajustes en el aula y una evaluación completa. Es el goleador del curso y el encargado oficial de repartir las guías.",
+      "igual": "Samuel sigue en evaluación. En la casa hay menos peleas, y el colegio aplica los ajustes a ratos.",
+      "empeora": "Samuel va por su tercer colegio. Su mamá volvió a pedir una evaluación, esta vez sin aceptar etiquetas antes de tiempo."
+    }
   }
 }

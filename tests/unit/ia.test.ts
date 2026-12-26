@@ -1,9 +1,10 @@
-import { atender, estadoServicio, guiones, instrucciones, turno, type Peticion } from '../../api/_persona';
+import { atender, conVoz, estadoServicio, guiones, instrucciones, turno, voces, type Peticion } from '../../api/_persona';
 import { casoPorId, casos } from '@/cases';
 import { avanzarFase, hacerPregunta, sesionNueva } from '@/engine/engine';
 import { cantidades, esFiel } from '@/paciente/fidelidad';
 import { historial } from '@/paciente/ia';
 import { entender, turnoDeGuion } from '@/paciente/turno';
+import { proceso } from './ayuda';
 
 const lucia = casoPorId('lucia-ansiedad-01')!;
 const isabella = casoPorId('isabella-separacion-17')!;
@@ -36,12 +37,15 @@ describe('cada persona, para la IA', () => {
     expect(turno(lucia, peticion({ estado: { animo: 10, ansiedad: 90, confianza: 10 } }))).toContain('Desconfía');
     expect(turno(lucia, peticion({ estado: { animo: 80, ansiedad: 10, confianza: 90 } }))).toContain('Confía');
     expect(turno(lucia, peticion({ contado: { q01: 1, q02: 0 } }))).toContain('Contestó a medias: q02');
+    expect(instrucciones(lucia, true)).not.toContain(lucia.riesgo.preguntas[0].respuesta);
+    expect(instrucciones(lucia, true)).toContain(lucia.personalidad.caracter!.habla);
     expect(turno(lucia, peticion({ base: 'Duermo mal.' }))).toContain('LO QUE CONTESTA ESTA VEZ: «Duermo mal.»');
   });
 
-  it('nunca puede atribuir una pregunta inadecuada ni una ya hecha', () => {
+  it('nunca puede atribuir una pregunta inadecuada', () => {
     const g = guiones(lucia, peticion({ contado: { q01: 1 } }));
-    expect(g).not.toContain('q01');
+    // Lo ya contado sigue en la lista: si la IA lo señala y no está, el servicio rechaza la respuesta.
+    expect(g).toContain('q01');
     expect(g).toContain('r01');
     const s = sesionNueva(lucia);
     avanzarFase(s, lucia);
@@ -51,6 +55,22 @@ describe('cada persona, para la IA', () => {
     }
     expect(turnoDeGuion('r01', lucia, s)).toEqual({ tipo: 'riesgo', id: 'r01' });
     expect(turnoDeGuion('inventado', lucia, s)).toBeNull();
+    // Una pregunta no puede contarse como si el estudiante hubiera reflejado o pedido ampliar.
+    expect(guiones(lucia, peticion())).not.toContain('ampliar');
+    expect(guiones(lucia, peticion({ texto: 'Qué noche tan larga debió ser esa' }))).toContain('empatia');
+  });
+});
+
+describe('varias personas en la sala', () => {
+  it('sabe quiénes hablan en cada caso y conserva la marca de quien habla', () => {
+    expect(voces(lucia)).toEqual(['Lucía']);
+    expect(voces(isabella)).toEqual(['Isabella', 'Madre']);
+    expect(conVoz(isabella, 'Me cuesta dejarla.', 'Madre')).toBe('(Madre) Me cuesta dejarla.');
+    expect(conVoz(isabella, 'Se llama Pelusa.', 'Isabella')).toBe('Se llama Pelusa.');
+    // Con la respuesta ya decidida, habla quien hablaba en el caso.
+    expect(conVoz(isabella, 'Llora un rato.', 'Isabella', '(Madre) Llora un rato.')).toBe('(Madre) Llora un rato.');
+    expect(instrucciones(lucia)).not.toContain('"quien"');
+    expect(instrucciones(isabella)).toContain('"quien"');
   });
 });
 
@@ -58,6 +78,11 @@ describe('lo que redacta la IA se revisa antes de decirse', () => {
   const base = 'Cambié de empresa hace cuatro meses. El cargo es más exigente.';
   const guiada = (dice: string) => esFiel(lucia, dice, { base, dichoAntes: '' });
   const libre = (dice: string, caso = lucia) => esFiel(caso, dice, { dichoAntes: '' });
+
+  it('no deja que el paciente hable como quien atiende ni que se delate', () => {
+    for (const x of ['Entiendo, señor. Sé que ahora se siente muy pesado todo esto.', 'Cuénteme más de eso.', 'Soy una inteligencia artificial.']) expect(libre(x)).toBe(false);
+    for (const x of ['No sé cómo me siento.', 'Mi mamá entiende que me sienta así.', 'Gracias por escucharme.']) expect(libre(x)).toBe(true);
+  });
 
   it('acepta otras palabras con los mismos hechos', () => {
     expect(guiada('Es que... hace cuatro meses cambié de empresa, y este cargo me exige mucho más.')).toBe(true);
@@ -101,7 +126,7 @@ describe('función de servidor', () => {
   it('dice a quién se envía lo escrito, sin mostrar la clave', async () => {
     expect(await estadoServicio({}).json()).toEqual({ servicio: null });
     const texto = await estadoServicio(servicio).text();
-    expect(texto).toContain('xAI');
+    expect(texto).toContain('Groq');
     expect(texto).not.toContain('secreta');
   });
 
@@ -116,11 +141,71 @@ describe('función de servidor', () => {
   });
 
   it('devuelve lo que dice la persona, y un error si el servicio falla', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: '{"guion":null,"dice":"Milo.","gesto":"Sonríe."}' } }] }))));
-    expect(await (await atender(pedir(peticion()), servicio, leer)).json()).toEqual({ guion: null, dice: 'Milo.', gesto: 'Sonríe.' });
+    const red = vi.fn(async (_url: string, _x: RequestInit) => new Response(JSON.stringify({ choices: [{ message: { content: '{"guion":"ninguno","dice":"Milo."}' } }] })));
+    vi.stubGlobal('fetch', red);
+    expect(await (await atender(pedir(peticion()), servicio, leer)).json()).toEqual({ guion: null, dice: 'Milo.' });
+    const [url, x] = red.mock.calls[0];
+    expect(url).toBe('https://api.groq.com/openai/v1/chat/completions');
+    expect(JSON.parse(x.body as string)).toMatchObject({ model: 'openai/gpt-oss-120b', reasoning_effort: 'low', include_reasoning: false });
+    // Un consejo que solo reconoce la IA no cuenta como empatía ni como error.
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: '{"guion":"consejo","dice":"No sé."}' } }] }))));
+    expect(await (await atender(pedir(peticion({ texto: 'Distráigase' })), servicio, leer)).json()).toMatchObject({ guion: null });
+    vi.stubGlobal('fetch', red);
+    // Otro modelo no recibe opciones que no entiende.
+    await atender(pedir(peticion()), { ...servicio, modelo: 'otro' }, leer);
+    expect(JSON.parse(red.mock.calls[1][1].body as string)).not.toHaveProperty('reasoning_effort');
+    // Con el límite por minuto agotado, espera lo que pide el servicio y reintenta una sola vez.
+    const lleno = vi.fn(async () => new Response('', { status: 429, headers: { 'retry-after': '0.01' } }));
     vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubGlobal('fetch', lleno);
+    expect((await atender(pedir(peticion()), servicio, leer)).status).toBe(502);
+    expect(lleno).toHaveBeenCalledTimes(2);
+    const agotado = vi.fn(async () => new Response('', { status: 429, headers: { 'retry-after': '864' } }));
+    vi.stubGlobal('fetch', agotado);
+    expect((await atender(pedir(peticion()), servicio, leer)).status).toBe(502);
+    expect(agotado).toHaveBeenCalledTimes(1);
     vi.stubGlobal('fetch', vi.fn(async () => new Response('no', { status: 401 })));
     expect((await atender(pedir(peticion()), servicio, leer)).status).toBe(502);
+  });
+});
+
+describe('formulación y seguimiento en el servidor', () => {
+  const leer = async (id: string) => casoPorId(id) ?? null;
+  const pedir = (cuerpo: unknown) =>
+    atender(new Request('https://sitio.test/api/paciente', { method: 'POST', headers: { host: 'sitio.test', origin: 'https://sitio.test' }, body: JSON.stringify(cuerpo) }), { clave: 'secreta' }, leer);
+  const contesta = (contenido: unknown) => {
+    const red = vi.fn(async (_url: string, _x: RequestInit) => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(contenido) } }] })));
+    vi.stubGlobal('fetch', red);
+    return red;
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('volver sobre algo ya contado vale por lo que acaba de decir', async () => {
+    contesta({ guion: 'q01', dice: 'Peor los domingos.' });
+    expect(await (await pedir(peticion({ contado: { q01: 1 } }))).json()).toEqual({ guion: null, dice: 'Peor los domingos.' });
+    contesta({ guion: 'q01', dice: 'No duermo.' });
+    expect(await (await pedir(peticion({ contado: {} }))).json()).toMatchObject({ guion: 'q01' });
+  });
+
+  it('busca solo ideas del caso y devuelve dónde están escritas', async () => {
+    const red = contesta({ ideas: [{ numero: 1, cita: 'corazón roto' }, { numero: 9, cita: 'nada' }] });
+    const cuerpo = { caso: 'mateo-autolesion-10', formulacion: [{ categoria: 'precipitantes', texto: 'Quedó con el corazón roto', faltan: ['ruptura', 'una idea inventada'] }] };
+    expect(await (await pedir(cuerpo)).json()).toEqual({ ideas: [{ categoria: 'precipitantes', clave: 'ruptura', cita: 'corazón roto' }] });
+    expect(red.mock.calls[0][1].body).not.toContain('una idea inventada');
+    expect((await pedir({ ...cuerpo, formulacion: [] })).status).toBe(400);
+    expect(await (await pedir({ ...cuerpo, formulacion: [{ ...cuerpo.formulacion[0], faltan: ['otra'] }] })).json()).toEqual({ ideas: [] });
+  });
+
+  it('en un control, la persona sabe lo que pasó desde la sesión anterior', async () => {
+    const red = contesta({ guion: 'ninguno', dice: 'Mejor.' });
+    const [, s] = proceso(lucia.id, ['mal', 'regular']);
+    expect((await pedir(peticion({ seguimiento: s.seguimiento }))).status).toBe(200);
+    const sistema = JSON.parse(red.mock.calls[0][1].body as string).messages[0].content as string;
+    expect(sistema).toContain('Es la sesión 2');
+    expect(sistema).toContain('usted me recetó');
+    // Lo que contó la primera vez sigue siendo parte de su historia.
+    expect(sistema).toContain(lucia.entrevista[0].respuesta);
+    expect((await pedir(peticion({ seguimiento: { ...s.seguimiento!, rumbo: 'otro' as never } }))).status).toBe(400);
   });
 });
 

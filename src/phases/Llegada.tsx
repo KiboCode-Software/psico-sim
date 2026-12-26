@@ -11,8 +11,13 @@ import { conversar, decirEnEscena, useConversacion } from '@/paciente/conversaci
 import { dudaDelLimite, encuadreDicho, frasesEncuadre, motivoCita } from '@/paciente/encuadre';
 import { hablaDeSiMismo } from '@/paciente/interpretar';
 import { entender } from '@/paciente/turno';
+import { Reencuentro } from './Reencuentro';
 
-export function Llegada({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
+export function Llegada(props: { caso: Caso; sesion: SesionEstado }) {
+  return props.sesion.seguimiento ? <Reencuentro {...props} /> : <PrimeraVez {...props} />;
+}
+
+function PrimeraVez({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
   const avanzar = useStore((s) => s.avanzar);
   const decirEncuadre = useStore((s) => s.decirEncuadre);
   const escuchar = useStore((s) => s.escuchar);

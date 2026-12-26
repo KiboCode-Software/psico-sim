@@ -2,6 +2,7 @@ import { useStore } from '@/app/store';
 import type { Caso } from '@/cases/schema';
 import type { SesionEstado, FormulacionEstudiante } from '@/engine/types';
 import { t } from '@/i18n';
+import { reconocerFormulacion } from '@/paciente/ia';
 
 const CAMPOS: Array<keyof FormulacionEstudiante> = [
   'problema',
@@ -14,12 +15,22 @@ const CAMPOS: Array<keyof FormulacionEstudiante> = [
 export function Formulacion({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
   const actualizar = useStore((s) => s.actualizarFormulacion);
   const avanzar = useStore((s) => s.avanzar);
+  const reconocerIdeas = useStore((s) => s.reconocerIdeas);
+
+  const continuar = () => {
+    if (!avanzar().ok) return;
+    // Llega mientras el estudiante arma el plan; la nota se calcula después.
+    void reconocerFormulacion(caso, sesion).then((ideas) => {
+      if (ideas?.length) reconocerIdeas(sesion.sesionId, [...(sesion.ideas ?? []), ...ideas]);
+    });
+  };
 
   return (
     <section className="card">
       <h2>{t.formulacion.titulo}</h2>
       <p className="muted">
-        {t.formulacion.momento.replace('{nombre}', caso.paciente.nombre)} {t.formulacion.intro}
+        {t.formulacion.momento.replace('{nombre}', caso.paciente.nombre)}{' '}
+        {sesion.seguimiento ? t.proceso.formulacionIntro : t.formulacion.intro}
       </p>
 
       {CAMPOS.map((campo) => (
@@ -38,7 +49,7 @@ export function Formulacion({ caso, sesion }: { caso: Caso; sesion: SesionEstado
       ))}
 
       <div className="btn-row">
-        <button className="btn primary" onClick={() => avanzar()}>
+        <button className="btn primary" onClick={continuar}>
           {t.formulacion.continuar}
         </button>
       </div>

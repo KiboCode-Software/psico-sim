@@ -254,24 +254,24 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "agotamiento",
-      "ideacion pasiva"
+      "ideación pasiva"
     ],
     "clavesPredisponentes": [
-      "separacion de su familia"
+      "separación de su familia"
     ],
     "clavesPrecipitantes": [
-      "migracion",
+      "migración",
       "abandono de la pareja"
     ],
     "clavesMantenedores": [
       "aislamiento",
-      "necesidades basicas",
-      "discriminacion"
+      "necesidades básicas",
+      "discriminación"
     ],
     "clavesProtectoras": [
       "hijos",
       "vecina",
-      "mama"
+      "mamá"
     ]
   },
   "plan": {
@@ -282,7 +282,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio."
+        "descripcion": "Riesgo medio.",
+        "efecto": "Usted me llamó cada semana, como dijo. Una se acostumbra a que no llamen.",
+        "falta": "No quedamos en cuándo hablábamos. Yo no iba a llamar a molestar."
       },
       {
         "id": "m02",
@@ -290,7 +292,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Ideación frecuente requiere atención."
+        "descripcion": "Ideación frecuente requiere atención.",
+        "efecto": "Tengo mi cita con una psicóloga. Es solo para mí. Eso no lo tenía.",
+        "falta": "No tengo con quién hablar de esto. Se me junta todo en la noche."
       },
       {
         "id": "m03",
@@ -298,7 +302,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Necesidad urgente de su hijo."
+        "descripcion": "Necesidad urgente de su hijo.",
+        "efecto": "Ya afiliaron al niño. Le dieron el inhalador y el control. Dormí esa noche, chama no... dormí."
       },
       {
         "id": "m04",
@@ -306,7 +311,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Alimentación, empleo y orientación jurídica."
+        "descripcion": "Alimentación, empleo y orientación jurídica.",
+        "efecto": "Me conectaron con una organización. Me ayudan con el mercado y con los papeles, sin humillarla a una."
       },
       {
         "id": "m05",
@@ -314,7 +320,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Construir red en la ciudad."
+        "descripcion": "Construir red en la ciudad.",
+        "efecto": "Fui al grupo de mujeres. Llevé arepas y me pidieron la receta."
       },
       {
         "id": "m06",
@@ -322,7 +329,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "No es tu función y rompe la confianza; tiene trámite en curso."
+        "descripcion": "No es tu función y rompe la confianza; tiene trámite en curso.",
+        "efecto": "Usted me reportó. Me escondí cuatro días con los niños. No le vuelvo a contar nada a nadie."
       },
       {
         "id": "m07",
@@ -330,7 +338,8 @@
         "coste": 5,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Desconoce las causas de su malestar."
+        "descripcion": "Desconoce las causas de su malestar.",
+        "efecto": "Hicimos los ejercicios de relajación. Pero con la nevera vacía no se relaja nadie."
       },
       {
         "id": "m08",
@@ -338,7 +347,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Su malestar tiene causas reales."
+        "descripcion": "Su malestar tiene causas reales.",
+        "efecto": "Que me dijera que lo que vivo es duro, y que no es que yo sea débil, me hizo bien."
       }
     ]
   },
@@ -471,5 +481,47 @@
     "convive": "En un cuarto arrendado, los tres.",
     "tieneHijos": "Dos varones. El mayor tiene nueve y el menor, cinco.",
     "amistades": "Aquí, solo la vecina. Uno no tiene tiempo ni de hacer amigos."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor, gracias. Los niños comieron tres veces todos los días de esta semana.",
+        "cambio": "Canté lavando la ropa. Mi hija se me quedó mirando.",
+        "entorno": "La vecina me cuida a los niños dos tardes. Yo le hago el almuerzo."
+      },
+      "igual": {
+        "como": "Ahí, resolviendo. Un día se vende y otro no.",
+        "cambio": "Que lloro menos delante de los niños.",
+        "entorno": "La vecina sigue pendiente. Los demás, usted sabe cómo miran."
+      },
+      "empeora": {
+        "como": "Mal. Nos sacaron de la pieza. Estamos donde una conocida, por unos días.",
+        "cambio": "Que ya no le contesto a mi mamá los domingos. ¿Qué le digo?",
+        "entorno": "Al niño le dijeron en el colegio que se devuelva para su país."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Tengo el permiso y un trabajo en una panadería. Con contrato, para que lo sepa.",
+        "cambio": "Hice planes para diciembre. Hacía mucho que no pensaba tan lejos.",
+        "entorno": "En el grupo me pusieron a organizar la olla de los viernes."
+      },
+      "igual": {
+        "como": "Los papeles van andando. El trabajo, por días.",
+        "cambio": "Que pido ayuda sin sentir que mendigo.",
+        "entorno": "Tengo a la vecina y a dos del grupo."
+      },
+      "empeora": {
+        "como": "El niño estuvo hospitalizado por el asma. No teníamos el inhalador.",
+        "cambio": "Que estoy cansada de estar cansada.",
+        "entorno": "No conozco a nadie nuevo. Trabajo y duermo."
+      }
+    },
+    "final": {
+      "mejora": "Yorbelis trabaja con contrato y coordina la olla de los viernes. Su mamá vino a visitarla en diciembre.",
+      "igual": "Yorbelis tiene los papeles en trámite y trabajo por días. Sigue en atención psicológica y ya no está a solas.",
+      "empeora": "Yorbelis fue atendida en urgencias por ideas de muerte. Está a salvo. Una vecina cuidó a los niños esa noche y avisó a tiempo."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

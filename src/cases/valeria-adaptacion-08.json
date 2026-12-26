@@ -252,7 +252,7 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "adaptacion",
+      "adaptación",
       "tristeza"
     ],
     "clavesPredisponentes": [
@@ -267,7 +267,7 @@
       "miedo a perder la beca"
     ],
     "clavesProtectoras": [
-      "mama",
+      "mamá",
       "coro",
       "beca"
     ]
@@ -280,7 +280,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Reduce la sensación de estar fallando."
+        "descripcion": "Reduce la sensación de estar fallando.",
+        "efecto": "Oír que a muchos les pasa me quitó la vergüenza. Yo pensaba que era la única."
       },
       {
         "id": "m02",
@@ -288,7 +289,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Construir red en la ciudad nueva."
+        "descripcion": "Construir red en la ciudad nueva.",
+        "efecto": "Fui al coro. Hay una muchacha de Quibdó. Cantamos una que me sabía de la casa."
       },
       {
         "id": "m03",
@@ -296,7 +298,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Atiende el estresor académico concreto."
+        "descripcion": "Atiende el estresor académico concreto.",
+        "efecto": "Entré a la monitoría de biología. Y en la oficina me explicaron que un parcial no me quita la beca."
       },
       {
         "id": "m04",
@@ -304,7 +307,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Estructura y cuidado del descanso."
+        "descripcion": "Estructura y cuidado del descanso.",
+        "efecto": "Llamo a mi mamá a las ocho y después apago el celular. Lloro menos si no hablo tan tarde."
       },
       {
         "id": "m05",
@@ -312,7 +316,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "La presentación corresponde a dificultades de adaptación."
+        "descripcion": "La presentación corresponde a dificultades de adaptación.",
+        "efecto": "Me dijo que tenía depresión mayor. Se lo conté a mi mamá y casi se viene por mí."
       },
       {
         "id": "m06",
@@ -320,7 +325,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Si el ánimo empeora, debe volver antes."
+        "descripcion": "Si el ánimo empeora, debe volver antes.",
+        "efecto": "Saber que volvía en dos semanas me ayudó a esperar. Fui contando los días.",
+        "falta": "No quedamos en si volvía. Pensé que ya no había nada más que hacer."
       },
       {
         "id": "m07",
@@ -328,7 +335,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Desconoce su meta y la deja sin apoyo."
+        "descripcion": "Desconoce su meta y la deja sin apoyo.",
+        "efecto": "Empaqué, como me dijo. Llegué al terminal y no pude subirme al bus. Tampoco sé quedarme."
       },
       {
         "id": "m08",
@@ -336,7 +344,8 @@
         "coste": 15,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No responde al motivo de consulta."
+        "descripcion": "No responde al motivo de consulta.",
+        "efecto": "Contesté muchísimas preguntas. No me preguntaron por mi casa."
       }
     ]
   },
@@ -468,5 +477,47 @@
     "tieneHijos": "No, no.",
     "amistades": "Aquí, ninguna todavía. Las mías se quedaron en el pueblo.",
     "dinero": "Con la beca y lo que me manda mi mamá. Alcanza justo."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor. Lloré una noche esta semana. Una sola.",
+        "cambio": "Me aprendí el camino a la biblioteca sin mirar el mapa.",
+        "entorno": "Almuerzo con dos compañeras. No hablo mucho, pero me guardan el puesto."
+      },
+      "igual": {
+        "como": "Igual. En la semana me distraigo, y el domingo se me viene todo.",
+        "cambio": "Que ya no me pierdo en los buses.",
+        "entorno": "En la pieza no hablo con nadie. La señora es seria."
+      },
+      "empeora": {
+        "como": "Mal. Falté a tres clases. No me podía levantar.",
+        "cambio": "Que ya no llamo a mi casa, para que no me oigan la voz.",
+        "entorno": "Mis compañeras dejaron de escribirme. Yo no contestaba."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Pasé el semestre. Biología, con las justas, pero pasé.",
+        "cambio": "Fui a mi pueblo de vacaciones y me hizo falta mi cuarto de aquí.",
+        "entorno": "Cantamos en la semana cultural. Mi mamá me vio por videollamada."
+      },
+      "igual": {
+        "como": "Pasé cuatro materias de seis. No sé qué va a pasar con la beca.",
+        "cambio": "Extraño, pero ya no todo el tiempo.",
+        "entorno": "Tengo una amiga. Con una alcanza, creo."
+      },
+      "empeora": {
+        "como": "Me retiré. Estoy esperando que mi papá mande lo del pasaje.",
+        "cambio": "Que me da pena volver al pueblo así.",
+        "entorno": "No le he dicho a nadie en la universidad. Tampoco preguntaron."
+      }
+    },
+    "final": {
+      "mejora": "Valeria va en segundo semestre y es monitora de quienes llegan de otros municipios. Los domingos cocina con dos compañeras.",
+      "igual": "Valeria sigue estudiando con un plan para recuperar materias. La nostalgia va y viene.",
+      "empeora": "Valeria volvió a su pueblo a mitad de semestre. La universidad le guardó el cupo; falta que alguien la acompañe a volver."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

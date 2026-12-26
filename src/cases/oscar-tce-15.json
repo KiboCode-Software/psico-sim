@@ -254,7 +254,7 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "trauma craneoencefalico",
+      "trauma craneoencefálico",
       "cambios de conducta"
     ],
     "clavesPredisponentes": [
@@ -262,11 +262,11 @@
     ],
     "clavesPrecipitantes": [
       "accidente",
-      "uci"
+      "UCI"
     ],
     "clavesMantenedores": [
       "alcohol",
-      "sin rehabilitacion",
+      "sin rehabilitación",
       "poca conciencia"
     ],
     "clavesProtectoras": [
@@ -282,7 +282,8 @@
         "coste": 15,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Base para la rehabilitación."
+        "descripcion": "Base para la rehabilitación.",
+        "efecto": "(Óscar) Me hicieron esas pruebas tres mañanas. Hay cosas que no me salieron. No lo sabía."
       },
       {
         "id": "m02",
@@ -290,7 +291,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Nunca recibió terapias tras la UCI."
+        "descripcion": "Nunca recibió terapias tras la UCI.",
+        "efecto": "(Esposa) Ya empezó la rehabilitación. Va dos veces por semana, protestando, pero va."
       },
       {
         "id": "m03",
@@ -298,7 +300,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La conducta no es \"mala voluntad\"."
+        "descripcion": "La conducta no es \"mala voluntad\".",
+        "efecto": "(Esposa) Entender que es la lesión y no mala voluntad me cambió la forma de contestarle."
       },
       {
         "id": "m04",
@@ -306,7 +309,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "La moto es un riesgo para él y para otros."
+        "descripcion": "La moto es un riesgo para él y para otros.",
+        "efecto": "(Óscar) Vendí la idea de volver a la moto. Me dolió más que el golpe."
       },
       {
         "id": "m05",
@@ -314,7 +318,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Protección de la familia."
+        "descripcion": "Protección de la familia.",
+        "efecto": "(Esposa) Tenemos el plan: cuando sube la voz, los niños y yo nos vamos donde mi hermana. Lo usé una vez y funcionó.",
+        "falta": "(Esposa) No supe qué hacer cuando empezó a gritar. Me encerré con los niños en el baño."
       },
       {
         "id": "m06",
@@ -322,7 +328,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "El alcohol empeora la impulsividad."
+        "descripcion": "El alcohol empeora la impulsividad.",
+        "efecto": "(Óscar) Llevo días sin tomar. No me gusta, pero me despierto menos bravo.",
+        "falta": "(Esposa) Siguió tomando. Con dos cervezas ya es otro."
       },
       {
         "id": "m07",
@@ -330,7 +338,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Ignora un riesgo de violencia en casa."
+        "descripcion": "Ignora un riesgo de violencia en casa.",
+        "efecto": "(Esposa) Aguanté, como me dijeron. El martes rompió la puerta del cuarto de los niños."
       },
       {
         "id": "m08",
@@ -338,7 +347,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Hay una lesión cerebral con efectos directos en la conducta."
+        "descripcion": "Hay una lesión cerebral con efectos directos en la conducta.",
+        "efecto": "(Esposa) Le trataron una depresión y nada más. Los gritos y los olvidos siguen igual."
       }
     ]
   },
@@ -471,5 +481,47 @@
     "estadoCivil": "(Óscar) Casado, hace quince años.",
     "fe": "(Esposa) Yo rezo por los dos.",
     "apoyo": "(Esposa) Mi mamá, con los niños. De resto, todo me toca a mí."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "(Esposa) Mejor. Esta semana gritó una vez, y después pidió perdón. Eso no pasaba.",
+        "cambio": "(Óscar) Anoto las cosas en el celular. No se me olvidó recoger a los niños.",
+        "entorno": "(Esposa) Los niños volvieron a hacer tareas en la mesa con él."
+      },
+      "igual": {
+        "como": "(Óscar) Igual. Ella dice que no, pero yo me veo bien. (Esposa) Hay días buenos. Hay otros.",
+        "cambio": "(Esposa) Se da cuenta cuando ya gritó. Antes ni eso.",
+        "entorno": "(Esposa) La gente no vuelve de visita. Yo entiendo."
+      },
+      "empeora": {
+        "como": "(Esposa) Peor. Los niños le tienen miedo. Yo también.",
+        "cambio": "(Óscar) Que todos me hablan como si fuera una bomba.",
+        "entorno": "(Esposa) Mi hermana quiere que me vaya con los niños."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "(Óscar) Trabajo medio tiempo en la bodega de la mensajería. Sin moto. Llego, marco y tengo mi lista.",
+        "cambio": "(Esposa) Se salió al patio cuando sintió que se iba a enojar. Solo. Nadie le dijo.",
+        "entorno": "(Esposa) Volvimos a comer los cuatro sin medir las palabras."
+      },
+      "igual": {
+        "como": "(Esposa) La rehabilitación ayuda, pero faltó a varias. Dice que no la necesita.",
+        "cambio": "(Óscar) Acepto que se me olvidan cosas. Algunas.",
+        "entorno": "(Esposa) Yo estoy cansada. Eso también es verdad."
+      },
+      "empeora": {
+        "como": "(Esposa) Me fui con los niños. Él está donde la mamá.",
+        "cambio": "(Óscar) Que la casa está callada.",
+        "entorno": "(Óscar) Los veo los domingos. No saben qué decirme."
+      }
+    },
+    "final": {
+      "mejora": "Óscar completó la rehabilitación y trabaja con apoyos. La familia usa el plan de seguridad cada vez menos y sabe que lo tiene.",
+      "igual": "Óscar avanza con altibajos. Su esposa entró a un grupo de cuidadores y dejó de cargar con todo a solas.",
+      "empeora": "La familia se separó después de un episodio de violencia. Nadie resultó herido de gravedad. La rehabilitación y las medidas de protección empezaron después, no antes."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

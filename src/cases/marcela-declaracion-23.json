@@ -259,7 +259,7 @@
       "primera vez en un juzgado"
     ],
     "clavesPrecipitantes": [
-      "citacion a declarar"
+      "citación a declarar"
     ],
     "clavesMantenedores": [
       "miedo a verlo",
@@ -267,7 +267,7 @@
     ],
     "clavesProtectoras": [
       "esposo",
-      "mama",
+      "mamá",
       "fe"
     ]
   },
@@ -279,7 +279,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Protege la validez de su testimonio."
+        "descripcion": "Protege la validez de su testimonio.",
+        "efecto": "Me gustó que me aclarara que usted no se mete en lo que yo digo. Así nadie puede decir que me aprendí un cuento.",
+        "falta": "Yo creí que usted me iba a decir qué declarar. Llegué esperando eso y me confundí más."
       },
       {
         "id": "m02",
@@ -287,7 +289,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Lo desconocido aumenta la ansiedad."
+        "descripcion": "Lo desconocido aumenta la ansiedad.",
+        "efecto": "Saber dónde se sienta cada quien me quitó un pesito. Ya no me lo imagino como en las películas."
       },
       {
         "id": "m03",
@@ -295,7 +298,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Manejo de la ansiedad en el momento."
+        "descripcion": "Manejo de la ansiedad en el momento.",
+        "efecto": "Hago la respiración con los pies en el piso, tres veces al díita. Me salió hasta en el bus."
       },
       {
         "id": "m04",
@@ -303,7 +307,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Por su seguridad y tranquilidad."
+        "descripcion": "Por su seguridad y tranquilidad.",
+        "efecto": "La Fiscalía dijo que no lo voy a tener al frente. Bendito sea Dios."
       },
       {
         "id": "m05",
@@ -311,7 +316,8 @@
         "coste": 10,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Contamina el testimonio."
+        "descripcion": "Contamina el testimonio.",
+        "efecto": "Ensayamos tanto lo que iba a decir que el abogado de él me preguntó quién me lo había enseñado. Me quedé muda."
       },
       {
         "id": "m06",
@@ -319,7 +325,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Apoyo concreto."
+        "descripcion": "Apoyo concreto.",
+        "efecto": "Mi esposo pide el día y me acompaña. Ya sabemos en qué bus nos vamos."
       },
       {
         "id": "m07",
@@ -327,7 +334,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Tiene obligaciones y derechos en el proceso; se le apoya para asistir."
+        "descripcion": "Tiene obligaciones y derechos en el proceso; se le apoya para asistir.",
+        "efecto": "No fui, como usted me dijo. Ahora me llegó un papel del juzgado y no entiendo si hice algo malo."
       },
       {
         "id": "m08",
@@ -335,7 +343,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Cierre y seguimiento."
+        "descripcion": "Cierre y seguimiento.",
+        "efecto": "Saber que nos vemos después de la audiencia me tranquiliza. No termina uno solito."
       }
     ]
   },
@@ -469,5 +478,46 @@
     "convive": "Con mi esposo y mi niña.",
     "infancia": "Bien. Mi mamá nos sacó adelante a los tres.",
     "fe": "Sí, mucha. Rezo todas las noches."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Más tranquilita. Todavía me tiembla la mano, pero ya duermo.",
+        "cambio": "Pasé por la calle del robo. Rapidito, pero pasé.",
+        "entorno": "Mi niña me hizo un dibujo para que lo lleve en el bolsillo."
+      },
+      "igual": {
+        "como": "Con los nervios igualitos. Falta poquito y no sé si estoy lista.",
+        "cambio": "Que ya puedo decir «audiencia» sin ponerme fría.",
+        "entorno": "Mi esposo me dice que me calme. Como si uno pudiera."
+      },
+      "empeora": {
+        "como": "Ay, no. Me dan mareos cada vez que suena el teléfono.",
+        "cambio": "Que me cambié de camino, de bus y hasta de tienda.",
+        "entorno": "Discutí con mi esposo. Dice que mejor deje así."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Ya declaré. Me tembló la voz, pero dije lo que pasó, con mis palabras.",
+        "cambio": "Volví a cerrar yo solita el almacén. Con la oración, pero solita.",
+        "entorno": "Mi mamá dice que volví a cantar en la cocina."
+      },
+      "igual": {
+        "como": "Aplazaron la audiencia para el otro mes. Otra vez a esperar.",
+        "cambio": "Que ya no me sorprende el susto. Lo reconozco.",
+        "entorno": "Todos en la casa andan pendientes de mí."
+      },
+      "empeora": {
+        "como": "Fui y no pude hablar. Me sacaron llorando.",
+        "cambio": "Que siento que fue mi culpa que no sirviera.",
+        "entorno": "Mi esposo no toca el tema. Yo tampoco."
+      }
+    },
+    "final": {
+      "mejora": "El proceso siguió con la declaración de Marcela. Ella volvió a su ruta de siempre y acompañó a una compañera que también tuvo que declarar.",
+      "igual": "Marcela declaró meses después, con los nervios de siempre y con su esposo en la puerta. El miedo ha ido bajando.",
+      "empeora": "La declaración de Marcela perdió valor en el proceso. Está recibiendo apoyo para entender que eso no fue culpa suya."
+    }
   }
 }

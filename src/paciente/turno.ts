@@ -50,6 +50,15 @@ function deCajon(texto: string, caso: Caso, sesion: SesionEstado): { id: string;
   return null;
 }
 
+/** Maneras de preguntar por lo que pasó entre una sesión y la siguiente. */
+const DE_CONTROL: Array<[RegExp, string]> = [
+  [/(se|te) (siente|sientes|ha sentido|has sentido)\b.*\b(aqui|conmigo|viniendo|consultas?|sesion(es)?|terapia|este espacio)\b|como (le|te) (parece|ha parecido) (venir|la terapia|esto)/, 'sg-vinculo'],
+  [/lo que (le |te |nos )?(acordamos|quedamos|hablamos|propuse|dije|recomende|deje|pedi|habiamos)|en que quedamos|los (acuerdos|ejercicios|compromisos)|\b(pudo|pudiste|pudieron|logro|lograste|alcanzo a|alcanzaste a) (hacer|poner|cumplir|practicar|intentar|probar|aplicar|seguir|llamar)/, 'sg-plan'],
+  [/(ha|has|han) (notado|visto|sentido) (algo|algun|alguna|cambios?|diferencias?|mejoria)|que (cambios|avances)|\balgun(a)? (cambio|avance|mejoria|diferencia)|algo (distinto|diferente|nuevo)|que ha (mejorado|sido diferente|cambiado)\W*$/, 'sg-cambio'],
+  [/como (estan?|van?|siguen?|andan?|le va|te va|se ha portado|se han portado)\b.*\b(familia|casa|hogar|pareja|espos[oa]|novi[oa]|mama|papa|papas|amig[oa]s?|hij[oa]s?|companer[oa]s|gente)\b|^\W*(y )?(la |su |tu )(familia|casa|pareja)\W*$/, 'sg-entorno'],
+  [/como (le|te|les) (ha ido|han ido|fue|va)( (estos|estas|esta|en|desde|todo|ultimamente)\b.*)?\W*$|como (ha|has|han) (estado|seguido|venido|visto|pasado)|como (sigue|sigues|siguen|va|vas|van)( todo| las cosas| usted| tu)?\W*$|que ha pasado (desde|en est)/, 'sg-como'],
+];
+
 const preguntadoTema = (s: SesionEstado, id: string) => s.eventos.some((e) => e.tipo === 'tema' && e.id === id);
 
 /**
@@ -88,6 +97,11 @@ export function entender(texto: string, caso: Caso, sesion: SesionEstado): Turno
   if (preguntaPorRiesgo(pregunta) || sesion.fase === 'riesgo') {
     const q = deRiesgo();
     if (q) return alRiesgo(q);
+  }
+
+  if (sesion.seguimiento) {
+    const id = DE_CONTROL.find(([patron]) => patron.test(sinTildes(pregunta)))?.[1];
+    if (id) return { tipo: sesion.preguntasHechas.includes(id) ? 'repite' : 'pregunta', id, ...con };
   }
 
   const cajon = deCajon(pregunta, caso, sesion);

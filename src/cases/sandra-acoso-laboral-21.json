@@ -254,13 +254,13 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "acoso laboral",
-      "ideacion pasiva"
+      "ideación pasiva"
     ],
     "clavesPredisponentes": [
       "cabeza de hogar"
     ],
     "clavesPrecipitantes": [
-      "se nego a firmar",
+      "se negó a firmar",
       "retiro de funciones"
     ],
     "clavesMantenedores": [
@@ -270,7 +270,7 @@
     "clavesProtectoras": [
       "hijos",
       "hermana",
-      "companeros testigos"
+      "compañeros testigos"
     ]
   },
   "plan": {
@@ -281,7 +281,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio."
+        "descripcion": "Riesgo medio.",
+        "efecto": "Nos vimos cada semana y entregué las pastillas de la vecina. Tenía el número a la mano el domingo en la noche.",
+        "falta": "No quedamos en nada para los días malos. El domingo tomé más pastillas de la cuenta para poder dormir."
       },
       {
         "id": "m02",
@@ -289,7 +291,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "El malestar requiere atención especializada."
+        "descripcion": "El malestar requiere atención especializada.",
+        "efecto": "Ya tengo atención por la EPS. Me dieron cita con psicología y con medicina general.",
+        "falta": "Sigo sin quien me atienda por la EPS. Los síntomas no esperan el trámite."
       },
       {
         "id": "m03",
@@ -297,7 +301,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Rutas formales frente al acoso laboral."
+        "descripcion": "Rutas formales frente al acoso laboral.",
+        "efecto": "Puse la queja ante el comité de convivencia el día 12. Con radicado. Me temblaba la mano, pero firmé."
       },
       {
         "id": "m04",
@@ -305,7 +310,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Las pruebas sostienen la queja."
+        "descripcion": "Las pruebas sostienen la queja.",
+        "efecto": "Tengo una carpeta con fechas, correos y testigos. Verla ordenada me hizo sentir que no estoy loca."
       },
       {
         "id": "m05",
@@ -313,7 +319,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "La expone a represalias sin su consentimiento."
+        "descripcion": "La expone a represalias sin su consentimiento.",
+        "efecto": "Mi jefe supo de la queja antes de que yo la pusiera. Al otro día me quitó el escritorio."
       },
       {
         "id": "m06",
@@ -321,7 +328,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Hay un patrón: una compañera renunció por lo mismo."
+        "descripcion": "Hay un patrón: una compañera renunció por lo mismo.",
+        "efecto": "La empresa evaluó el área. Salieron cuatro casos más, aparte del mío."
       },
       {
         "id": "m07",
@@ -329,7 +337,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Normaliza el acoso."
+        "descripcion": "Normaliza el acoso.",
+        "efecto": "Aguanté, como me dijo. El jueves me gritó delante de un cliente."
       },
       {
         "id": "m08",
@@ -337,7 +346,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Síntomas físicos asociados al estrés."
+        "descripcion": "Síntomas físicos asociados al estrés.",
+        "efecto": "Medicina laboral dejó por escrito que la gastritis está asociada al estrés."
       }
     ]
   },
@@ -469,5 +479,47 @@
     "medicamentos": "Omeprazol, para la gastritis.",
     "salud": "La gastritis. Me empezó con todo esto.",
     "dinero": "Vivo de mi sueldo. No tengo de dónde más."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor. Dormí el domingo en la noche. Hacía cuatro meses que no.",
+        "cambio": "Me gritó, y le pedí que me lo dijera por escrito. Se quedó callado.",
+        "entorno": "Dos compañeros aceptaron ser testigos. No me lo esperaba."
+      },
+      "igual": {
+        "como": "Igual. Voy, cumplo mi horario y cuento las horas.",
+        "cambio": "Que ya no me creo todo lo que me dice.",
+        "entorno": "Mi hermana cuida a los niños cuando llego muy mal."
+      },
+      "empeora": {
+        "como": "Peor. Me pasó a una bodega sin computador. Dice que es «temporal».",
+        "cambio": "Que vomito antes de entrar.",
+        "entorno": "Mis hijos me preguntan por qué lloro en el baño."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Me trasladaron de área con las mismas condiciones. A él lo están investigando.",
+        "cambio": "Volví a usar mis funciones. Cerré el mes contable sin un solo error.",
+        "entorno": "Mi hija me dijo que ya no huelo a miedo. Tiene siete años."
+      },
+      "igual": {
+        "como": "El comité se reunió dos veces. Hay actas, pero no decisiones.",
+        "cambio": "Contesto con calma y dejo constancia.",
+        "entorno": "Mis compañeros me apoyan en privado. En público, no."
+      },
+      "empeora": {
+        "como": "Me despidieron. «Reestructuración», dice la carta.",
+        "cambio": "Que ya no abro la carpeta. ¿Para qué?",
+        "entorno": "Mi hermana nos está prestando para el arriendo."
+      }
+    },
+    "final": {
+      "mejora": "El comité ordenó correctivos y Sandra trabaja en otra área. Acompañó a una compañera a poner su propia queja.",
+      "igual": "El proceso sigue en trámite. Sandra busca otro empleo mientras continúa en tratamiento.",
+      "empeora": "Sandra estuvo hospitalizada después de una noche muy difícil. Está a salvo, con su hermana. Un inspector de trabajo revisa ahora su despido."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

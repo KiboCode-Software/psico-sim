@@ -5,6 +5,7 @@ import { Shell } from '@/centro/Shell';
 import { areaPorRuta } from '@/centro/areas';
 import { Logros } from '@/centro/Libreta';
 import { Llamado } from '@/centro/Llamado';
+import { useLlamado } from '@/centro/estadoLlamado';
 import { SelectorEspecialidad } from '@/centro/SelectorEspecialidad';
 import { t } from '@/i18n';
 import { Compromiso, Pausa } from '@/centro/Dialogos';
@@ -19,6 +20,7 @@ export function App() {
   const Vista = area.componente;
   const sesion = useStore((s) => s.sesion);
   const caso = useStore((s) => s.caso);
+  const llamando = useLlamado((s) => s.caso !== null);
   // La recepción y la consulta ocupan toda la pantalla: no hay menú ni barra.
   const enConsulta = area.id === 'consultorio' && sesion && caso && sesion.fase !== 'inicio';
   const enRecepcion = area.id === 'recepcion';
@@ -44,7 +46,7 @@ export function App() {
       )}
       <SelectorEspecialidad />
       <Llamado enRecepcion={enRecepcion} />
-      <Logros />
+      {!enConsulta && !llamando && <Logros />}
       <Compromiso />
       <Pausa />
     </>

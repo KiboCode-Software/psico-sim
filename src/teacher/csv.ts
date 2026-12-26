@@ -1,5 +1,6 @@
 import type { SesionEstado } from '@/engine/types';
-import { casoPorId } from '@/cases';
+import { casoDe } from '@/cases';
+import { numeroDe } from '@/scoring/proceso';
 
 const CABECERAS = [
   'sesion',
@@ -13,6 +14,8 @@ const CABECERAS = [
   'nota_total',
   'nivel_elegido',
   'nivel_esperado',
+  'numero_sesion',
+  'como_llego',
 ] as const;
 
 function escapar(valor: string | number | null | undefined): string {
@@ -26,7 +29,7 @@ function escapar(valor: string | number | null | undefined): string {
 /** Construye el CSV de las sesiones (sección 12: columnas exigidas). */
 export function construirCsv(sesiones: SesionEstado[]): string {
   const filas = sesiones.map((s) => {
-    const caso = casoPorId(s.casoId);
+    const caso = casoDe(s);
     const n = s.nota;
     return [
       s.sesionId,
@@ -40,6 +43,8 @@ export function construirCsv(sesiones: SesionEstado[]): string {
       n?.total ?? '',
       s.nivelElegido ?? '',
       caso?.riesgo.nivelEsperado ?? '',
+      numeroDe(s),
+      s.seguimiento?.rumbo ?? '',
     ]
       .map(escapar)
       .join(',');

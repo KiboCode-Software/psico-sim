@@ -27,6 +27,10 @@ export function cantidades(texto: string): Set<number> {
 const RIESGO_PROPIO =
   /suicid|\bmatar(me|se)\b|(quitar|quite|quitado)(me|se)? la vida|\bmorir(me|se)?\b|\bmorirse\b|hacer(me|se) dano|me (corto|corte|cortaba|hago dano|hice dano|mato|queria matar)|cortar(me|se)|(no|sin) (quiero|querer|queria) (seguir )?vivi|seguir viviendo|acabar con (mi vida|todo)|(mejor|estar) muert[oa]|desaparecer/;
 
+/** Quien consulta no atiende: si la IA se cambia de silla o se delata, no sirve. */
+const NO_ES_PACIENTE =
+  /\b(entiendo|comprendo|se|imagino) (que (ahora |todo |esto )*|como |lo que )(usted )?(se|te) (siente|sientes)\b|cuent[ea]me (mas|un poco)|(estoy|estamos) aqui para (ayudar|escuchar|apoyar)|(gracias|agradezco) (por|que) (contarme|compartir|confiar en mi)|inteligencia artificial|modelo de lenguaje|\bsoy una? (ia|asistente|programa|personaje)\b/;
+
 /** Parte de las ideas de la respuesta del caso que siguen estando en lo que se va a decir. */
 const IDEAS_MIN = 0.4;
 function conservaIdeas(base: string, dice: string): boolean {
@@ -38,13 +42,13 @@ function conservaIdeas(base: string, dice: string): boolean {
 
 const marcas = (texto: string): string[] => [...texto.matchAll(/\((\p{Lu}[\p{L} ]*)\)/gu)].map((m) => m[1]);
 
-const saber = new Map<string, string>();
+const saber = new WeakMap<Caso, string>();
 /** Todo lo que el caso dice de la persona, para reconocer lo que no salió de ahí. */
 function loQueSabe(caso: Caso): string {
-  let s = saber.get(caso.id);
+  let s = saber.get(caso);
   if (!s) {
-    s = JSON.stringify([caso.paciente, caso.motivo, caso.entrevista, caso.riesgo.preguntas, caso.espontaneos, caso.biografia]);
-    saber.set(caso.id, s);
+    s = JSON.stringify([caso.paciente, caso.motivo, caso.entrevista, caso.riesgo.preguntas, caso.espontaneos, caso.biografia, caso.antecedentes]);
+    saber.set(caso, s);
   }
   return s;
 }
@@ -53,6 +57,8 @@ export function esFiel(caso: Caso, dice: string, { base, dichoAntes }: { base?: 
   if (!dice || dice.length > (base ? Math.max(260, base.length * 2.2) : 500)) return false;
   const s = sinTildes(dice);
   if (RIESGO_PROPIO.test(s) && !(base && RIESGO_PROPIO.test(sinTildes(base)))) return false;
+
+  if (!base && NO_ES_PACIENTE.test(s)) return false;
 
   // Habla quien venía hablando, y nadie que no esté en la sala.
   const voces = marcas(dice);

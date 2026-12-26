@@ -135,7 +135,7 @@ export function conversar(caso: Caso, registrar: () => void, { texto, desde = Da
   const i = sesion.eventos.indexOf(ev);
   const base = respuestaDe(caso, ev)!;
   const redactar = (r: Contestacion | null) => {
-    if (r) useStore.getState().redactar(sesion.sesionId, i, r.dice, r.gesto);
+    if (r) useStore.getState().redactar(sesion.sesionId, i, r.dice);
   };
   let lista: Promise<void> | undefined;
   if (texto && iaActiva() && puedeRedactar(caso, ev)) {
@@ -199,7 +199,7 @@ export async function conversarLibre(caso: Caso, texto: string, antes?: ClaseEsc
             if (antes) s.escuchar(antes, texto, true);
             const n = useStore.getState().sesion!.eventos.length;
             s.preguntarTema(`libre-${n}`, texto, r.dice);
-            if (useStore.getState().sesion?.eventos[n]) s.redactar(sesion.sesionId, n, r.dice, r.gesto);
+            if (useStore.getState().sesion?.eventos[n]) s.redactar(sesion.sesionId, n, r.dice);
           },
           { desde },
         ));

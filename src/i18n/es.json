@@ -57,7 +57,7 @@
     "queDecir": "Qué decir",
     "conTusPalabras": "Habla con tus palabras",
     "iaInvita": "{nombre} puede contestar cualquier pregunta que le hagas, según su forma de ser y cómo se siente contigo.",
-    "iaEnvia": "Para eso, lo que escribas en la consulta se envía a {servicio}.",
+    "iaEnvia": "Para eso, lo que escribas en la consulta y en la formulación se envía a {servicio}.",
     "iaActivar": "Activar conversación libre",
     "iaNo": "Ahora no",
     "iaFallo": "La IA no contestó. La conversación sigue con las respuestas del caso.",
@@ -100,7 +100,7 @@
   },
   "formulacion": {
     "titulo": "Formulación del caso",
-    "intro": "Escribe la formulación en cinco apartados. Al finalizar verás qué claves cubriste y cuáles faltaron.",
+    "intro": "Escribe la formulación en cinco apartados, con tus palabras: cuenta la idea, no el término exacto. Al finalizar verás qué ideas cubriste y cuáles faltaron.",
     "problema": "Problema principal",
     "predisponentes": "Factores predisponentes",
     "precipitantes": "Factores precipitantes",
@@ -138,8 +138,8 @@
     "correcto": "Correcto",
     "incorrecto": "Revisa la respuesta",
     "formulacionDetalle": "Detalle de la formulación",
-    "clavesEncontradas": "Claves cubiertas",
-    "clavesFaltantes": "Claves que faltaron",
+    "clavesEncontradas": "Ideas que incluiste",
+    "clavesFaltantes": "Ideas que faltaron",
     "notaTotal": "Nota total",
     "nivelElegido": "Nivel que elegiste",
     "nivelEsperado": "Nivel esperado",
@@ -159,7 +159,11 @@
     "reiniciar": "Terminar y guardar en panel docente",
     "transcripcion": "Transcripción",
     "transcripcionNota": "La sesión completa, con el minuto en que ocurrió cada cosa y un comentario donde algo cambió.",
-    "transcripcionIA": "La IA redactó las respuestas marcadas con «IA». Los hechos del caso, el riesgo y la nota no dependen de ella, pero algún detalle cotidiano puede ser improvisado."
+    "transcripcionIA": "La IA redactó las respuestas marcadas con «IA». Los hechos del caso, el riesgo y la nota no dependen de ella, pero algún detalle cotidiano puede ser improvisado.",
+    "umbral": "Desde {n} el caso queda logrado. No hace falta llegar a 100, y tu mejor nota es la que cuenta.",
+    "umbralSi": "Con {n} o más, este caso queda logrado.",
+    "formulacionNota": "Cuenta la idea, no la palabra exacta: «terminó con su novia» vale como «ruptura».",
+    "escribiste": "escribiste «{cita}»"
   },
   "ayuda": {
     "titulo": "Protocolo de riesgo y líneas de ayuda",
@@ -395,7 +399,7 @@
     "ambienteNota": "Murmullo del cuarto, reloj y lluvia.",
     "recorrido": "Repetir el recorrido",
     "ia": "Conversación libre con IA",
-    "iaNota": "Cada persona contesta cualquier pregunta a su manera. Lo que escribes en la consulta se envía a {servicio}: no uses datos de personas reales.",
+    "iaNota": "Cada persona contesta cualquier pregunta a su manera, y la IA reconoce tus ideas aunque uses otras palabras. Lo que escribes en la consulta y en la formulación se envía a {servicio}: no uses datos de personas reales.",
     "iaFalta": "Falta configurarla en el servidor. Mientras tanto, cada persona contesta con lo que trae su caso.",
     "realista": "Modo realista",
     "realistaNota": "Sin frases sugeridas, medidores ni notas automáticas. Solo lo que ves, lo que escuchas y lo que escribes."
@@ -428,7 +432,7 @@
       },
       {
         "titulo": "No escribas datos de personas reales.",
-        "texto": "Lo que escribes se guarda en este navegador, y quien use este equipo podría verlo. Si activas la conversación con IA, lo que digas en la consulta también se envía a ese servicio."
+        "texto": "Lo que escribes se guarda en este navegador, y quien use este equipo podría verlo. Si activas la conversación con IA, lo que digas en la consulta y lo que escribas en la formulación también se envía a ese servicio."
       },
       {
         "titulo": "Hay temas difíciles.",
@@ -650,5 +654,46 @@
         "texto": "Atiende a alguien de cada especialidad."
       }
     }
+  },
+  "proceso": {
+    "sesion": "Sesión {n} de 3",
+    "despues": "{tiempo} después",
+    "vuelve": "Vuelve {nombre}",
+    "entra": {
+      "mejora": "{nombre} llega a tiempo, te saluda primero y se sienta sin buscar la puerta con la mirada.",
+      "igual": "{nombre} se sienta donde la última vez y suspira antes de mirarte.",
+      "empeora": "{nombre} llega tarde, evita mirarte y se queda en el borde del sillón."
+    },
+    "quedaron": "En qué quedaron la última vez",
+    "sinAcuerdos": "La sesión anterior terminó sin acuerdos.",
+    "tusNotas": "Tus notas",
+    "saluda": "Saluda a {nombre} con tus palabras",
+    "enCurso": "Lo que decidas hoy cambia cómo vuelve {nombre} la próxima vez. La tercera sesión muestra si tu intervención sirvió.",
+    "primera": "Primera consulta",
+    "llego": {
+      "mejora": "Llegó mejor",
+      "igual": "Llegó igual",
+      "empeora": "Llegó peor"
+    },
+    "pendiente": "El efecto de esta sesión se verá en la próxima.",
+    "ayudo": "Ayudó",
+    "noAyudo": "No ayudó",
+    "desenlace": {
+      "mejora": "Tu intervención sirvió",
+      "igual": "Tu intervención ayudó a medias",
+      "empeora": "Tu intervención no alcanzó"
+    },
+    "seisMeses": "Seis meses después:",
+    "tab": "Evolución",
+    "siguiente": "Atender a {nombre} {tiempo} después",
+    "guardar": "Guardar y seguir después",
+    "terminar": "Terminar el proceso y guardar",
+    "invitacion": "El caso sigue: en la próxima sesión {nombre} llega mejor, igual o peor según lo que hiciste hoy.",
+    "continuar": "Atender la sesión {n} de 3",
+    "deNuevo": "Empezar de nuevo desde la primera",
+    "control": "Vuelve a control: sesión {n} de 3",
+    "enMarcha": "Ya está en marcha",
+    "planIntro": "Esto es lo que acordaron. Quita lo que no sirvió y agrega lo que falta.",
+    "formulacionIntro": "Esta es tu formulación anterior. Corrígela con lo que sabes ahora."
   }
 }

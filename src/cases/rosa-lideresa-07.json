@@ -268,7 +268,7 @@
       "aislamiento"
     ],
     "clavesProtectoras": [
-      "asociacion",
+      "asociación",
       "parroquia",
       "nietos"
     ]
@@ -281,7 +281,9 @@
         "coste": 10,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "La amenaza es real y requiere una ruta de protección."
+        "descripcion": "La amenaza es real y requiere una ruta de protección.",
+        "efecto": "Hicimos la solicitud de protección con usted al lado. Ya hay un número de radicado y alguien que llama.",
+        "falta": "Nadie nos orientó con la protección. Seguimos cambiando de casa para dormir."
       },
       {
         "id": "m02",
@@ -289,7 +291,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio: seguimiento cercano."
+        "descripcion": "Riesgo medio: seguimiento cercano.",
+        "efecto": "El número lo tenemos varias, no solo yo. Una compañera lo usó antes que yo.",
+        "falta": "No había a quién llamar de noche. Y las noches son lo peor."
       },
       {
         "id": "m03",
@@ -297,7 +301,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Programa de atención psicosocial a víctimas del Ministerio de Salud."
+        "descripcion": "Programa de atención psicosocial a víctimas del Ministerio de Salud.",
+        "efecto": "Me asignaron a una psicóloga por la ruta de víctimas. Sabe de qué hablamos nosotras."
       },
       {
         "id": "m04",
@@ -305,7 +310,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La afectación es comunitaria: la respuesta también."
+        "descripcion": "La afectación es comunitaria: la respuesta también.",
+        "efecto": "Volvimos a reunirnos, en la parroquia y de día. Fuimos doce."
       },
       {
         "id": "m05",
@@ -313,7 +319,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Evita patologizar una reacción ante un peligro real."
+        "descripcion": "Evita patologizar una reacción ante un peligro real.",
+        "efecto": "Que me dijera que el miedo es razonable me quitó la vergüenza. Una líder también se asusta."
       },
       {
         "id": "m06",
@@ -321,7 +328,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Expone a Rosa y aumenta el riesgo sin su consentimiento."
+        "descripcion": "Expone a Rosa y aumenta el riesgo sin su consentimiento.",
+        "efecto": "Mi nombre salió en las redes. Esa noche pasó una moto tres veces frente a la casa."
       },
       {
         "id": "m07",
@@ -329,7 +337,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Desconoce su autonomía y su rol en la comunidad."
+        "descripcion": "Desconoce su autonomía y su rol en la comunidad.",
+        "efecto": "Usted me pidió que dejara el liderazgo. ¿Y las demás? A mí no me amenazan por gusto."
       },
       {
         "id": "m08",
@@ -337,7 +346,8 @@
         "coste": 5,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No responde a la amenaza ni a lo colectivo."
+        "descripcion": "No responde a la amenaza ni a lo colectivo.",
+        "efecto": "Hicimos la relajación. Bonita. Al salir, el panfleto seguía pegado en la puerta."
       }
     ]
   },
@@ -471,5 +481,46 @@
     "convive": "Con una de mis hijas y dos nietos.",
     "ocupacion": "Vendo pescado en la plaza y llevo quince años en la junta.",
     "amistades": "Las compañeras de la asociación. Más que amigas, son familia."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Más firme. No es que no haya miedo; es que ya no estamos solas con él.",
+        "cambio": "Dormí en mi casa cuatro noches seguidas.",
+        "entorno": "Las mujeres volvieron a traer a los niños a la reunión. Eso dice mucho."
+      },
+      "igual": {
+        "como": "Esperando respuesta. Nosotras sabemos esperar, pero cansa.",
+        "cambio": "Que volví a contestar el teléfono.",
+        "entorno": "Unas compañeras volvieron. Otras cerraron la puerta con seguro."
+      },
+      "empeora": {
+        "como": "Mal. Llegó otro panfleto, con más nombres.",
+        "cambio": "Que ya no me asomo a la ventana.",
+        "entorno": "Dos compañeras se fueron del barrio, sin decir para dónde."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Aprobaron las medidas de protección. Y la asociación tiene su propio plan, por si acaso.",
+        "cambio": "Volvimos a cantar en la reunión. Hacía meses que nadie cantaba.",
+        "entorno": "Hay tres muchachas nuevas aprendiendo a dirigir. Ya no cae todo sobre una."
+      },
+      "igual": {
+        "como": "Las medidas llegaron a medias: un chaleco y un celular.",
+        "cambio": "Que hablo de lo que siento, no solo de lo que toca hacer.",
+        "entorno": "Nos reunimos cada quince días, según cómo esté el barrio."
+      },
+      "empeora": {
+        "como": "Me tuve que ir del barrio. Me fui con lo que tenía puesto.",
+        "cambio": "Que hablo en singular. Antes no.",
+        "entorno": "La asociación está cerrada. Nos escribimos, pero no es lo mismo."
+      }
+    },
+    "final": {
+      "mejora": "La asociación funciona con dirección rotativa y medidas de protección. Rosa duerme en su casa y volvió a sembrar en el patio.",
+      "igual": "Rosa sigue en el barrio con protección parcial. La asociación se sostiene con reuniones pequeñas.",
+      "empeora": "Rosa vive desplazada en otra ciudad. Está a salvo y en atención psicosocial. La asociación espera el día en que pueda volver."
+    }
   }
 }

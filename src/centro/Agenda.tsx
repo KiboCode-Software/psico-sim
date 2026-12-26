@@ -4,6 +4,7 @@ import { useEspecialidad } from '@/app/especialidad';
 import type { Caso } from '@/cases/schema';
 import { casoPorId } from '@/cases';
 import { cargarHistorial, cargarSesionActiva } from '@/persist/storage';
+import { numeroDe, porContinuar } from '@/scoring/proceso';
 import { t } from '@/i18n';
 import { Modal } from './Dialogos';
 
@@ -45,17 +46,24 @@ export function Agenda({ pacientes, alCerrar, alElegir, alRetomar, alVerTodos, a
             </button>
           </p>
           <ol className="agenda-citas">
-            {pacientes.map((c) => (
-              <li key={c.id}>
-                <button type="button" onClick={() => alElegir(c)}>
-                  <strong>
-                    {c.paciente.nombre}, {c.paciente.edad}
-                  </strong>
-                  <span>{c.titulo}</span>
-                  {atendidos.has(c.id) && <em>{t.centro.recepcion.yaAtendido}</em>}
-                </button>
-              </li>
-            ))}
+            {pacientes.map((c) => {
+              const previa = porContinuar(c, historial);
+              return (
+                <li key={c.id}>
+                  <button type="button" onClick={() => alElegir(c)}>
+                    <strong>
+                      {c.paciente.nombre}, {c.paciente.edad}
+                    </strong>
+                    <span>{c.titulo}</span>
+                    {previa ? (
+                      <em>{t.proceso.control.replace('{n}', String(numeroDe(previa) + 1))}</em>
+                    ) : (
+                      atendidos.has(c.id) && <em>{t.centro.recepcion.yaAtendido}</em>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
           </ol>
           <button type="button" className="enlace" onClick={alVerTodos}>
             {t.centro.recepcion.verTodos}

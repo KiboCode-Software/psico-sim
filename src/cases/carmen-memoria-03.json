@@ -260,7 +260,7 @@
       "antecedente familiar"
     ],
     "clavesPrecipitantes": [
-      "se perdio"
+      "se perdió"
     ],
     "clavesMantenedores": [
       "vive sola",
@@ -280,7 +280,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "El informante aporta cambios que la persona no percibe."
+        "descripcion": "El informante aporta cambios que la persona no percibe.",
+        "efecto": "Mi hija le contó lo suyo. Me dio pena oírla, pero es mejor que se sepa."
       },
       {
         "id": "m02",
@@ -288,7 +289,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Orienta sobre la necesidad de una evaluación completa."
+        "descripcion": "Orienta sobre la necesidad de una evaluación completa.",
+        "efecto": "Ese examen cortico me asustó. No me acordé de tres palabras. ¿Eran tres?"
       },
       {
         "id": "m03",
@@ -296,7 +298,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Tiroides, déficit vitamínico, efectos de medicamentos, entre otras."
+        "descripcion": "Tiroides, déficit vitamínico, efectos de medicamentos, entre otras.",
+        "efecto": "Ya fui al neurólogo. Me mandó unos exámenes de sangre y uno de la cabeza."
       },
       {
         "id": "m04",
@@ -304,7 +307,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Algunos sedantes afectan la memoria en adultos mayores."
+        "descripcion": "Algunos sedantes afectan la memoria en adultos mayores.",
+        "efecto": "El médico me está quitando de a poquitos la pastilla de dormir. Amanezco más despierta."
       },
       {
         "id": "m05",
@@ -312,7 +316,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Cocina, salidas solas y ánimo bajo son señales que vigilar."
+        "descripcion": "Cocina, salidas solas y ánimo bajo son señales que vigilar.",
+        "efecto": "Mi hija y yo hicimos la lista de las señales. Está en la cocina, al lado de la estufa.",
+        "falta": "Nadie le dijo a mi hija en qué fijarse. El otro día dejé el gas abierto y no supo si era grave."
       },
       {
         "id": "m06",
@@ -320,7 +326,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "No hay diagnóstico sin evaluación completa."
+        "descripcion": "No hay diagnóstico sin evaluación completa.",
+        "efecto": "Mi hija oyó la palabra Alzheimer y no paró de llorar. Ya me miran como si yo no estuviera."
       },
       {
         "id": "m07",
@@ -328,7 +335,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No sustituye la evaluación ni el estudio médico."
+        "descripcion": "No sustituye la evaluación ni el estudio médico.",
+        "efecto": "Hago mis crucigramas todos los días. Me salen. Pero la olla se me volvió a quemar."
       },
       {
         "id": "m08",
@@ -336,7 +344,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Memoria, atención, lenguaje y funciones ejecutivas con pruebas estandarizadas."
+        "descripcion": "Memoria, atención, lenguaje y funciones ejecutivas con pruebas estandarizadas.",
+        "efecto": "Me hicieron unas pruebas largas, como de colegio. Salí cansada, pero tranquila."
       }
     ]
   },
@@ -466,5 +475,46 @@
     "convive": "Vivo sola. Patricia viene todas las tardes.",
     "ocupacion": "Ya estoy pensionada. Fui profesora treinta años.",
     "fe": "Voy a la iglesia desde niña. Allá tengo mi grupo de oración."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor, mija... digo, mejor. Amanezco más clara desde lo de la pastilla.",
+        "cambio": "Anoto las cosas en un cuadernito. Y me acuerdo de dónde lo dejo.",
+        "entorno": "Mi hija viene los miércoles a cocinar conmigo. Ya no me regaña cuando repito."
+      },
+      "igual": {
+        "como": "Igual, yo creo. Mi hija dice otra cosa.",
+        "cambio": "Que me doy cuenta cuando se me va la palabra. Antes no.",
+        "entorno": "Mi hija llama tres veces al día. Yo sé que es por cariño."
+      },
+      "empeora": {
+        "como": "Me perdí otra vez. Venía de la iglesia y no reconocí la calle.",
+        "cambio": "Que me da miedo salir. Yo, que caminaba tanto.",
+        "entorno": "Mis hijos discuten en la sala por mí. Creen que no los oigo."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Ya tenemos los resultados. Hay cosas que cuidar y cosas que mejoraron. Lo importante es que ya no es un misterio.",
+        "cambio": "Volví al grupo de oración. Llevo mi cuaderno y nadie se burla.",
+        "entorno": "Mis nietos me pusieron nombres en las fotos. Lo hicimos riéndonos."
+      },
+      "igual": {
+        "como": "Unos días muy bien y otros se me borra la mañana.",
+        "cambio": "Ya acepto que me ayuden con las cuentas.",
+        "entorno": "Mi hija quiere que me vaya a vivir con ella. Yo todavía no."
+      },
+      "empeora": {
+        "como": "Ya no me dejan sola. Me siento como una visita en mi propia casa.",
+        "cambio": "Que se me olvidan los nombres de mis nietos. Eso sí duele.",
+        "entorno": "Mi hija dejó el trabajo de medio tiempo para cuidarme. Yo no quería eso."
+      }
+    },
+    "final": {
+      "mejora": "Carmen tiene un diagnóstico claro y un plan. Vive en su casa con apoyos, y su hija aprendió a acompañarla sin quitarle las decisiones.",
+      "igual": "Carmen sigue en estudio. La familia se turna para acompañarla y todavía discute qué hacer.",
+      "empeora": "Carmen tuvo un accidente en la cocina antes de que terminara la evaluación. Está bien, pero perdió autonomía de golpe y la familia tuvo que decidir con afán."
+    }
   }
 }

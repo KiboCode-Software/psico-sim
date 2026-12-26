@@ -1,4 +1,5 @@
 import type { NivelRiesgo } from '@/cases/schema';
+import type { Seguimiento } from '@/cases/seguimiento';
 
 export const FASES = [
   'inicio',
@@ -120,6 +121,16 @@ export interface SesionEstado {
    * detalle que solo aparece si se siente escuchado. Ausente equivale a 1.
    */
   profundidad?: Record<string, number>;
+  /** Solo en las sesiones 2 y 3 de un proceso: de dónde viene y cómo llega la persona. */
+  seguimiento?: Seguimiento;
+  /** Ideas de la formulación que la IA reconoció dichas con otras palabras, con la cita que lo prueba. */
+  ideas?: Idea[];
+}
+
+export interface Idea {
+  categoria: keyof FormulacionEstudiante;
+  clave: string;
+  cita: string;
 }
 
 export function formulacionVacia(): FormulacionEstudiante {

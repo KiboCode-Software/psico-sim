@@ -55,6 +55,8 @@ describe('entender lo que se dice con palabras propias', () => {
 
   it('reconoce lo que cierra a la persona', () => {
     expect(de('Tranquila, todo va a estar bien')).toBe('promesa');
+    for (const x of ['Ya verá que con el tiempo eso se le pasa', 'El tiempo lo cura todo', 'Verás que todo mejora']) expect(de(x)).toBe('promesa');
+    expect(claseDe('Con el tiempo que lleva así, debe estar agotada')).not.toBe('promesa');
     expect(de('Usted debería relajarse más')).toBe('consejo');
     expect(de('No es para tanto')).toBe('minimiza');
     expect(de('Usted tiene ansiedad generalizada')).toBe('diagnostico');

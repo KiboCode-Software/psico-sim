@@ -253,7 +253,7 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "ansiedad de separacion"
+      "ansiedad de separación"
     ],
     "clavesPredisponentes": [
       "siempre en casa con la madre"
@@ -279,7 +279,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Baja la angustia de la familia."
+        "descripcion": "Baja la angustia de la familia.",
+        "efecto": "(Madre) Saber que era esperable me quitó un peso. Llego más tranquila a la puerta, y ella lo nota."
       },
       {
         "id": "m02",
@@ -287,7 +288,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Las despedidas largas mantienen el llanto."
+        "descripcion": "Las despedidas largas mantienen el llanto.",
+        "efecto": "(Madre) Hacemos el beso en la mano y me voy. La primera semana lloró. El jueves, no."
       },
       {
         "id": "m03",
@@ -295,7 +297,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Regresarla refuerza la evitación."
+        "descripcion": "Regresarla refuerza la evitación.",
+        "efecto": "(Madre) No me la volví a llevar para la casa. Me costó más a mí que a ella."
       },
       {
         "id": "m04",
@@ -303,7 +306,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La profesora es una figura segura para ella."
+        "descripcion": "La profesora es una figura segura para ella.",
+        "efecto": "(Madre) La profe Marta la espera en la puerta y le da la tarea de repartir las hojas."
       },
       {
         "id": "m05",
@@ -311,7 +315,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Atiende los celos por el hermanito."
+        "descripcion": "Atiende los celos por el hermanito.",
+        "efecto": "(Madre) Mientras el bebé duerme jugamos las dos, solo las dos. Me lo pide desde el desayuno."
       },
       {
         "id": "m06",
@@ -319,7 +324,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Si no mejora en semanas, se revisa."
+        "descripcion": "Si no mejora en semanas, se revisa.",
+        "efecto": "(Madre) La profesora y yo nos escribimos los viernes. Así veo que sí avanza.",
+        "falta": "(Madre) No quedamos en cómo saber si iba mejor. Yo digo que sí y la profesora dice que no."
       },
       {
         "id": "m07",
@@ -327,7 +334,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Refuerza la evitación y retrasa su desarrollo."
+        "descripcion": "Refuerza la evitación y retrasa su desarrollo.",
+        "efecto": "(Madre) La saqué del colegio, como me dijo. Ahora no se quiere quedar ni con la abuela."
       },
       {
         "id": "m08",
@@ -335,7 +343,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Aumenta el miedo."
+        "descripcion": "Aumenta el miedo.",
+        "efecto": "(Madre) Desde que le dijeron que la profe se iba a enojar, se tapa la boca para llorar."
       }
     ]
   },
@@ -466,5 +475,46 @@
     "familia": "(Madre) En la casa estamos los tres: Isabella, el bebé y yo.",
     "amistades": "(Isabella) Sofía. Ella me guarda puesto.",
     "apoyo": "(Madre) Una vecina, de vez en cuando. Casi siempre estoy sola con los dos."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "(Madre) Mejor. Llora un poquito y se le pasa antes de que yo llegue a la esquina.",
+        "cambio": "(Madre) El lunes me dijo «chao, mami» sin que yo se lo pidiera.",
+        "entorno": "(Madre) La profesora está contenta. Y el hermanito ya le dice algo que parece su nombre."
+      },
+      "igual": {
+        "como": "(Madre) Hay días que sí y días que no. Los lunes son los peores.",
+        "cambio": "(Madre) Ya no dice que le duele la barriga. Pero llora igual.",
+        "entorno": "(Madre) Mi esposo dice que la deje llorar y ya. Yo no puedo."
+      },
+      "empeora": {
+        "como": "(Madre) Peor. Ahora empieza a llorar desde la noche anterior.",
+        "cambio": "(Madre) Volvió a mojar la cama. Hacía dos años que no.",
+        "entorno": "(Madre) La profesora me pidió que la dejara en la casa unos días."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "(Madre) Entra corriendo. A veces ni voltea, y la que se queda triste soy yo.",
+        "cambio": "(Madre) Se quedó a dormir donde la abuela. ¡Toda la noche!",
+        "entorno": "(Madre) Le enseña a su hermanito a decir chao con la mano."
+      },
+      "igual": {
+        "como": "(Madre) En el colegio bien. Pero no se queda con nadie más.",
+        "cambio": "(Madre) Llora menos, aunque todavía me pregunta tres veces a qué hora vuelvo.",
+        "entorno": "(Madre) Ya aprendí a irme sin devolverme. Casi siempre."
+      },
+      "empeora": {
+        "como": "(Madre) Ya no va al colegio. No fui capaz de seguir viéndola así.",
+        "cambio": "(Madre) No me deja ni ir al baño.",
+        "entorno": "(Madre) En la casa todos opinan y yo ya no sé qué hacer."
+      }
+    },
+    "final": {
+      "mejora": "Isabella pasó a primero y le mostró el salón a una niña nueva que lloraba. Le prestó a Pelusa hasta el recreo.",
+      "igual": "Isabella va al colegio todos los días. Las separaciones nuevas todavía le cuestan, y su mamá sabe cómo acompañarlas.",
+      "empeora": "Isabella perdió el año de transición. Volverá a empezar con acompañamiento, y con un miedo más grande que el del principio."
+    }
   }
 }

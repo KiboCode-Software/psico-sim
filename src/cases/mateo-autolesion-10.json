@@ -255,24 +255,24 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "autolesion",
-      "ideacion suicida"
+      "autolesión",
+      "ideación suicida"
     ],
     "clavesPredisponentes": [
       "antecedente familiar",
-      "tio"
+      "tío"
     ],
     "clavesPrecipitantes": [
       "ruptura",
-      "acoso por whatsapp"
+      "acoso por WhatsApp"
     ],
     "clavesMantenedores": [
       "aislamiento",
       "marihuana",
-      "invalidacion del padre"
+      "invalidación del padre"
     ],
     "clavesProtectoras": [
-      "mama",
+      "mamá",
       "perro",
       "dibujo"
     ]
@@ -285,7 +285,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Escucharlo sin la presión de los padres."
+        "descripcion": "Escucharlo sin la presión de los padres.",
+        "efecto": "(Mateo) Que hablara conmigo a solas primero estuvo bien. Casi nadie hace eso."
       },
       {
         "id": "m02",
@@ -293,7 +294,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Riesgo alto en un menor: atención el mismo día."
+        "descripcion": "Riesgo alto en un menor: atención el mismo día.",
+        "efecto": "(Mateo) Fuimos a urgencias ese día. Aburridísimo. Pero la psiquiatra no me trató como loco.",
+        "falta": "(Madre) No sabíamos que había que ir ese mismo día. Nos fuimos a la casa a esperar."
       },
       {
         "id": "m03",
@@ -301,7 +304,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Restricción de medios en casa."
+        "descripcion": "Restricción de medios en casa.",
+        "efecto": "(Madre) Guardamos con llave las cuchillas y los medicamentos. A él le dio rabia, y después me dijo que estaba bien.",
+        "falta": "(Mateo) En mi casa todo sigue donde estaba."
       },
       {
         "id": "m04",
@@ -309,7 +314,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "La invalidación aumenta el riesgo y el aislamiento."
+        "descripcion": "La invalidación aumenta el riesgo y el aislamiento.",
+        "efecto": "(Mateo) Mi papá dejó de decir que es para llamar la atención. No dice nada, que ya es algo.",
+        "falta": "(Mateo) Mi papá dice que son shows. Lo dijo en la mesa."
       },
       {
         "id": "m05",
@@ -317,7 +324,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "El acoso es un precipitante activo."
+        "descripcion": "El acoso es un precipitante activo.",
+        "efecto": "(Mateo) Cerraron el grupo de WhatsApp. El colegio llamó a los papás de los que escribían."
       },
       {
         "id": "m06",
@@ -325,7 +333,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "En riesgo alto en un menor, la confidencialidad tiene límites."
+        "descripcion": "En riesgo alto en un menor, la confidencialidad tiene límites.",
+        "efecto": "(Mateo) Usted dijo que no le iba a contar a mis papás. Una noche me fue muy mal y nadie sabía nada."
       },
       {
         "id": "m07",
@@ -333,7 +342,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Recursos de crisis y de protección a menores."
+        "descripcion": "Recursos de crisis y de protección a menores.",
+        "efecto": "(Mateo) Tengo los números en el celular. Les puse otro nombre, por si me lo revisan."
       },
       {
         "id": "m08",
@@ -341,7 +351,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "El riesgo alto no puede esperar un mes."
+        "descripcion": "El riesgo alto no puede esperar un mes.",
+        "efecto": "(Mateo) Me citaron para un mes después. Un mes. Normal, ya sé que no era urgente."
       }
     ]
   },
@@ -469,5 +480,46 @@
     "expectativa": "Que no me regañen. Y no sé... no sentirme así.",
     "medicamentos": "No.",
     "estadoCivil": "No. Ya no."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "(Mateo) Mejor, supongo. Llevo once días sin cortarme. No haga cara de fiesta.",
+        "cambio": "(Mateo) Dibujé algo que no es horrible.",
+        "entorno": "(Mateo) Mi mamá toca la puerta antes de entrar. Es raro. Está bien."
+      },
+      "igual": {
+        "como": "(Mateo) Igual. Normal. Lo que diga mi mamá.",
+        "cambio": "(Mateo) Saco al perro más seguido. Eso cuenta, ¿no?",
+        "entorno": "(Mateo) Mi papá trabaja. Mi mamá me mira las mangas."
+      },
+      "empeora": {
+        "como": "(Mateo) Da igual. Volví a hacerlo.",
+        "cambio": "(Mateo) Que ya no me importa que se den cuenta.",
+        "entorno": "(Mateo) En la casa gritan. Yo me pongo los audífonos."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "(Mateo) Bien. En serio, bien. Tuve un día feo y se lo dije a mi mamá antes, no después.",
+        "cambio": "(Mateo) Me puse una camiseta de manga corta. Nadie dijo nada.",
+        "entorno": "(Mateo) Mi papá me acompañó a la cita. Se durmió en la sala de espera, pero fue."
+      },
+      "igual": {
+        "como": "(Mateo) Unas semanas sí y otras no.",
+        "cambio": "(Mateo) Que cuando me dan ganas, dibujo. A veces alcanza.",
+        "entorno": "(Mateo) Con mi mamá, bien. Con mi papá, silencio."
+      },
+      "empeora": {
+        "como": "(Mateo) No quería venir. Me trajeron.",
+        "cambio": "(Mateo) Nada.",
+        "entorno": "(Mateo) Ya no me dejan solo ni en el baño."
+      }
+    },
+    "final": {
+      "mejora": "Mateo sigue en tratamiento y lleva meses sin autolesionarse. Hizo la portada del anuario con un dibujo de su perro.",
+      "igual": "Mateo ha tenido recaídas cada vez más espaciadas. Su mamá sabe qué hacer cuando pasa, y él ya no lo esconde.",
+      "empeora": "Mateo está hospitalizado y a salvo. Sus papás empezaron, los dos, las sesiones de orientación que debieron darse desde el primer día."
+    }
   }
 }

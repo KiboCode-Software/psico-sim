@@ -30,7 +30,7 @@ const DANINAS: Array<[ClaseEscucha, RegExp]> = [
   ],
   [
     'promesa',
-    /todo (va a|le va a|te va a) (estar|salir) bien|(le|te) (prometo|aseguro|garantizo)|(ya|eso|esto) se (le |te )?(va a pasar|pasa rapido|pasa pronto|quita)|va(s)? a (estar|quedar) (perfecto|como nuevo|como nueva|bien pronto)|no (se preocupe|te preocupes)(?!.*(tiempo|prisa|afan|necesit|cuando quiera))/,
+    /todo (va a|le va a|te va a) (estar|salir) bien|(le|te) (prometo|aseguro|garantizo)|(ya|eso|esto) se (le |te )?(va a pasar|pasa rapido|pasa pronto|quita)|(ya )?vera(s)? (que|como) .*\b(pasa|mejora|sale|arregla|olvida|va a)\b|con el tiempo (todo |eso |esto |ya )*(se )?(le |te )?(pasa|cura|mejora|olvida|arregla)\b|(pasa|cura|olvida|arregla) con el tiempo|el tiempo (todo )?lo cura|va(s)? a (estar|quedar) (perfecto|como nuevo|como nueva|bien pronto)|no (se preocupe|te preocupes)(?!.*(tiempo|prisa|afan|necesit|cuando quiera))/,
   ],
   [
     'juicio',
@@ -198,6 +198,7 @@ export function respuestaEscucha(caso: Caso, sesion: SesionEstado, clase: ClaseE
 /** Cómo saluda al entrar. */
 export function saludoDe(caso: Caso): string {
   if (esNino(caso)) return 'Hola.';
+  if (caso.saludo) return caso.saludo;
   switch (caso.personalidad.estilo) {
     case 'defensivo':
     case 'abatido':

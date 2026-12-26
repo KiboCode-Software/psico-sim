@@ -3,6 +3,8 @@ import { casosDe, casoPorId } from '@/cases';
 import { useEspecialidad } from '@/app/especialidad';
 import { AREAS_CLINICAS, type AreaClinica } from '@/cases/schema';
 import { normalizar } from '@/scoring/normalize';
+import { cargarHistorial } from '@/persist/storage';
+import { numeroDe, porContinuar } from '@/scoring/proceso';
 import { t } from '@/i18n';
 import { useLlamado } from './estadoLlamado';
 import { ExpedienteCard, nivelTexto } from './ExpedienteCard';
@@ -33,6 +35,7 @@ export function SalaEspera() {
   const conteo = (a: FiltroArea) =>
     a === 'todas' ? casos.length : casos.filter((c) => c.ficha.area === a).length;
 
+  const historial = useMemo(() => cargarHistorial(), []);
   const llamar = useLlamado((s) => s.llamar);
   const abrir = (id: string) => {
     const c = casoPorId(id);
@@ -100,9 +103,18 @@ export function SalaEspera() {
 
       {n > 0 ? (
         <div className="lista-expedientes">
-          {filtrados.map((c) => (
-            <ExpedienteCard key={c.id} caso={c} onAbrir={() => abrir(c.id)} />
-          ))}
+          {filtrados.map((c) => {
+            const previa = porContinuar(c, historial);
+            return (
+              <ExpedienteCard
+                key={c.id}
+                caso={c}
+                sigue={previa ? numeroDe(previa) + 1 : undefined}
+                onAbrir={() => abrir(c.id)}
+                onContinuar={() => llamar(c, { previa: previa?.sesionId })}
+              />
+            );
+          })}
         </div>
       ) : (
         <div className="vacio">

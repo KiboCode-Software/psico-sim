@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { ir } from '@/app/router';
-import { casoPorId } from '@/cases';
+import { casoDe } from '@/cases';
+import { numeroDe, porContinuar } from '@/scoring/proceso';
+import { useLlamado } from './estadoLlamado';
 import { cargarHistorial } from '@/persist/storage';
 import { t } from '@/i18n';
 import { Icono } from './Icono';
@@ -14,7 +16,9 @@ const COMPETENCIAS = [
 ] as const;
 
 export function Archivo() {
-  const historial = useMemo(() => cargarHistorial().slice().reverse(), []);
+  const guardadas = useMemo(() => cargarHistorial(), []);
+  const historial = useMemo(() => guardadas.slice().reverse(), [guardadas]);
+  const llamar = useLlamado((s) => s.llamar);
 
   return (
     <div className="vista">
@@ -34,7 +38,8 @@ export function Archivo() {
       ) : (
         <ol className="archivo-lista">
           {historial.map((s) => {
-            const caso = casoPorId(s.casoId);
+            const caso = casoDe(s);
+            const sigue = caso && porContinuar(caso, guardadas)?.sesionId === s.sesionId;
             const fecha = new Date(s.fechaFin ?? s.fechaInicio).toLocaleString('es-CO', {
               dateStyle: 'medium',
               timeStyle: 'short',
@@ -52,6 +57,17 @@ export function Archivo() {
                     )}
                   </p>
                   <h2 className="archivo-titulo">{caso?.titulo ?? s.casoId}</h2>
+                  {(s.seguimiento || sigue) && (
+                    <p className="archivo-proceso">
+                      {t.proceso.sesion.replace('{n}', String(numeroDe(s)))}
+                      {s.seguimiento && ` · ${t.proceso.llego[s.seguimiento.rumbo]}`}
+                      {sigue && (
+                        <button type="button" className="enlace" onClick={() => llamar(caso, { previa: s.sesionId })}>
+                          {t.proceso.continuar.replace('{n}', String(numeroDe(s) + 1))}
+                        </button>
+                      )}
+                    </p>
+                  )}
                   <p className="muted">
                     {caso?.paciente.nombre}
                     {s.nivelElegido &&

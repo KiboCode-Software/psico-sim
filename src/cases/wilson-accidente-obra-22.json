@@ -252,18 +252,18 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "estres agudo",
-      "reaccion ante el accidente"
+      "estrés agudo",
+      "reacción ante el accidente"
     ],
     "clavesPredisponentes": [
       "accidente previo"
     ],
     "clavesPrecipitantes": [
-      "caida del companero"
+      "caída del compañero"
     ],
     "clavesMantenedores": [
-      "falta de informacion",
-      "presion para seguir trabajando"
+      "falta de información",
+      "presión para seguir trabajando"
     ],
     "clavesProtectoras": [
       "familia",
@@ -279,7 +279,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Respuesta adecuada en las primeras horas."
+        "descripcion": "Respuesta adecuada en las primeras horas.",
+        "efecto": "Usted se sentó conmigo, me dio agua y no me apuró. Eso es lo que más me acuerdo de ese día."
       },
       {
         "id": "m02",
@@ -287,7 +288,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La incertidumbre aumenta la angustia."
+        "descripcion": "La incertidumbre aumenta la angustia.",
+        "efecto": "Averiguaron por Jhon. Está en cuidados, pero estable. Yo necesitaba oír esa palabra."
       },
       {
         "id": "m03",
@@ -295,7 +297,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "No están en condiciones seguras de trabajar."
+        "descripcion": "No están en condiciones seguras de trabajar.",
+        "efecto": "Pararon las alturas ese día. Uno temblando allá arriba, imagínese, otro accidente."
       },
       {
         "id": "m04",
@@ -303,7 +306,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "El impacto es colectivo."
+        "descripcion": "El impacto es colectivo.",
+        "efecto": "Nos reunimos los que quisimos. Hablaron hasta los más callados de la cuadrilla."
       },
       {
         "id": "m05",
@@ -311,7 +315,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Detectar síntomas que persistan."
+        "descripcion": "Detectar síntomas que persistan.",
+        "efecto": "Quedamos en vernos a la semana. Me dijo qué era normal y qué no, y así no me asusté tanto.",
+        "falta": "Nadie me dijo qué iba a sentir. Pensé que me estaba volviendo loco."
       },
       {
         "id": "m06",
@@ -319,7 +325,8 @@
         "coste": 10,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "El relato forzado puede empeorar el impacto."
+        "descripcion": "El relato forzado puede empeorar el impacto.",
+        "efecto": "Nos obligaron a contarlo uno por uno. Al ayudante le dio un ataque. Yo volví a ver la caída completica."
       },
       {
         "id": "m07",
@@ -327,7 +334,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Es un evento laboral."
+        "descripcion": "Es un evento laboral.",
+        "efecto": "La ARL ya tiene el reporte. Me cubren las citas."
       },
       {
         "id": "m08",
@@ -335,7 +343,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Minimiza la reacción y lo expone al riesgo."
+        "descripcion": "Minimiza la reacción y lo expone al riesgo.",
+        "efecto": "Me fui a trabajar, como me dijo, porque soy fuerte. Me quedé pegado en el segundo piso, sin poder bajar."
       }
     ]
   },
@@ -469,5 +478,47 @@
     "consumo": "Unas cervezas los fines de semana. Anoche tomé, a ver si dormía.",
     "fe": "Sí. Me persigno antes de subir al andamio.",
     "apoyo": "Mi señora. Y los muchachos, pero ellos están igual que yo."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor. Ya no lo veo cada vez que cierro los ojos. De noche, a veces.",
+        "cambio": "Subí a la primera plancha. Con arnés doble, eso sí.",
+        "entorno": "Fuimos a ver a Jhon. Me reconoció y me hizo un chiste."
+      },
+      "igual": {
+        "como": "Igual, dándole vueltas a lo mismo. Que si yo hubiera revisado...",
+        "cambio": "Que ya puedo comer.",
+        "entorno": "La cuadrilla anda callada. Nadie quiere tocar el tema."
+      },
+      "empeora": {
+        "como": "Mal. No duermo, y cuando duermo lo vuelvo a ver caer.",
+        "cambio": "Que me estoy tomando unas cervezas todos los días. Yo no era así.",
+        "entorno": "Mi señora dice que grito dormido. Los niños se asustan."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Volví a dirigir la cuadrilla. Ahora nadie sube sin que yo revise los amarres.",
+        "cambio": "Hablo de ese día sin que se me vaya la voz. Casi.",
+        "entorno": "Jhon ya camina con muletas. El domingo hicimos un sancocho."
+      },
+      "igual": {
+        "como": "Trabajo abajo. Arriba todavía no.",
+        "cambio": "Lo sueño menos. Una vez por semana, digamos.",
+        "entorno": "Con la familia bien. Con la obra, regular."
+      },
+      "empeora": {
+        "como": "No he vuelto a la obra. Paso por la otra calle para no verla.",
+        "cambio": "Que tomo para dormir.",
+        "entorno": "La cuadrilla consiguió otro maestro. No los culpo."
+      }
+    },
+    "final": {
+      "mejora": "Wilson volvió a trabajar en alturas y es el vigía de seguridad de la obra. Jhon se recupera y lo llama los domingos.",
+      "igual": "Wilson trabaja en primer piso y sigue en atención por la ARL. Evita los andamios.",
+      "empeora": "Wilson dejó la construcción. Está en tratamiento por estrés postraumático, que nadie buscó a tiempo."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

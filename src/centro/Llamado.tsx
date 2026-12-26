@@ -8,7 +8,7 @@ import { useLlamado } from './estadoLlamado';
 
 /** Pantalla de turno a pantalla completa mientras se llama al paciente. */
 export function Llamado({ enRecepcion }: { enRecepcion: boolean }) {
-  const { caso, enEspera, llamar, cancelar } = useLlamado();
+  const { caso, enEspera, previa, llamar, cancelar } = useLlamado();
   if (enEspera) {
     const abierta = casoPorId(cargarSesionActiva()?.casoId ?? '');
     const retomar = () => {
@@ -26,7 +26,7 @@ export function Llamado({ enRecepcion }: { enRecepcion: boolean }) {
           <button type="button" className="btn primary" onClick={retomar}>
             {t.centro.sesionAbierta.retomar}
           </button>
-          <button type="button" className="btn" onClick={() => llamar(enEspera, true)}>
+          <button type="button" className="btn" onClick={() => llamar(enEspera, { descartarActual: true, previa })}>
             {t.centro.sesionAbierta.descartar}
           </button>
           <button type="button" className="btn" onClick={cancelar}>

@@ -54,14 +54,14 @@ src/
               Formulacion, Plan, Revision)
   engine/     tipos, reloj y reglas de transición de fases
   scoring/    rúbrica, penalizaciones/topes, normalización, regla de riesgo
-  cases/      schema Zod + JSON de casos (lucia-ansiedad-01.json)
+  cases/      schema Zod + JSON de casos (lucia-ansiedad-01.json) y sesiones de control (seguimiento.ts)
   art/        ilustraciones y avatares (los aporta el diseñador) + placeholder
   i18n/       es.json
   teacher/    panel de docente y exportación CSV
   persist/    capa de localStorage
 tests/
-  unit/       Vitest (casos, engine, scoring, realismo, conversación, ia, csv)
-  e2e/        Playwright (recorrido, recepción, flujo completo, riesgo, reanudar, pausa y ayuda, celular, modo realista, conversación con IA)
+  unit/       Vitest (casos, engine, scoring, sinónimos, proceso, realismo, conversación, ia, csv)
+  e2e/        Playwright (recorrido, recepción, flujo completo, proceso de tres sesiones, riesgo, reanudar, pausa y ayuda, celular, modo realista, conversación con IA)
 ```
 
 ## Arte
@@ -77,6 +77,26 @@ Cinco competencias (0–100): Alianza y entrevista (20), Evaluación del riesgo 
 Formulación (20), Plan (20), Gestión del tiempo (15). Topes por penalización:
 error grave ≤ 50; riesgo no evaluado ≤ 40; sin medida de seguridad obligatoria
 ≤ 60. La regla de nivel de riesgo es configurable en `src/scoring/risk.ts`.
+
+Un caso queda logrado desde 70 (`NOTA_LOGRADA`) y cuenta la mejor nota: no hace falta llegar a 100.
+
+En la formulación cuenta la idea, no la palabra. `src/scoring/sinonimos.ts` reúne otras maneras de decir cada clave
+(«terminó con su novia» vale por «ruptura»), y la revisión muestra la frase que se reconoció. Con la IA activa, además
+se le pide que señale las ideas que el diccionario no encontró; solo cuentan si la cita está escrita en el texto.
+
+### Proceso de tres sesiones
+
+Cada paciente se puede atender tres veces: la primera consulta, un control dos semanas después y otro a los dos meses.
+Cómo llega depende de lo que hizo el estudiante.
+
+- `src/scoring/proceso.ts` calcula cuánto ayudó cada sesión (`efectoDe`): medidas elegidas, faltantes y errores graves,
+  confianza, riesgo, formulación y despedida. De ahí sale si la persona **mejora**, sigue **igual** o **empeora**. Pesa
+  más lo reciente, así que un error se puede corregir. Con un error grave o sin una medida obligatoria nadie mejora.
+- `src/cases/seguimiento.ts` deriva el caso de esa sesión a partir del original: estado, preguntas, nivel de riesgo, plan
+  y dudas. La persona cuenta qué pasó con cada decisión y recuerda lo que se le dijo.
+- En la tercera hay que decidir si se cierra, se continúa o se cambia el abordaje. La revisión muestra el desenlace, cómo
+  está la persona seis meses después y qué ayudó o no en cada sesión.
+- Los umbrales y pesos son una regla pedagógica propia, no una medida clínica validada.
 
 ## Estructura del centro (interfaz)
 
@@ -138,7 +158,9 @@ paciente, y desde la tercera sesión del día se sugiere descansar. Los textos e
    - Toda pregunta que no sea trampa lleva `seguimiento`: `reflejo` (cómo se le devolvería lo que dijo) y `detalle` (lo que agrega si se siente escuchada).
    - `biografia` contesta lo que cualquiera preguntaría y el guion no cubre (hijos, apetito, dinero…). Los temas están en `TEMAS_BIOGRAFIA`.
    - `personalidad.caracter` define cómo habla, qué le cuesta y qué la abre. Es lo que hace que cada persona suene distinta con la IA.
-   - Las pruebas de `tests/unit/casos.test.ts` e `ia.test.ts` revisan estas reglas en todos los casos.
+   - `evolucion` cuenta cómo sigue la persona en las sesiones 2 y 3 si mejora, sigue igual o empeora, y seis meses después. Cada medida del plan lleva `efecto` (qué pasó al aplicarla) y las obligatorias también `falta` (qué pasó sin ella). Sin `evolucion`, el caso es de una sola sesión.
+   - Cada clave de `formulacion` necesita su entrada en `src/scoring/sinonimos.ts`.
+   - Las pruebas de `tests/unit/casos.test.ts`, `proceso.test.ts`, `sinonimos.test.ts` e `ia.test.ts` revisan estas reglas en todos los casos.
 
 ### Especialidades
 El estudiante elige su especialidad en el letrero de la recepción o en la agenda y solo ve los pacientes de esa especialidad. Están en `ESPECIALIDADES` (`src/cases/schema.ts`): `general`, `clinica`, `neuropsicologia`, `educativa`, `organizacional`, `juridica`, `social`. Para añadir una: agrégala al arreglo, pon su nombre y descripción en `centro.especialidades` de `es.json` y su icono en `src/centro/especialidades.ts`.
@@ -204,18 +226,20 @@ Permite preguntar cualquier cosa. La persona contesta según su carácter, su es
 
 **Privacidad**
 - Está apagada hasta que cada estudiante la activa, con un aviso que nombra el servicio.
-- Al activarla, lo que se escribe en la consulta y la conversación reciente se envían a ese servicio. No se envían nombre, notas, formulación ni resultados.
+- Al activarla, lo que se escribe en la consulta y la conversación reciente se envían a ese servicio. Al pasar de la formulación al plan también se envía lo escrito en la formulación, para reconocer ideas dichas con otras palabras. No se envían nombre, notas ni resultados.
 - Si el texto parece hablar del propio estudiante, no se envía.
 
 **Configuración** (variables de entorno del servidor; en desarrollo, en `.env.local`, que no se sube al repositorio)
 
 | Variable | Obligatoria | Uso |
 |---|---|---|
-| `IA_CLAVE` | sí | Clave del servicio. Nunca llega al navegador. |
-| `IA_URL` | no | Dirección del servicio, compatible con `chat/completions`. Por defecto `https://api.x.ai/v1` (Grok). Para Groq: `https://api.groq.com/openai/v1`. |
-| `IA_MODELO` | no | Por defecto `grok-4.20-0309-non-reasoning`. Con otro servicio hay que indicarlo, y debe admitir `response_format` con `json_schema`. |
+| `IA_CLAVE` | sí | Clave de [Groq](https://console.groq.com/keys). Nunca llega al navegador. |
+| `IA_URL` | no | Dirección del servicio. Por defecto, Groq: `https://api.groq.com/openai/v1`. Sirve otro compatible con `chat/completions`. |
+| `IA_MODELO` | no | Por defecto `openai/gpt-oss-120b`. Si se cambia, debe admitir `response_format` con `json_schema` y `strict`. |
 
-La función solo atiende peticiones de la propia página y arma ella misma las instrucciones, pero no exige inicio de sesión: quien conozca el enlace puede consumir la cuota. Pon un límite de gasto en la cuenta del servicio.
+La función solo atiende peticiones de la propia página y arma ella misma las instrucciones, pero no exige inicio de sesión: quien conozca el enlace puede consumir la cuota. Pon un límite de gasto en la cuenta de Groq (solo existe en planes de pago).
+
+Groq limita cuántas peticiones y tokens acepta por minuto y por día según el plan. Cada intervención usa una o dos peticiones, y cada formulación, una. Si se llega al límite, la sesión sigue con las respuestas del caso y se avisa en pantalla. Antes de usarlo con un grupo, revisa los límites de tu cuenta.
 
 ### Cuidado de quien practica
 - Aviso inicial, botón de pausa con respiración guiada, y Línea 106 y 123 siempre a mano (`src/centro/Dialogos.tsx`).

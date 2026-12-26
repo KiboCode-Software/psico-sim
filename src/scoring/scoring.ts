@@ -6,13 +6,15 @@ import { frasesEncuadre } from '@/paciente/encuadre';
 import { cierra, PORQUE_ESCUCHA } from '@/paciente/escucha';
 import { costePlan } from '@/engine/engine';
 import { RELOJ_MAX } from '@/engine/types';
-import { contieneClave } from './normalize';
+import { buscarIdea, normalizar } from './normalize';
 import { nivelAcertado } from './risk';
 
 export interface DetalleFormulacionCategoria {
   categoria: 'problema' | 'predisponentes' | 'precipitantes' | 'mantenedores' | 'protectores';
   clavesEncontradas: string[];
   clavesFaltantes: string[];
+  /** Ideas dichas con otras palabras: la clave y lo que escribió el estudiante. */
+  citas: Record<string, string>;
   puntos: number; // 0..1 (proporción de la categoría)
 }
 
@@ -244,7 +246,9 @@ function puntuarRiesgo(estado: SesionEstado, caso: Caso): number {
 }
 
 // --- 3. Formulación (20) ---
-function puntuarFormulacion(estado: SesionEstado, caso: Caso): {
+const estaEscrita = (texto: string, cita: string) => normalizar(cita).length > 0 && normalizar(texto).includes(normalizar(cita));
+
+export function puntuarFormulacion(estado: SesionEstado, caso: Caso): {
   nota: number;
   detalle: DetalleFormulacionCategoria[];
 } {
@@ -265,8 +269,15 @@ function puntuarFormulacion(estado: SesionEstado, caso: Caso): {
   let nota = 0;
 
   for (const m of mapa) {
-    const encontradas = m.claves.filter((c) => contieneClave(m.texto, c));
-    const faltantes = m.claves.filter((c) => !contieneClave(m.texto, c));
+    const citas: Record<string, string> = {};
+    const encontradas = m.claves.filter((clave) => {
+      const idea = buscarIdea(m.texto, clave);
+      // Lo que reconoció la IA solo cuenta mientras la frase siga escrita.
+      const cita = idea ? idea.cita : estado.ideas?.find((i) => i.categoria === m.categoria && i.clave === clave && estaEscrita(m.texto, i.cita))?.cita;
+      if (cita) citas[clave] = cita;
+      return !!idea || !!cita;
+    });
+    const faltantes = m.claves.filter((c) => !encontradas.includes(c));
     // 1 clave = 60% de la categoría; 2+ = 100%.
     let prop = 0;
     if (encontradas.length >= 2) prop = 1;
@@ -275,6 +286,7 @@ function puntuarFormulacion(estado: SesionEstado, caso: Caso): {
       categoria: m.categoria,
       clavesEncontradas: encontradas,
       clavesFaltantes: faltantes,
+      citas,
       puntos: prop,
     });
     nota += prop * porCategoria;

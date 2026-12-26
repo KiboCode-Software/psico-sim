@@ -72,6 +72,10 @@ export const medidaSchema = z.object({
   correcta: z.boolean(),
   tipo: tipoMedidaSchema,
   descripcion: z.string().optional(),
+  /** Lo que la persona cuenta en la sesión siguiente si esta medida se eligió. */
+  efecto: z.string().optional(),
+  /** Lo que cuenta si era obligatoria y faltó. */
+  falta: z.string().optional(),
 });
 export type Medida = z.infer<typeof medidaSchema>;
 
@@ -251,6 +255,21 @@ export const preguntaPacienteSchema = z.object({
 });
 export type PreguntaPaciente = z.infer<typeof preguntaPacienteSchema>;
 
+const segunRumbo = <T extends z.ZodTypeAny>(x: T) => z.object({ mejora: x, igual: x, empeora: x });
+/** Cómo llega la persona a un control: qué cuenta, qué nota distinto y cómo está su gente. */
+const momentoSchema = z.object({ como: z.string(), cambio: z.string(), entorno: z.string() });
+
+/** Cómo sigue la vida de la persona según lo que hizo el estudiante. Sin esto, el caso es de una sesión. */
+export const evolucionSchema = z.object({
+  sesion2: segunRumbo(momentoSchema),
+  sesion3: segunRumbo(momentoSchema),
+  /** Seis meses después de la última sesión. */
+  final: segunRumbo(z.string()),
+  /** Nivel al que sube el riesgo si empeora. Si falta, no cambia. */
+  riesgoSiEmpeora: nivelRiesgoSchema.optional(),
+});
+export type Evolucion = z.infer<typeof evolucionSchema>;
+
 export const casoSchema = z.object({
   id: z.string(),
   version: z.number().int(),
@@ -274,6 +293,11 @@ export const casoSchema = z.object({
   espontaneos: z.array(espontaneoSchema).default([]),
   preguntaPaciente: preguntaPacienteSchema.optional(),
   biografia: z.record(z.enum(TEMAS_BIOGRAFIA), z.string()).default({}),
+  evolucion: evolucionSchema.optional(),
+  /** Solo en las sesiones 2 y 3: lo que la persona ya contó antes. No se escribe en el JSON. */
+  antecedentes: z.array(z.string()).optional(),
+  /** También solo en las sesiones 2 y 3: cómo saluda quien ya conoce el consultorio. */
+  saludo: z.string().optional(),
 });
 export type Caso = z.infer<typeof casoSchema>;
 

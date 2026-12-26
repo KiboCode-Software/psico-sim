@@ -1,9 +1,10 @@
 import { create } from 'zustand';
 import type { Caso, NivelRiesgo } from '@/cases/schema';
-import { casoPorId, casoPorDefecto } from '@/cases';
-import type { ClaseEscucha, Cuidado, SesionEstado } from '@/engine/types';
+import { casoDe, casoPorId, casoPorDefecto } from '@/cases';
+import type { ClaseEscucha, Cuidado, Idea, SesionEstado } from '@/engine/types';
 import {
   sesionNueva,
+  sesionDeSeguimiento,
   hacerPregunta as engHacerPregunta,
   hacerPreguntaRiesgo as engHacerPreguntaRiesgo,
   alternarMedida as engAlternarMedida,
@@ -23,7 +24,9 @@ import {
 } from '@/engine/engine';
 import { gestoDe } from '@/paciente/respuesta';
 import { calcularNota } from '@/scoring/scoring';
+import { seguimientoDe } from '@/scoring/proceso';
 import {
+  cargarHistorial,
   cargarSesionActiva,
   guardarSesionActiva,
   archivarSesion,
@@ -39,13 +42,17 @@ interface StoreState {
   // acciones
   cargarGuardada: () => boolean;
   iniciarCaso: (casoId?: string) => void;
+  /** Abre la sesión siguiente del proceso al que pertenece una sesión ya cerrada. */
+  continuarProceso: (previaId: string) => boolean;
+  /** Ideas de la formulación que la IA reconoció dichas con otras palabras. */
+  reconocerIdeas: (sesionId: string, ideas: Idea[]) => void;
   descartar: () => void;
   decirEncuadre: (ids: string[], texto?: string, dicho?: string) => void;
   escuchar: (clase: ClaseEscucha, texto: string, unida?: boolean) => void;
   preguntarTema: (id: string, texto: string, dicho: string) => void;
   repetir: (id: string, texto: string) => void;
   /** Cambia las palabras con que la persona contestó en un momento de la sesión, no los hechos. */
-  redactar: (sesionId: string, evento: number, dicho: string, gesto: string) => void;
+  redactar: (sesionId: string, evento: number, dicho: string) => void;
   hacerPregunta: (id: string, texto?: string) => void;
   hacerPreguntaRiesgo: (id: string, texto?: string) => void;
   elegirNivel: (nivel: NivelRiesgo) => void;
@@ -95,7 +102,7 @@ export const useStore = create<StoreState>((set, get) => ({
   cargarGuardada: () => {
     const guardada = cargarSesionActiva();
     if (!guardada) return false;
-    const caso = casoPorId(guardada.casoId) ?? null;
+    const caso = casoDe(guardada) ?? null;
     if (!caso) return false;
     set({ sesion: guardada, caso });
     return true;
@@ -107,6 +114,22 @@ export const useStore = create<StoreState>((set, get) => ({
     guardarSesionActiva(sesion);
     set({ sesion, caso });
   },
+
+  continuarProceso: (previaId) => {
+    const previa = cargarHistorial().find((s) => s.sesionId === previaId);
+    const casoPrevio = previa && casoDe(previa);
+    const seguimiento = casoPrevio ? seguimientoDe(previa, casoPrevio) : null;
+    if (!previa || !casoPrevio || !seguimiento) return false;
+    const sesion = sesionDeSeguimiento(casoPorId(previa.casoId)!, seguimiento, previa);
+    guardarSesionActiva(sesion);
+    set({ sesion, caso: casoDe(sesion)! });
+    return true;
+  },
+
+  reconocerIdeas: (sesionId, ideas) =>
+    conSesion(get, set, (s) => {
+      if (s.sesionId === sesionId && s.nota === null) s.ideas = ideas;
+    }),
 
   descartar: () => {
     guardarSesionActiva(null);
@@ -120,10 +143,10 @@ export const useStore = create<StoreState>((set, get) => ({
   escuchar: (clase, texto, unida) => conSesion(get, set, (s, caso) => engEscuchar(s, caso, clase, texto, unida)),
   preguntarTema: (id, texto, dicho) => conSesion(get, set, (s) => engPreguntarTema(s, id, texto, dicho)),
   repetir: (id, texto) => conSesion(get, set, (s, caso) => engRepetirPregunta(s, caso, id, texto)),
-  redactar: (sesionId, evento, dicho, gesto) =>
+  redactar: (sesionId, evento, dicho) =>
     conSesion(get, set, (s) => {
       const ev = s.sesionId === sesionId ? s.eventos[evento] : undefined;
-      if (ev) Object.assign(ev, { dicho, ia: true, ...(gesto ? { gesto } : {}) });
+      if (ev) Object.assign(ev, { dicho, ia: true });
     }),
   hacerPregunta: (id, texto) => conSesion(get, set, (s, caso) => engHacerPregunta(s, caso, id, texto)),
   hacerPreguntaRiesgo: (id, texto) =>

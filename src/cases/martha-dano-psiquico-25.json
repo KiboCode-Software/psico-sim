@@ -252,17 +252,17 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "dano psiquico",
-      "estres postraumatico"
+      "daño psíquico",
+      "estrés postraumático"
     ],
     "clavesPredisponentes": [
-      "depresion previa"
+      "depresión previa"
     ],
     "clavesPrecipitantes": [
-      "accidente de transito"
+      "accidente de tránsito"
     ],
     "clavesMantenedores": [
-      "evitacion",
+      "evitación",
       "tratamiento interrumpido"
     ],
     "clavesProtectoras": [
@@ -279,7 +279,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Requisito ético en evaluación forense."
+        "descripcion": "Requisito ético en evaluación forense.",
+        "efecto": "Agradezco que me explicara qué va en el informe y qué no. Firmé sabiendo qué firmaba.",
+        "falta": "Supe en la audiencia que lo que le conté estaba en el informe. Nadie me lo había aclarado."
       },
       {
         "id": "m02",
@@ -287,7 +289,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Distinguir lo previo de lo causado por el accidente."
+        "descripcion": "Distinguir lo previo de lo causado por el accidente.",
+        "efecto": "Entregué mi historia clínica completa, incluida la depresión de antes. Prefiero que lo sepan por mí."
       },
       {
         "id": "m03",
@@ -295,7 +298,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Parte del rigor en contextos de compensación."
+        "descripcion": "Parte del rigor en contextos de compensación.",
+        "efecto": "Las pruebas fueron largas, y algunas preguntas parecían trampa. Entiendo que así debe ser."
       },
       {
         "id": "m04",
@@ -303,7 +307,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Contrastar el cambio funcional."
+        "descripcion": "Contrastar el cambio funcional.",
+        "efecto": "Mi hija vino a la entrevista. Contó cosas que yo no había notado."
       },
       {
         "id": "m05",
@@ -311,7 +316,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Informe sesgado y sin sustento técnico."
+        "descripcion": "Informe sesgado y sin sustento técnico.",
+        "efecto": "El perito de la empresa mostró mi historia anterior y dijo que el informe la ocultaba. Quedé como una mentirosa."
       },
       {
         "id": "m06",
@@ -319,7 +325,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Útil para la valoración del daño."
+        "descripcion": "Útil para la valoración del daño.",
+        "efecto": "El informe dice qué tratamiento necesito y por cuánto tiempo. El juez preguntó justo por eso."
       },
       {
         "id": "m07",
@@ -327,7 +334,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Doble rol: perito y terapeuta."
+        "descripcion": "Doble rol: perito y terapeuta.",
+        "efecto": "Empezamos terapia aquí mismo y la contraparte dijo que usted ya no era imparcial."
       },
       {
         "id": "m08",
@@ -335,7 +343,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Atiende su necesidad sin mezclar roles."
+        "descripcion": "Atiende su necesidad sin mezclar roles.",
+        "efecto": "Retomé el tratamiento con otra profesional. Tenía razón: son dos trabajos distintos."
       }
     ]
   },
@@ -464,5 +473,47 @@
     "gustos": "Bailar salsa. Desde el accidente no he vuelto.",
     "inicio": "Desde el accidente, hace un año.",
     "medicamentos": "Uno para dormir, que me formuló el médico."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor, gracias. Dicté clase dos tardes completas esta semana.",
+        "cambio": "Subí a un bus. Tres paradas. Me bajé, pero subí.",
+        "entorno": "Mi hija ya no me acompaña a todas partes. Se lo pedí yo."
+      },
+      "igual": {
+        "como": "Estable. El proceso va lento y yo voy a su ritmo.",
+        "cambio": "Que ya no corrijo cada fecha. Casi.",
+        "entorno": "En el colegio me tienen consideración. A veces, demasiada."
+      },
+      "empeora": {
+        "como": "No muy bien. Cada citación me devuelve al día del accidente.",
+        "cambio": "Volví a despertarme a las tres de la mañana.",
+        "entorno": "Pedí permiso en el colegio. No soportaba el ruido."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "El juez aceptó el informe. No me alegré; descansé.",
+        "cambio": "Volví a caminar hasta el colegio, por la avenida.",
+        "entorno": "Mis estudiantes me hicieron una cartelera de bienvenida. Con un error de ortografía que no corregí."
+      },
+      "igual": {
+        "como": "Pidieron aclarar el informe. Seguimos a la espera.",
+        "cambio": "Hablo del accidente sin que me tiemble la voz. No siempre.",
+        "entorno": "Mi hija y yo volvimos a hablar de otras cosas."
+      },
+      "empeora": {
+        "como": "Rechazaron el informe. Me toca contarlo todo otra vez, con otra persona.",
+        "cambio": "Que ya no quiero que me pregunten.",
+        "entorno": "Estoy incapacitada. Extraño a mis estudiantes."
+      }
+    },
+    "final": {
+      "mejora": "El informe sostuvo la decisión del juez y Martha recibió el tratamiento que necesitaba. Volvió a su salón de tiempo completo.",
+      "igual": "El proceso continúa. Martha sigue en tratamiento con otra profesional y trabaja media jornada.",
+      "empeora": "Hubo un segundo peritaje. Martha tuvo que revivir el accidente para corregir un informe que no debió fallar."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

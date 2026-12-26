@@ -11,6 +11,7 @@ import { fotoConsultorio, fotosPaciente, fotoSillon } from '@/paciente/fotos';
 import { gestoEspera, type Expresion } from '@/paciente/mood';
 import { llueveEn, useAhora, useCada } from '@/paciente/vivo';
 import { progresoActual, useProgreso } from '@/progreso/estado';
+import { porContinuar } from '@/scoring/proceso';
 import { t } from '@/i18n';
 import { Agenda } from './Agenda';
 import { Ajustes } from './Ajustes';
@@ -116,7 +117,8 @@ export function Recepcion() {
   // Se lee de nuevo al cerrar la agenda: allí se puede descartar.
   const abierta = useMemo(() => enMemoria ?? cargarSesionActiva(), [enMemoria, agenda]);
   const casoAbierto = abierta ? casoPorId(abierta.casoId) : undefined;
-  const atendidos = useMemo(() => new Set(cargarHistorial().map((s) => s.casoId)), []);
+  const historial = useMemo(() => cargarHistorial(), []);
+  const atendidos = useMemo(() => new Set(historial.map((s) => s.casoId)), [historial]);
   const ritmo = useProgreso((s) => s.ritmo);
   const progreso = useMemo(() => progresoActual(ritmo), [ritmo]);
 
@@ -404,10 +406,11 @@ export function Recepcion() {
         <Carpeta
           caso={carpeta}
           mejor={progreso.mejores.get(carpeta.id)}
+          previa={porContinuar(carpeta, historial)}
           alCerrar={() => setCarpeta(null)}
-          alLlamar={() => {
+          alLlamar={(previa) => {
             setCarpeta(null);
-            llamar(carpeta);
+            llamar(carpeta, { previa });
           }}
         />
       )}

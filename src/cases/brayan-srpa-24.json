@@ -253,23 +253,23 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "infraccion",
+      "infracción",
       "consumo"
     ],
     "clavesPredisponentes": [
       "abandono del padre"
     ],
     "clavesPrecipitantes": [
-      "receptacion",
+      "receptación",
       "captura"
     ],
     "clavesMantenedores": [
-      "desercion escolar",
+      "deserción escolar",
       "parche",
       "marihuana"
     ],
     "clavesProtectoras": [
-      "mama",
+      "mamá",
       "hermanita",
       "meta de estudiar"
     ]
@@ -282,7 +282,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Derecho del adolescente a saber."
+        "descripcion": "Derecho del adolescente a saber.",
+        "efecto": "Por lo menos usted dijo de frente que eso iba pa’l juez. Los demás se hacen los bobos.",
+        "falta": "Yo no sabía que eso iba pa’l juez. Me hubiera avisado y hablaba distinto."
       },
       {
         "id": "m02",
@@ -290,7 +292,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Requisito ético con menores."
+        "descripcion": "Requisito ético con menores.",
+        "efecto": "A mí nunca me habían preguntado si quería. Mi mamá firmó, pero yo también dije que sí.",
+        "falta": "A mí nadie me preguntó si quería. Me sentaron y ya."
       },
       {
         "id": "m03",
@@ -298,7 +302,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Fuentes complementarias."
+        "descripcion": "Fuentes complementarias.",
+        "efecto": "Hablaron con mi mamá y con el colegio. Un profe dijo que yo era bueno pa’ las manos. No sabía."
       },
       {
         "id": "m04",
@@ -306,7 +311,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Orienta la medida y la atención."
+        "descripcion": "Orienta la medida y la atención.",
+        "efecto": "Me preguntaron por la marihuana sin regañarme. Dije la verdad."
       },
       {
         "id": "m05",
@@ -314,7 +320,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Enfoque restaurativo y pedagógico del sistema."
+        "descripcion": "Enfoque restaurativo y pedagógico del sistema.",
+        "efecto": "El juez leyó lo del curso de mecánica. Me dijo que si cumplía, me quedaba en la casa."
       },
       {
         "id": "m06",
@@ -322,7 +329,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "No hay fundamento: primera infracción y enfoque pedagógico."
+        "descripcion": "No hay fundamento: primera infracción y enfoque pedagógico.",
+        "efecto": "Usted escribió que me encerraran. Mi mamá se puso a llorar ahí mismo."
       },
       {
         "id": "m07",
@@ -330,7 +338,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Consumo diario."
+        "descripcion": "Consumo diario.",
+        "efecto": "Fui al programa ese del consumo. Hay unos más jodidos que yo."
       },
       {
         "id": "m08",
@@ -338,7 +347,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Rótulo estigmatizante y sin fundamento técnico."
+        "descripcion": "Rótulo estigmatizante y sin fundamento técnico.",
+        "efecto": "En el papel dice «delincuente». Mi hermanita lo leyó."
       }
     ]
   },
@@ -470,5 +480,47 @@
     "amistades": "Los del parche. No son mala gente, pero cada uno anda en lo suyo.",
     "estadoCivil": "Tengo una novia, pero la mamá ya no la deja verme.",
     "apoyo": "Mi mamá. Y mi tío, cuando no está bravo."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Bien, normal. Empecé el curso. Hay que madrugar, qué pereza, pero voy.",
+        "cambio": "Desarmé un carburador y lo volví a armar. Prendió a la primera.",
+        "entorno": "Los del parche me escriben. Les digo que estoy ocupado, y no es mentira."
+      },
+      "igual": {
+        "como": "Ahí. Esperando a ver qué dice el juez.",
+        "cambio": "Nada. Bueno, llevo días sin pelear con mi mamá.",
+        "entorno": "Sigo parchando con los mismos. ¿Con quién más?"
+      },
+      "empeora": {
+        "como": "Mal. Ya pa’ qué, si todos creen que soy ladrón.",
+        "cambio": "Que ya ni rabia me da.",
+        "entorno": "Mi mamá no me habla. Y en la cuadra la gente cruza la calle."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Me falta un módulo del curso. Mi tío dice que le ayude los sábados en el taller, pagándome.",
+        "cambio": "Pienso antes de meterme en un visaje. A veces.",
+        "entorno": "Mi hermanita le dijo a la profe que yo arreglo motos."
+      },
+      "igual": {
+        "como": "Voy al curso cuando puedo. He faltado a varias.",
+        "cambio": "Fumo menos. No le digo que nada.",
+        "entorno": "Con mi mamá, un día bien y otro a los gritos."
+      },
+      "empeora": {
+        "como": "Me volvieron a coger. Esta vez no fue con un celular.",
+        "cambio": "Que ya no me asusta la patrulla.",
+        "entorno": "Mi mamá mandó a mi hermanita pa’ donde una tía, pa’ que no me viera así."
+      }
+    },
+    "final": {
+      "mejora": "Brayan terminó el curso de mecánica y trabaja los sábados con su tío. El juez cerró la medida. Está validando el bachillerato.",
+      "igual": "Brayan sigue con la medida pedagógica, con asistencia irregular. No tiene procesos nuevos, y su mamá pidió apoyo para la familia.",
+      "empeora": "Brayan está en un centro de internamiento preventivo. El informe quedó sin las alternativas que el juez necesitaba para decidir otra cosa."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

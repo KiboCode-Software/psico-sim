@@ -10,6 +10,11 @@ import { Art } from '@/art/Art';
 import { useProgreso } from '@/progreso/estado';
 import { t } from '@/i18n';
 import { ir } from '@/app/router';
+import { CUANDO } from '@/cases/seguimiento';
+import { useLlamado } from '@/centro/estadoLlamado';
+import { NOTA_LOGRADA } from '@/progreso/progreso';
+import { numeroDe, SESIONES } from '@/scoring/proceso';
+import { Evolucion } from './Evolucion';
 
 type ClaveComp = keyof typeof t.revision.competenciaNombres;
 const COMPETENCIAS: Array<{ clave: ClaveComp; max: number }> = [
@@ -44,7 +49,13 @@ export function Revision({ caso, sesion }: { caso: Caso; sesion: SesionEstado })
     caso.riesgo.nivelEsperado === 'alto' ||
     caso.riesgo.derivacion.includes('urgente');
 
-  const pestanas = [
+  const numero = numeroDe(sesion);
+  const sigue = caso.evolucion && numero < SESIONES ? ((numero + 1) as 2 | 3) : null;
+  const llamar = useLlamado((s) => s.llamar);
+  const nombre = caso.paciente.nombre;
+
+  const todas = [
+    { id: 'evolucion', nombre: t.proceso.tab },
     { id: 'resultado', nombre: 'Resultado' },
     { id: 'relacion', nombre: 'Relación' },
     { id: 'transcripcion', nombre: t.revision.transcripcion },
@@ -55,7 +66,9 @@ export function Revision({ caso, sesion }: { caso: Caso; sesion: SesionEstado })
     { id: 'reto', nombre: t.revision.reto },
     { id: 'tu', nombre: t.cuidado.revisionTab },
   ] as const;
-  const [pestana, setPestana] = useState<(typeof pestanas)[number]['id']>('resultado');
+  // La explicación del caso y el reto son de la primera sesión; la evolución, de las siguientes.
+  const pestanas = todas.filter(({ id }) => (numero > 1 ? !['pistas', 'explicacion', 'reto'].includes(id) : id !== 'evolucion'));
+  const [pestana, setPestana] = useState<(typeof todas)[number]['id']>(numero > 1 ? 'evolucion' : 'resultado');
   const actual = caso.revision.slides[slide];
 
   return (
@@ -76,12 +89,17 @@ export function Revision({ caso, sesion }: { caso: Caso; sesion: SesionEstado })
       </div>
 
       <div className="rev-cuerpo" role="tabpanel" key={pestana}>
+        {pestana === 'evolucion' && <Evolucion caso={caso} sesion={sesion} />}
+
         {pestana === 'resultado' && (
           <div className="rev-resultado">
             <div className="rev-nota">
               <h2 id="rev-comp">{t.revision.competencias}</h2>
               <p className="nota-linea">
                 {t.revision.notaTotal}: <span className="nota-total">{nota.total}</span> / 100
+              </p>
+              <p className="muted">
+                {(nota.total >= NOTA_LOGRADA ? t.revision.umbralSi : t.revision.umbral).replace('{n}', String(NOTA_LOGRADA))}
               </p>
               <p className="muted">
                 {t.revision.nivelElegido}:{' '}
@@ -125,6 +143,7 @@ export function Revision({ caso, sesion }: { caso: Caso; sesion: SesionEstado })
         {pestana === 'formulacion' && (
           <>
             <h3>{t.revision.formulacionDetalle}</h3>
+            <p className="muted">{t.revision.formulacionNota}</p>
             <FormulacionDetalle detalle={detalle} />
           </>
         )}
@@ -210,15 +229,30 @@ export function Revision({ caso, sesion }: { caso: Caso; sesion: SesionEstado })
         )}
       </div>
 
+      {sigue && <p className="rev-sigue">{t.proceso.invitacion.replace('{nombre}', nombre)}</p>}
       <div className="btn-row">
+        {sigue && (
+          <button
+            type="button"
+            className="btn primary"
+            onClick={() => {
+              cerrarSesion();
+              // Lo logrado se cuenta al volver a la recepción: la persona ya está en la puerta.
+              llamar(caso, { previa: sesion.sesionId });
+            }}
+          >
+            {t.proceso.siguiente.replace('{nombre}', nombre).replace('{tiempo}', CUANDO[sigue])}
+          </button>
+        )}
         <button
-          className="btn primary"
+          type="button"
+          className={`btn${sigue ? '' : ' primary'}`}
           onClick={() => {
             cerrarSesion();
             ir('/archivo');
           }}
         >
-          {t.revision.reiniciar}
+          {sigue ? t.proceso.guardar : numero === SESIONES ? t.proceso.terminar : t.revision.reiniciar}
         </button>
       </div>
     </section>
@@ -416,7 +450,9 @@ function FormulacionDetalle({ detalle }: { detalle: DetalleScoring }) {
           </div>
           <div className="muted">
             {t.revision.clavesEncontradas}:{' '}
-            {d.clavesEncontradas.length ? d.clavesEncontradas.join(', ') : '—'}
+            {d.clavesEncontradas
+              .map((c) => (d.citas[c] ? `${c} (${t.revision.escribiste.replace('{cita}', d.citas[c])})` : c))
+              .join(', ') || '—'}
           </div>
           {d.clavesFaltantes.length > 0 && (
             <div className="muted">

@@ -30,7 +30,7 @@ function Medidas({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
   return (
     <section className="card">
       <h2>{t.plan.titulo}</h2>
-      <p className="muted">{t.plan.intro}</p>
+      <p className="muted">{sesion.seguimiento ? t.proceso.planIntro : t.plan.intro}</p>
 
       <div className="medidas-grid">
         {medidas.map((m) => {
@@ -41,7 +41,11 @@ function Medidas({ caso, sesion }: { caso: Caso; sesion: SesionEstado }) {
               <div className="medida-cuerpo">
                 <div className="nombre">{m.nombre}</div>
                 <div className="muted">
-                  {m.coste === 0 ? t.plan.sinCoste : `${m.coste} ${t.reloj.minutos}`}
+                  {sesion.seguimiento?.plan.includes(m.id)
+                    ? t.proceso.enMarcha
+                    : m.coste === 0
+                      ? t.plan.sinCoste
+                      : `${m.coste} ${t.reloj.minutos}`}
                 </div>
               </div>
             </label>

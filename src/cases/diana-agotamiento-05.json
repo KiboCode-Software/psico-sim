@@ -253,10 +253,10 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "agotamiento",
-      "estres laboral"
+      "estrés laboral"
     ],
     "clavesPredisponentes": [
-      "sin formacion en liderazgo"
+      "sin formación en liderazgo"
     ],
     "clavesPrecipitantes": [
       "ascenso"
@@ -278,7 +278,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Evalúa condiciones del cargo, no solo a la persona."
+        "descripcion": "Evalúa condiciones del cargo, no solo a la persona.",
+        "efecto": "Aplicaron la encuesta de riesgo psicosocial en toda el área. Salió en rojo. No era yo sola."
       },
       {
         "id": "m02",
@@ -286,7 +287,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Ataca una causa organizacional del problema."
+        "descripcion": "Ataca una causa organizacional del problema.",
+        "efecto": "Gestión humana me va a dar un curso de liderazgo. Me lo debían desde el ascenso."
       },
       {
         "id": "m03",
@@ -294,7 +296,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Las jornadas de catorce horas son un factor de riesgo."
+        "descripcion": "Las jornadas de catorce horas son un factor de riesgo.",
+        "efecto": "Revisamos los horarios. Ya no contesto mensajes después de las siete."
       },
       {
         "id": "m04",
@@ -302,7 +305,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Valoración médica del dolor y del consumo de analgésicos."
+        "descripcion": "Valoración médica del dolor y del consumo de analgésicos.",
+        "efecto": "En la EPS me dijeron que tanto analgésico me estaba dando más dolor de cabeza. Lo estoy bajando."
       },
       {
         "id": "m05",
@@ -310,7 +314,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Herramientas individuales mientras cambian las condiciones."
+        "descripcion": "Herramientas individuales mientras cambian las condiciones.",
+        "efecto": "Las sesiones de manejo del estrés me sirven. Hago dos pausas al día, con alarma."
       },
       {
         "id": "m06",
@@ -318,7 +323,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Rompe la confidencialidad y la confianza en el área."
+        "descripcion": "Rompe la confidencialidad y la confianza en el área.",
+        "efecto": "Mi jefe sabe cosas que solo le conté a usted. Me las dijo en una reunión."
       },
       {
         "id": "m07",
@@ -326,7 +332,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Seguimiento mínimo del bienestar emocional."
+        "descripcion": "Seguimiento mínimo del bienestar emocional.",
+        "efecto": "Guardé la 106 en el celular. No la he usado, pero saber que está me tranquiliza.",
+        "falta": "No quedamos en qué hacer si me sentía peor. Un domingo me sentí muy mal y no supe a quién decirle."
       },
       {
         "id": "m08",
@@ -334,7 +342,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No es el rol del psicólogo y no aborda las causas."
+        "descripcion": "No es el rol del psicólogo y no aborda las causas.",
+        "efecto": "Pensé en renunciar, como usted dijo. Pero tengo dos hijos y un arriendo. Me sentí peor."
       }
     ]
   },
@@ -468,5 +477,47 @@
     "salud": "La migraña. De resto, bien, creo. Hace rato no me hago exámenes.",
     "animo": "Agotada. Lloro por bobadas y después me da rabia.",
     "fe": "Voy a misa cuando el trabajo me deja. O sea, casi nunca."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Mejor. Llego cansada, pero ceno con mis hijos. Eso no pasaba hace meses.",
+        "cambio": "El domingo no pensé en el lunes hasta la noche.",
+        "entorno": "Mi equipo me vio parar a almorzar y dos hicieron lo mismo."
+      },
+      "igual": {
+        "como": "Igual de llena. Cambian las urgencias, no la cantidad.",
+        "cambio": "Que ya me doy cuenta de cuándo voy a explotar. A veces alcanzo a frenar.",
+        "entorno": "Mi esposo se encarga de los niños. Dice que casi no me ve."
+      },
+      "empeora": {
+        "como": "Peor. Me encerré a llorar en el baño de la oficina dos veces esta semana.",
+        "cambio": "Las migrañas: ya son casi diarias.",
+        "entorno": "Le grité a mi hijo por un vaso. Se asustó de mí."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Contrataron a otra persona para el turno de la noche. Me costó pedirlo, pero mostré los números.",
+        "cambio": "Volví a dormir de corrido. Y llevo semanas sin migraña fuerte.",
+        "entorno": "Mi equipo me dice las cosas antes de que se vuelvan un incendio."
+      },
+      "igual": {
+        "como": "Mejoró la mitad. El curso bien, pero la carga sigue igual.",
+        "cambio": "Digo que no una vez por semana. Es poco, pero es nuevo.",
+        "entorno": "En la casa bien. En el trabajo, sobreviviendo."
+      },
+      "empeora": {
+        "como": "Me incapacitaron. Me desmayé en una reunión.",
+        "cambio": "Que ya no me importa si las cosas salen bien. Yo no era así.",
+        "entorno": "Mi esposo quiere que renuncie. Discutimos por eso todas las noches."
+      }
+    },
+    "final": {
+      "mejora": "El área cambió turnos y pausas, y la rotación bajó. Diana sigue de coordinadora, con horario, y capacita a quienes ascienden.",
+      "igual": "Diana sigue en el cargo. Aprendió a cuidarse, pero la empresa no ha tocado las jornadas largas.",
+      "empeora": "Diana completó dos meses de incapacidad y renunció al volver. Quien la reemplazó tiene las mismas jornadas."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

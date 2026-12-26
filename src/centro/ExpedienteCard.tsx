@@ -20,7 +20,15 @@ export function Nivel({ valor }: { valor: number }) {
   );
 }
 
-export function ExpedienteCard({ caso, onAbrir }: { caso: Caso; onAbrir: () => void }) {
+interface Props {
+  caso: Caso;
+  /** Número de la sesión que sigue, si hay un proceso abierto con esta persona. */
+  sigue?: number;
+  onAbrir: () => void;
+  onContinuar?: () => void;
+}
+
+export function ExpedienteCard({ caso, sigue, onAbrir, onContinuar }: Props) {
   const { ficha, paciente } = caso;
   return (
     <article className="expediente">
@@ -56,8 +64,13 @@ export function ExpedienteCard({ caso, onAbrir }: { caso: Caso; onAbrir: () => v
               ))}
             </ul>
           )}
-          <button type="button" className="btn primary" onClick={onAbrir}>
-            {t.inicio.nueva}
+          {sigue && (
+            <button type="button" className="btn primary" onClick={onContinuar}>
+              {t.proceso.continuar.replace('{n}', String(sigue))}
+            </button>
+          )}
+          <button type="button" className={`btn${sigue ? '' : ' primary'}`} onClick={onAbrir}>
+            {sigue ? t.proceso.deNuevo : t.inicio.nueva}
           </button>
         </div>
       </div>

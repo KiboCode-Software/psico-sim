@@ -253,7 +253,7 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "necesidad de crianza positiva",
-      "castigo fisico"
+      "castigo físico"
     ],
     "clavesPredisponentes": [
       "crianza con golpes"
@@ -266,9 +266,9 @@
       "creencias"
     ],
     "clavesProtectoras": [
-      "confianza en gloria",
-      "junta de accion comunal",
-      "salon"
+      "confianza en Gloria",
+      "junta de acción comunal",
+      "salón"
     ]
   },
   "plan": {
@@ -279,7 +279,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Partir de sus necesidades, no de una charla genérica."
+        "descripcion": "Partir de sus necesidades, no de una charla genérica.",
+        "efecto": "Primero les preguntamos a las mamás qué necesitaban. ¡Hablaron dos horas! Yo no sabía ni la mitad."
       },
       {
         "id": "m02",
@@ -287,7 +288,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La continuidad genera cambio."
+        "descripcion": "La continuidad genera cambio.",
+        "efecto": "Son varios sábados seguidos. Al primero vinieron nueve y al segundo trece."
       },
       {
         "id": "m03",
@@ -295,7 +297,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "El apoyo entre pares se sostiene."
+        "descripcion": "El apoyo entre pares se sostiene.",
+        "efecto": "Jugamos a ser los niños. Una mamá se puso a llorar cuando le tocó que le gritaran."
       },
       {
         "id": "m04",
@@ -303,7 +306,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Sostenibilidad del proceso en el barrio."
+        "descripcion": "Sostenibilidad del proceso en el barrio.",
+        "efecto": "Me está enseñando a mí a dirigirlo. El sábado abrí yo el encuentro, con los nervios de punta."
       },
       {
         "id": "m05",
@@ -311,7 +315,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Indicios en un niño activan una ruta de protección."
+        "descripcion": "Indicios en un niño activan una ruta de protección.",
+        "efecto": "Seguimos la ruta con el niño de los moretones. Fue duro, pero ya hay quien lo cuide y a la mamá la están apoyando.",
+        "falta": "El niño volvió con otro moretón y yo no sabía a quién avisar. No he dormido pensando en eso."
       },
       {
         "id": "m06",
@@ -319,7 +325,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Rompe la confidencialidad y estigmatiza."
+        "descripcion": "Rompe la confidencialidad y estigmatiza.",
+        "efecto": "Usted contó en el taller lo de una familia, sin nombre, pero todas supieron quién era. Esa mamá retiró al niño."
       },
       {
         "id": "m07",
@@ -327,7 +334,8 @@
         "coste": 5,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Poco efectiva y ya fracasó antes."
+        "descripcion": "Poco efectiva y ya fracasó antes.",
+        "efecto": "La charla estuvo bonita, pero fue igual que la otra: vinieron, oyeron y no volvieron."
       },
       {
         "id": "m08",
@@ -335,7 +343,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Ajustar y rendir cuentas a la comunidad."
+        "descripcion": "Ajustar y rendir cuentas a la comunidad.",
+        "efecto": "Al final les preguntamos qué les sirvió. Pidieron uno para los papás."
       }
     ]
   },
@@ -468,5 +477,46 @@
     "convive": "Con mi esposo y mi hija menor.",
     "amistades": "¡Uy, medio barrio! A mí me conoce todo el mundo.",
     "tratamiento": "No. Para mí, nunca he pedido cita."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "¡Animada! Las mamás llegan antes de la hora y traen a la vecina.",
+        "cambio": "Una me contó que contó hasta diez y no le pegó. ¡Eso es un montón!",
+        "entorno": "La junta nos prestó también el equipo de sonido."
+      },
+      "igual": {
+        "como": "Ahí vamos. Unas vienen y otras prometen.",
+        "cambio": "Que yo misma regaño menos en el hogar.",
+        "entorno": "Las mamás están cansadas. El sábado es su único día."
+      },
+      "empeora": {
+        "como": "Desinflada. El sábado llegaron dos, y una venía por el refrigerio.",
+        "cambio": "Que me da pena invitarlas otra vez.",
+        "entorno": "Hay comentarios en la cuadra. Dicen que las estamos juzgando."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Ya lo dirigimos entre tres mamás y yo. Usted casi no tuvo que hablar.",
+        "cambio": "Los niños del hogar pegan menos. Se los juro, se nota.",
+        "entorno": "Las mamás hicieron un grupo para ayudarse cuando una no da más."
+      },
+      "igual": {
+        "como": "Terminamos el ciclo con siete mamás. Son pocas, pero firmes.",
+        "cambio": "Que ya no me piden recetas. Me cuentan.",
+        "entorno": "La junta quiere otro ciclo, pero no hay quien lo coordine."
+      },
+      "empeora": {
+        "como": "Lo cancelamos. No vino nadie.",
+        "cambio": "Que cuando hablo de crianza cambian el tema.",
+        "entorno": "Dos familias cambiaron a sus niños de hogar."
+      }
+    },
+    "final": {
+      "mejora": "El grupo sigue los sábados, dirigido por Gloria y tres mamás. Otro barrio las invitó a contar cómo lo hicieron.",
+      "igual": "El grupo se reúne una vez al mes. Lo sostienen las mismas siete mamás.",
+      "empeora": "El taller no se repitió. Gloria sigue corrigiendo sin golpes en su hogar, a solas, y busca otra entidad que la acompañe."
+    }
   }
 }

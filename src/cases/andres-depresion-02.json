@@ -256,7 +256,7 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "episodio depresivo",
-      "ideacion suicida"
+      "ideación suicida"
     ],
     "clavesPredisponentes": [
       "episodio previo"
@@ -282,7 +282,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Transparencia y alianza: el paciente entiende la urgencia."
+        "descripcion": "Transparencia y alianza: el paciente entiende la urgencia.",
+        "efecto": "Que me explicara por qué era urgente... sirvió. No sentí que me estuvieran encerrando."
       },
       {
         "id": "m02",
@@ -290,7 +291,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Valoración urgente por psiquiatría el mismo día."
+        "descripcion": "Valoración urgente por psiquiatría el mismo día.",
+        "efecto": "Ese día fuimos a urgencias. Me vio psiquiatría y me ajustaron el tratamiento.",
+        "falta": "Nadie me dijo que fuera a urgencias. Me quedé en la casa, igual que antes."
       },
       {
         "id": "m03",
@@ -298,7 +301,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "La red de apoyo acompaña el traslado y el regreso a casa."
+        "descripcion": "La red de apoyo acompaña el traslado y el regreso a casa.",
+        "efecto": "Mi hermana se quedó conmigo esa noche. No preguntó mucho. Solo se quedó.",
+        "falta": "Mi hermana no sabe nada. Me preguntó cómo me fue y le dije que bien."
       },
       {
         "id": "m04",
@@ -306,7 +311,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Restringir el acceso al medio reduce el riesgo inmediato."
+        "descripcion": "Restringir el acceso al medio reduce el riesgo inmediato.",
+        "efecto": "Mi hermana se llevó las pastillas de mi papá. Me dio pena... y después, descanso.",
+        "falta": "Las pastillas de mi papá siguen en la mesa de noche. Las veo todos los días."
       },
       {
         "id": "m05",
@@ -314,7 +321,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Recursos de crisis disponibles 24 horas."
+        "descripcion": "Recursos de crisis disponibles 24 horas.",
+        "efecto": "Llamé a la 106 una madrugada. Me contestaron. Hablamos un rato."
       },
       {
         "id": "m06",
@@ -322,7 +330,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Con riesgo alto, esperar dos semanas es inseguro."
+        "descripcion": "Con riesgo alto, esperar dos semanas es inseguro.",
+        "efecto": "Me fui solo a la casa ese día. Dos semanas es mucho tiempo... Hubo noches en que no sabía qué hacer."
       },
       {
         "id": "m07",
@@ -330,7 +339,8 @@
         "coste": 15,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No responde a la prioridad de la sesión."
+        "descripcion": "No responde a la prioridad de la sesión.",
+        "efecto": "Llené un montón de hojas. No entendí para qué, si yo ya había dicho lo que me pasaba."
       },
       {
         "id": "m08",
@@ -338,7 +348,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "El consumo necesita abordaje dentro del plan, no una instrucción suelta."
+        "descripcion": "El consumo necesita abordaje dentro del plan, no una instrucción suelta.",
+        "efecto": "Intenté dejar el trago solo. Aguanté tres días. Me sentí peor."
       }
     ]
   },
@@ -469,5 +480,46 @@
     "medicamentos": "No, yo no tomo nada.",
     "tieneHijos": "No. Tengo una sobrina de cuatro años.",
     "ocupacion": "No estoy trabajando. Estaba dedicado a la maestría."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Un poco mejor... Dormí cuatro noches seguidas. No es que esté bien, pero ya no es todo el día.",
+        "cambio": "El sábado jugué con mi sobrina y se me olvidó, un rato, que estaba triste.",
+        "entorno": "Mi hermana ya no me vigila tanto. Desayunamos sin hablar de eso."
+      },
+      "igual": {
+        "como": "Igual... Me levanto porque toca. Nadie nota la diferencia, y yo tampoco.",
+        "cambio": "Nada, creo. Bueno... contesté un mensaje que tenía pendiente.",
+        "entorno": "Mi hermana me pregunta cada rato cómo estoy. No sé qué decirle."
+      },
+      "empeora": {
+        "como": "Peor. No he salido del cuarto en esta semana. Hablar... me cuesta.",
+        "cambio": "Que ya ni lloro.",
+        "entorno": "Dejé de contestarle a mi hermana. No quiero que me vea así."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Volví a la universidad, a una sola materia. Llegué tarde el primer día, pero llegué.",
+        "cambio": "Pensé en mi papá y me acordé de algo que me dio risa. Eso no pasaba.",
+        "entorno": "Almuerzo los domingos donde mi hermana. Mi sobrina me guarda puesto."
+      },
+      "igual": {
+        "como": "Hay semanas... y semanas. Cuando creo que voy saliendo, vuelvo al mismo punto.",
+        "cambio": "Que me doy cuenta más rápido de cuándo me estoy hundiendo.",
+        "entorno": "Mi hermana está cansada. No lo dice, pero se le nota."
+      },
+      "empeora": {
+        "como": "Volví a tomar todos los días. Congelé la maestría y no le he dicho a nadie.",
+        "cambio": "Nada bueno.",
+        "entorno": "Mi hermana y yo peleamos. Me dijo que ya no sabe cómo ayudarme."
+      }
+    },
+    "final": {
+      "mejora": "Andrés terminó dos materias y sigue en control con psiquiatría. En el aniversario de la muerte de su padre llamó a su hermana antes de quedarse a solas con la tristeza.",
+      "igual": "Andrés sigue en tratamiento, con meses buenos y recaídas. Su hermana lo acompaña a las citas cuando él deja de ir.",
+      "empeora": "Andrés llegó a urgencias llevado por su hermana, después de una noche muy difícil. Está hospitalizado y a salvo. El equipo que lo recibió empezó de nuevo con lo que aquí quedó pendiente."
+    }
   }
 }

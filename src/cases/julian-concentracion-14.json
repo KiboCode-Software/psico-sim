@@ -253,7 +253,7 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "quejas de memoria",
-      "atencion"
+      "atención"
     ],
     "clavesPredisponentes": [
       "buen rendimiento previo"
@@ -262,13 +262,13 @@
       "preparatorios"
     ],
     "clavesMantenedores": [
-      "falta de sueno",
+      "falta de sueño",
       "energizantes",
       "celular"
     ],
     "clavesProtectoras": [
       "novia",
-      "futbol"
+      "fútbol"
     ]
   },
   "plan": {
@@ -279,7 +279,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Reduce el miedo a una enfermedad grave."
+        "descripcion": "Reduce el miedo a una enfermedad grave.",
+        "efecto": "Cuando me explicó lo del sueño, caso cerrado: el cerebro no estaba dañado, estaba trasnochado."
       },
       {
         "id": "m02",
@@ -287,7 +288,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "evaluacion",
-        "descripcion": "Descarta un déficit real."
+        "descripcion": "Descarta un déficit real.",
+        "efecto": "La prueba salió normal. La pegué en el espejo, como un fallo a favor."
       },
       {
         "id": "m03",
@@ -295,7 +297,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Causa reversible principal."
+        "descripcion": "Causa reversible principal.",
+        "efecto": "Bajé de tres energizantes a uno. Los primeros días, un dolor de cabeza... pero duermo."
       },
       {
         "id": "m04",
@@ -303,7 +306,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Mejora el rendimiento."
+        "descripcion": "Mejora el rendimiento.",
+        "efecto": "Estudio por bloques, con el celular en otro cuarto. Rindo el doble. Bueno, casi."
       },
       {
         "id": "m05",
@@ -311,7 +315,8 @@
         "coste": 15,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No está indicada antes de corregir causas reversibles."
+        "descripcion": "No está indicada antes de corregir causas reversibles.",
+        "efecto": "Me mandaron a unas pruebas de cuatro horas. Salí convencido de que sí tenía algo grave."
       },
       {
         "id": "m06",
@@ -319,7 +324,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Si las quejas siguen, se profundiza."
+        "descripcion": "Si las quejas siguen, se profundiza.",
+        "efecto": "Quedamos en volver a mirar después de dormir bien. Eso me quitó la angustia de «¿y si sí?».",
+        "falta": "No quedamos en cuándo revisar esto. Sigo con la duda de si es algo del cerebro."
       },
       {
         "id": "m07",
@@ -327,7 +334,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Estimulantes sin fórmula: riesgo médico."
+        "descripcion": "Estimulantes sin fórmula: riesgo médico.",
+        "efecto": "Probé las pastillas del compañero. Estudié toda la noche con el corazón a mil. No vuelvo."
       },
       {
         "id": "m08",
@@ -335,7 +343,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "No hay base para ese diagnóstico."
+        "descripcion": "No hay base para ese diagnóstico.",
+        "efecto": "Le dije a todo el mundo que tenía déficit de atención. Ya ni lo intento, ¿para qué?"
       }
     ]
   },
@@ -466,5 +475,46 @@
     "tieneHijos": "¡No, no! Primero la carrera.",
     "amistades": "Los del fútbol y los de la carrera. Hace rato no los veo.",
     "sueno": "Mal. A las tres me acuesto y sigo repasando con los ojos cerrados."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "¡Mucho mejor! Leí un capítulo entero y, espere, me acuerdo del capítulo.",
+        "cambio": "Me duermo antes de la una. Mi mamá cree que estoy enfermo.",
+        "entorno": "Volví al fútbol de los jueves. ¿En qué iba? Ah, sí: bien, muy bien."
+      },
+      "igual": {
+        "como": "Igual, igual. Entiendo la teoría, pero la aplico como las normas de tránsito: a veces.",
+        "cambio": "Me demoro menos en darme cuenta de que me distraje.",
+        "entorno": "Mi novia dice que hablo del examen hasta dormido."
+      },
+      "empeora": {
+        "como": "Peor. Me quedé en blanco en un preparatorio. En blanco, literal.",
+        "cambio": "Que ahora también se me olvidan las llaves, las citas, todo.",
+        "entorno": "Mi novia me pidió un tiempo. Dice que no estoy ni cuando estoy."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Pasé dos preparatorios. Con las uñas, pero pasé.",
+        "cambio": "Que se me olvidan cosas y no salgo corriendo a buscar enfermedades en internet.",
+        "entorno": "Hicimos un grupo de estudio. Yo pongo los chistes y ellos, la disciplina."
+      },
+      "igual": {
+        "como": "Pasé uno y perdí otro. Empate técnico.",
+        "cambio": "Que ya sé qué me sirve. Falta hacerlo cuando toca.",
+        "entorno": "Mis papás preguntan mucho. Yo contesto poco."
+      },
+      "empeora": {
+        "como": "Aplacé el semestre. Estaba durmiendo tres horas.",
+        "cambio": "Me tiemblan las manos. Debe ser por tanta bebida de esas.",
+        "entorno": "Mis amigos ya no me invitan. Siempre digo que tengo que estudiar."
+      }
+    },
+    "final": {
+      "mejora": "Julián terminó los preparatorios. Duerme siete horas y les explica a los de primer año por qué el energizante no es un método de estudio.",
+      "igual": "Julián avanza a su ritmo. Mejora en épocas tranquilas y vuelve a trasnochar en exámenes.",
+      "empeora": "Julián llegó a urgencias con palpitaciones después de varias noches con estimulantes. Está bien, y empezó por fin a dormir."
+    }
   }
 }

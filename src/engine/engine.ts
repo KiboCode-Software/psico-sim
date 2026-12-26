@@ -1,4 +1,5 @@
 import type { Caso } from '@/cases/schema';
+import type { Seguimiento } from '@/cases/seguimiento';
 import { asunto, contestaCorto, cortar, porContar } from '@/paciente/capas';
 import { ENCUADRE_IDS, esMenor } from '@/paciente/encuadre';
 import { respuestaEscucha } from '@/paciente/escucha';
@@ -51,6 +52,22 @@ export function sesionNueva(caso: Caso): SesionEstado {
     cierre: null,
     notasPropias: '',
     profundidad: {},
+  };
+}
+
+/**
+ * Sesión 2 o 3 de un proceso. Ya se conocen: no se repite el encuadre, y la formulación y el
+ * plan siguen donde quedaron para corregirlos con lo que la persona cuente hoy.
+ */
+export function sesionDeSeguimiento(caso: Caso, seguimiento: Seguimiento, previa: SesionEstado): SesionEstado {
+  const { encuadre: _, ...nueva } = sesionNueva(caso);
+  const grave = new Set(caso.plan.medidas.filter((m) => m.tipo === 'error_grave').map((m) => m.id));
+  return {
+    ...nueva,
+    seguimiento,
+    formulacion: { ...previa.formulacion },
+    ...(previa.ideas ? { ideas: previa.ideas } : {}),
+    planElegido: seguimiento.plan.filter((id) => !grave.has(id) && !id.startsWith('sg-')),
   };
 }
 

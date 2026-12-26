@@ -257,10 +257,10 @@
     "clavesProblemaPrincipal": [
       "acoso escolar",
       "ciberacoso",
-      "ideacion"
+      "ideación"
     ],
     "clavesPredisponentes": [
-      "acoso desde inicio de ano"
+      "acoso desde inicio de año"
     ],
     "clavesPrecipitantes": [
       "video",
@@ -283,7 +283,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "El colegio está obligado a actuar frente al acoso."
+        "descripcion": "El colegio está obligado a actuar frente al acoso.",
+        "efecto": "(Coordinadora) Activamos la ruta. Hay acta, responsables y fechas. Por primera vez no se quedó en un regaño.",
+        "falta": "(Kevin) En el colegio no pasó nada. Siguen en el mismo salón que yo."
       },
       {
         "id": "m02",
@@ -291,7 +293,9 @@
         "coste": 5,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio en un menor: la familia debe saberlo."
+        "descripcion": "Riesgo medio en un menor: la familia debe saberlo.",
+        "efecto": "(Kevin) Mi mamá vino de Bogotá. Lloró, pero no me regañó. Mi abuela guardó sus pastillas con llave.",
+        "falta": "(Kevin) Mi mamá no sabe. Y mi abuela me pregunta por qué no como."
       },
       {
         "id": "m03",
@@ -299,7 +303,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Recursos de crisis y protección."
+        "descripcion": "Recursos de crisis y protección.",
+        "efecto": "(Kevin) Me gusta tener el número. Un día lo marqué y colgué. Otro día sí hablé.",
+        "falta": "(Kevin) No sabía a quién llamar. Me quedé jugando toda la noche."
       },
       {
         "id": "m04",
@@ -307,7 +313,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Detener la exposición es parte de la protección."
+        "descripcion": "Detener la exposición es parte de la protección.",
+        "efecto": "(Kevin) Ya no encuentro el video. Alguien lo reportó y lo bajaron."
       },
       {
         "id": "m05",
@@ -315,7 +322,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "La ideación requiere atención especializada."
+        "descripcion": "La ideación requiere atención especializada.",
+        "efecto": "(Kevin) Voy donde otra psicóloga los martes. Es buena gente."
       },
       {
         "id": "m06",
@@ -323,7 +331,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Expone a la víctima y suele empeorar el acoso."
+        "descripcion": "Expone a la víctima y suele empeorar el acoso.",
+        "efecto": "(Kevin) Me sentaron con ellos para que se disculparan. Se reían. Al otro día fue peor."
       },
       {
         "id": "m07",
@@ -331,7 +340,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Deja la responsabilidad en la víctima."
+        "descripcion": "Deja la responsabilidad en la víctima.",
+        "efecto": "(Kevin) Los ignoré, como me dijo. Me siguieron hasta el baño."
       },
       {
         "id": "m08",
@@ -339,7 +349,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Reduce el costo académico del ausentismo."
+        "descripcion": "Reduce el costo académico del ausentismo.",
+        "efecto": "(Coordinadora) Los docentes le dieron plazo para ponerse al día. Ya entregó cuatro trabajos."
       }
     ]
   },
@@ -468,5 +479,47 @@
     "expectativa": "Que pare. Y no volver a ese salón.",
     "medicamentos": "(Kevin) No.",
     "apoyo": "(Kevin) Un amigo. Hablamos jugando."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "(Kevin) Mejor. Me cambiaron de salón. Fui toda la semana.",
+        "cambio": "(Kevin) En sistemas me pidieron ayuda con un programa.",
+        "entorno": "(Kevin) Mi mamá llama todas las noches. Hablamos de cualquier cosa."
+      },
+      "igual": {
+        "como": "(Kevin) Normal. Voy unos días sí y otros no.",
+        "cambio": "(Kevin) Ya no me esconden la maleta. Pero me miran.",
+        "entorno": "(Kevin) Mi abuela me acompaña hasta la puerta. Qué pena, pero bueno."
+      },
+      "empeora": {
+        "como": "(Kevin) No quiero volver. Hicieron otro video.",
+        "cambio": "(Kevin) Nada. Que ya no me conecto a jugar.",
+        "entorno": "(Kevin) Mi amigo me escribe y no le contesto."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "(Kevin) Bien. Estoy en el grupo de robótica. Somos cinco.",
+        "cambio": "(Kevin) Me dijeron un apodo y se lo dije a la profe. Y esta vez sí hizo algo.",
+        "entorno": "(Kevin) Mi mamá consiguió trabajo aquí. Vuelve en diciembre."
+      },
+      "igual": {
+        "como": "(Kevin) Ahí. Ya nadie habla del video, pero yo sí me acuerdo.",
+        "cambio": "(Kevin) Que me da menos miedo el recreo.",
+        "entorno": "(Kevin) Tengo un amigo en el salón. Uno."
+      },
+      "empeora": {
+        "como": "(Kevin) Ya no voy al colegio.",
+        "cambio": "(Kevin) Duermo de día.",
+        "entorno": "(Kevin) Mi abuela llora en la cocina. Cree que no la oigo."
+      }
+    },
+    "final": {
+      "mejora": "Kevin terminó noveno en su nuevo salón y su equipo de robótica fue a una feria. El colegio revisó cómo atiende el acoso.",
+      "igual": "Kevin sigue en el colegio con apoyo psicológico. Las burlas bajaron, aunque todavía evita algunos espacios.",
+      "empeora": "Kevin estuvo hospitalizado después de una crisis. Está a salvo, con su mamá. El colegio activó la ruta cuando ya era tarde para evitarlo."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

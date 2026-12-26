@@ -254,7 +254,7 @@
     "clavesProblemaPrincipal": [
       "obsesiones",
       "compulsiones",
-      "toc"
+      "TOC"
     ],
     "clavesPredisponentes": [
       "inicio en la universidad"
@@ -264,8 +264,8 @@
     ],
     "clavesMantenedores": [
       "lavado",
-      "comprobacion",
-      "acomodacion de la familia"
+      "comprobación",
+      "acomodación de la familia"
     ],
     "clavesProtectoras": [
       "hija",
@@ -280,7 +280,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Entender el ciclo reduce la vergüenza."
+        "descripcion": "Entender el ciclo reduce la vergüenza.",
+        "efecto": "Entender el ciclo me sirvió. Ahora digo: es la obsesión, no es un dato."
       },
       {
         "id": "m02",
@@ -288,7 +289,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Tratamiento de elección para este cuadro."
+        "descripcion": "Tratamiento de elección para este cuadro.",
+        "efecto": "Hicimos la lista de menor a mayor. Toqué la chapa y esperé sin lavarme. La ansiedad subió, y a los cuarenta minutos bajó."
       },
       {
         "id": "m03",
@@ -296,7 +298,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Interferencia alta en la vida diaria."
+        "descripcion": "Interferencia alta en la vida diaria.",
+        "efecto": "Fui a psiquiatría. Empecé una medicación en dosis baja; dicen que toma semanas."
       },
       {
         "id": "m04",
@@ -304,7 +307,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Las peticiones a la familia mantienen el ciclo."
+        "descripcion": "Las peticiones a la familia mantienen el ciclo.",
+        "efecto": "Mi esposa ya no se lava las manos cuando se lo pido. La primera noche fue horrible. La tercera, menos."
       },
       {
         "id": "m05",
@@ -312,7 +316,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Cuida la piel pero facilita la compulsión."
+        "descripcion": "Cuida la piel pero facilita la compulsión.",
+        "efecto": "Con los guantes y la crema me lavo más tranquilo... o sea, me lavo más."
       },
       {
         "id": "m06",
@@ -320,7 +325,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Atento a la desesperanza tras conflictos."
+        "descripcion": "Atento a la desesperanza tras conflictos.",
+        "efecto": "Tener claras las señales me ayudó. Pegué la lista en la nevera.",
+        "falta": "No quedamos en qué hacer si me desesperaba. Una noche me desesperé y no supe a quién llamar."
       },
       {
         "id": "m07",
@@ -328,7 +335,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Invalida y suele aumentar la ansiedad."
+        "descripcion": "Invalida y suele aumentar la ansiedad.",
+        "efecto": "Me propuse no lavarme, a pura voluntad. Duré un día. Después me lavé el doble y me sentí un inútil."
       },
       {
         "id": "m08",
@@ -336,7 +344,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "Dar seguridad repetida funciona como otra compulsión."
+        "descripcion": "Dar seguridad repetida funciona como otra compulsión.",
+        "efecto": "Cuando usted me dijo que la bebé no se iba a enfermar, me calmé una hora. Después necesité que alguien me lo repitiera."
       }
     ]
   },
@@ -470,5 +479,47 @@
     "tratamiento": "No. Pedí una cita hace años y la cancelé.",
     "fe": "No soy muy creyente. Rezo cuando me asusto.",
     "apoyo": "Mi esposa. Aunque la tengo cansada."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Paso de unos treinta lavados a quince. Los anoto. Sé que suena a informe, pero me ayuda.",
+        "cambio": "Le cambié el pañal a mi hija sin lavarme antes tres veces.",
+        "entorno": "Mi esposa me dijo que volvió a verme en la mesa y no en el lavamanos."
+      },
+      "igual": {
+        "como": "Los números no cambian mucho. Entiendo mejor el problema, pero sigo haciendo lo mismo.",
+        "cambio": "Que me demoro un poco más antes de ir a lavarme. Segundos.",
+        "entorno": "Mi esposa espera. Ha tenido mucha paciencia."
+      },
+      "empeora": {
+        "como": "Peor. Ahora también lavo lo que tocan los demás. Llegué tarde al trabajo cuatro veces.",
+        "cambio": "Las manos: me sangran más.",
+        "entorno": "Peleamos casi a diario. No cargo a la niña por miedo a contagiarle algo."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Ocho lavados al día, más o menos lo normal. La duda aparece, pero ya no la obedezco siempre.",
+        "cambio": "Me ensucié las manos con la bebé en el parque. Y no pasó nada.",
+        "entorno": "Salimos el domingo sin que yo revisara todo antes. Mi esposa no dijo nada, solo me apretó la mano."
+      },
+      "igual": {
+        "como": "En la oficina lo manejo. En la casa, no. Es como un sistema con dos configuraciones.",
+        "cambio": "Ya puedo decir «tengo un TOC» sin que me dé vergüenza.",
+        "entorno": "Mi esposa dice que avanzo y retrocedo. Tiene razón."
+      },
+      "empeora": {
+        "como": "Pedí una licencia. No lograba salir del baño a tiempo para llegar.",
+        "cambio": "Que dejé de contar los lavados.",
+        "entorno": "Mi esposa se fue unos días donde la mamá, con la niña. Dice que necesita dormir."
+      }
+    },
+    "final": {
+      "mejora": "Camilo mantiene la exposición por su cuenta y va a control cada dos meses. Lleva a su hija al jardín, le da la mano al llegar y no se devuelve a lavarse.",
+      "igual": "Camilo sigue en tratamiento. Los rituales ocupan menos horas, pero vuelven cuando hay estrés en la casa.",
+      "empeora": "Camilo perdió el trabajo y vive temporalmente con sus padres. Aceptó iniciar un tratamiento especializado, que es lo que necesitaba desde el principio."
+    },
+    "riesgoSiEmpeora": "medio"
   }
 }

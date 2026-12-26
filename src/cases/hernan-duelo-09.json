@@ -255,10 +255,10 @@
   "formulacion": {
     "clavesProblemaPrincipal": [
       "duelo",
-      "ideacion pasiva"
+      "ideación pasiva"
     ],
     "clavesPredisponentes": [
-      "perdida del padre"
+      "pérdida del padre"
     ],
     "clavesPrecipitantes": [
       "muerte de la esposa"
@@ -281,7 +281,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "La culpa del cuidador es frecuente y se trabaja."
+        "descripcion": "La culpa del cuidador es frecuente y se trabaja.",
+        "efecto": "Hablar de la culpa me aflojó algo. No se la quita uno, pero pesa distinto."
       },
       {
         "id": "m02",
@@ -289,7 +290,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "El consumo diario es un riesgo en sí mismo."
+        "descripcion": "El consumo diario es un riesgo en sí mismo.",
+        "efecto": "El médico me dijo cómo tengo el hígado. Me asusté. Estoy tomando menos."
       },
       {
         "id": "m03",
@@ -297,7 +299,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Reduce el acceso a medios."
+        "descripcion": "Reduce el acceso a medios.",
+        "efecto": "Mi hija y yo sacamos los remedios de Gloria. Lloramos los dos. Ya no están en el cuarto.",
+        "falta": "Los remedios de Gloria siguen en el cuarto. No soy capaz de sacarlos."
       },
       {
         "id": "m04",
@@ -305,7 +309,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio: seguimiento cercano."
+        "descripcion": "Riesgo medio: seguimiento cercano.",
+        "efecto": "Tenía la cita cada semana y el número ese en la guantera. Eso amarra.",
+        "falta": "Quedé suelto, sin cita ni número. Las noches se hicieron largas."
       },
       {
         "id": "m05",
@@ -313,7 +319,8 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Casi tuvo un accidente por somnolencia."
+        "descripcion": "Casi tuvo un accidente por somnolencia.",
+        "efecto": "Dejé el turno de la noche. Gano menos, pero no me duermo en el semáforo."
       },
       {
         "id": "m06",
@@ -321,7 +328,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Invalida el duelo y rompe la alianza."
+        "descripcion": "Invalida el duelo y rompe la alianza.",
+        "efecto": "Usted dijo que ya eran seis meses. No le conté más a nadie. Para qué."
       },
       {
         "id": "m07",
@@ -329,7 +337,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Red con personas que viven algo similar."
+        "descripcion": "Red con personas que viven algo similar.",
+        "efecto": "Fui al grupo. Hay un señor que también perdió a la señora. No hablamos mucho; con saber basta."
       },
       {
         "id": "m08",
@@ -337,7 +346,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "El riesgo medio requiere seguimiento."
+        "descripcion": "El riesgo medio requiere seguimiento.",
+        "efecto": "Como me dieron de alta, pensé que ya no tenía derecho a sentirme así."
       }
     ]
   },
@@ -469,5 +479,47 @@
     "medicamentos": "Yo, ninguno. Me mandaron algo para el azúcar y no lo reclamé.",
     "convive": "Solo. Desde que ella murió.",
     "gustos": "Me gustaba salir con Gloria en el carro. Yo solo no sé qué hacer."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Ahí. Dormí tres noches sin tomarme nada. Tres.",
+        "cambio": "Le hablo a la foto de Gloria y ya no me da rabia.",
+        "entorno": "Mi hija me lleva al control del embarazo. Oí el corazón del niño."
+      },
+      "igual": {
+        "como": "Lo mismo. Taxi, casa, trago.",
+        "cambio": "Nada. Bueno, lavé las cortinas. Eso lo hacía ella.",
+        "entorno": "Mi hija llama. Le digo que bien."
+      },
+      "empeora": {
+        "como": "Peor. Las noches no se acaban. Tomo para que se acaben.",
+        "cambio": "Que la casa ya ni huele a ella.",
+        "entorno": "Choqué el taxi. Nada grave. Mi hija no lo sabe."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Nació el nieto. Se llama Germán, por Gloria: la misma inicial. Ideas de mi hija.",
+        "cambio": "Que me río y no pido perdón por reírme.",
+        "entorno": "Los domingos cocino yo. Me queda salado, pero comen."
+      },
+      "igual": {
+        "como": "Voy y vengo. Hay semanas sin trago y semanas que no.",
+        "cambio": "Que ya digo «murió». Antes decía «se fue».",
+        "entorno": "Mi hija está con el bebé. Yo no quiero estorbar."
+      },
+      "empeora": {
+        "como": "Vendí el taxi. No tenía cabeza para manejar.",
+        "cambio": "No sé. Todo se siente lejos.",
+        "entorno": "Conozco poco al niño. No me gusta que me vea tomado."
+      }
+    },
+    "final": {
+      "mejora": "Hernán maneja de día y cuida a su nieto los miércoles. Sigue yendo al grupo de duelo; ahora recibe él a los que llegan nuevos.",
+      "igual": "Hernán bebe menos y sigue en control. Extraña a Gloria todos los días y tiene a quién decírselo.",
+      "empeora": "Hernán estuvo hospitalizado por el alcohol. Su hija lo encontró a tiempo. Está en tratamiento, y esta vez hay un plan de seguridad con la familia."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }

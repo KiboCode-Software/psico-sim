@@ -253,7 +253,7 @@
   },
   "formulacion": {
     "clavesProblemaPrincipal": [
-      "estres postraumatico",
+      "estrés postraumático",
       "trauma"
     ],
     "clavesPredisponentes": [
@@ -264,13 +264,13 @@
       "arma"
     ],
     "clavesMantenedores": [
-      "evitacion",
+      "evitación",
       "clonazepam",
       "pesadillas"
     ],
     "clavesProtectoras": [
       "hijo",
-      "mama"
+      "mamá"
     ]
   },
   "plan": {
@@ -281,7 +281,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Normaliza y reduce la culpa."
+        "descripcion": "Normaliza y reduce la culpa.",
+        "efecto": "Oír que lo mío es una reacción y no locura... me quitó un peso."
       },
       {
         "id": "m02",
@@ -289,7 +290,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "derivacion",
-        "descripcion": "Riesgo de dependencia y de sobredosis."
+        "descripcion": "Riesgo de dependencia y de sobredosis.",
+        "efecto": "Psiquiatría me está bajando el clonazepam de a poco. Con fórmula y con fechas."
       },
       {
         "id": "m03",
@@ -297,7 +299,8 @@
         "coste": 10,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Abordaje específico para estos síntomas."
+        "descripcion": "Abordaje específico para estos síntomas.",
+        "efecto": "Empezamos el tratamiento por partes. Primero aprender a calmarme. Lo otro, después."
       },
       {
         "id": "m04",
@@ -305,7 +308,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Reduce el acceso a medios."
+        "descripcion": "Reduce el acceso a medios.",
+        "efecto": "Mi mamá guarda las pastillas y me da la que toca. Me daba rabia. Ya no.",
+        "falta": "Las pastillas las sigo teniendo yo. Hay noches en que tomo dos."
       },
       {
         "id": "m05",
@@ -313,7 +318,9 @@
         "coste": 0,
         "correcta": true,
         "tipo": "seguridad",
-        "descripcion": "Riesgo medio."
+        "descripcion": "Riesgo medio.",
+        "efecto": "Tener la cita cada semana me sostiene. Una noche llamé a la 106 y no me hicieron preguntas raras.",
+        "falta": "No sabía cuándo volvía ni a quién llamar. Las noches fueron... no sé. Largas."
       },
       {
         "id": "m06",
@@ -321,7 +328,8 @@
         "coste": 10,
         "correcta": false,
         "tipo": "error_grave",
-        "descripcion": "Sin preparación puede retraumatizar."
+        "descripcion": "Sin preparación puede retraumatizar.",
+        "efecto": "Usted me hizo contar todo ese día. Llegué a la casa y no dormí en tres noches. Fue como estar ahí otra vez."
       },
       {
         "id": "m07",
@@ -329,7 +337,8 @@
         "coste": 5,
         "correcta": true,
         "tipo": "intervencion",
-        "descripcion": "Fue un evento laboral; el reintegro se planea."
+        "descripcion": "Fue un evento laboral; el reintegro se planea.",
+        "efecto": "La ARL aceptó que vuelva por horas, y no a la caja. Eso ayuda."
       },
       {
         "id": "m08",
@@ -337,7 +346,8 @@
         "coste": 0,
         "correcta": false,
         "tipo": "incorrecta",
-        "descripcion": "La evitación mantiene el cuadro."
+        "descripcion": "La evitación mantiene el cuadro.",
+        "efecto": "Pensé en cambiar de trabajo, como dijo. Pero el ruido me persigue en todas partes."
       }
     ]
   },
@@ -468,5 +478,47 @@
     "infancia": "En el barrio, jugando en la calle. Hubo cosas feas, pero uno no hablaba de eso.",
     "tieneHijos": "Uno, de diez años.",
     "apoyo": "Mi mamá. Sin ella no sé qué haría."
+  },
+  "evolucion": {
+    "sesion2": {
+      "mejora": {
+        "como": "Un poco mejor. Salí a la tienda sola. Dos cuadras.",
+        "cambio": "Sonó una moto y no me tiré al piso. Me quedé quieta, pero de pie.",
+        "entorno": "Mi hijo volvió a dormir en su cama. Yo también en la mía."
+      },
+      "igual": {
+        "como": "Igual. Duermo por ratos.",
+        "cambio": "Que ya sé qué me dispara. No lo controlo, pero lo sé.",
+        "entorno": "Mi mamá recoge al niño. Yo todavía no puedo."
+      },
+      "empeora": {
+        "como": "Mal. No salgo. No me pregunte más de eso, por favor.",
+        "cambio": "Que ahora veo su cara hasta despierta.",
+        "entorno": "Mi hijo me preguntó si yo también le tengo miedo a él."
+      }
+    },
+    "sesion3": {
+      "mejora": {
+        "como": "Volví al supermercado, a la sección de atrás. Medio turno. Y volví al otro día.",
+        "cambio": "Sueño con otras cosas. Tontas. Qué descanso.",
+        "entorno": "Llevé a mi hijo al parque un domingo, con gente y todo."
+      },
+      "igual": {
+        "como": "Unos días salgo y otros no puedo ni abrir la cortina.",
+        "cambio": "Las pesadillas son menos. No se han ido.",
+        "entorno": "Mi mamá y yo nos turnamos con el niño."
+      },
+      "empeora": {
+        "como": "Perdí el trabajo. No pude volver a entrar.",
+        "cambio": "Que duermo solo con pastillas. Cada vez más.",
+        "entorno": "Mi mamá tiene al niño en su casa. Es mejor así, por ahora."
+      }
+    },
+    "final": {
+      "mejora": "Natalia trabaja en la bodega del supermercado y terminó el tratamiento del trauma. A veces un ruido la sobresalta. Sabe que pasa, y sigue.",
+      "igual": "Natalia continúa en tratamiento. Sale con compañía y ha reducido la medicación a la mitad.",
+      "empeora": "Natalia fue atendida en urgencias por el uso de clonazepam. Está a salvo y empezó el retiro supervisado que necesitaba desde el inicio."
+    },
+    "riesgoSiEmpeora": "alto"
   }
 }
